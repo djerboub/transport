@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Payment</title>
+<style>
+:root{
+  --bleu1:#1e3c72; --bleu2:#2a5298; --vert:#27ae60; --bleu:#2980b9;
+  --verre:rgba(255,255,255,.10); --bord:rgba(255,255,255,.22); --texte:#fff; --doux:rgba(255,255,255,.78);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; font-family:Arial,Helvetica,sans-serif;
+  background:linear-gradient(to right,var(--bleu1),var(--bleu2)); background-attachment:fixed;
+  color:var(--texte); text-align:center; display:flex; flex-direction:column;
+}
+/* ---------- Top bar ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding:12px 24px;
+  background:rgba(0,0,0,.18);backdrop-filter:blur(6px);position:sticky;top:0;z-index:5}
+.brand{font-weight:bold;font-size:20px;color:#fff;text-decoration:none}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{color:var(--doux);text-decoration:none;padding:8px 14px;border-radius:20px;font-size:15px}
+.nav a:hover,.nav a.actif{background:var(--verre);color:#fff}
+.langs{display:flex;gap:4px}
+.lang{background:var(--verre);border:1px solid var(--bord);color:#fff;border-radius:16px;padding:6px 11px;cursor:pointer;font-size:13px}
+.lang.actif{background:#fff;color:#1e3c72;font-weight:bold}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+
+/* ---------- Layout ---------- */
+main{flex:1}
+.container{margin:50px auto 30px;padding:0 20px;max-width:560px}
+.vue{display:none}
+.vue.actif{display:block}
+h1{font-size:36px;margin:0 0 20px}
+h2{margin:18px 0 6px}
+p{line-height:1.6;color:var(--doux)}
+.illus{display:block;width:320px;max-width:100%;margin:0 auto 30px;border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+
+/* ---------- Buttons ---------- */
+button{font-family:inherit}
+.btn-grand{display:block;width:260px;max-width:100%;margin:15px auto;padding:15px;font-size:18px;border:none;border-radius:30px;cursor:pointer;color:#fff;transition:opacity .2s}
+.btn-vert{background:var(--vert)}
+.btn-bleu{background:var(--bleu)}
+.btn-grand:hover{opacity:.85}
+.btn-lien{background:none;border:none;color:var(--doux);cursor:pointer;text-decoration:underline;margin-top:14px;font-size:15px}
+
+/* ---------- Home ---------- */
+.avantages{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:50px auto 0;max-width:900px;padding:0 20px}
+.carte{background:var(--verre);border:1px solid var(--bord);border-radius:16px;padding:20px}
+.carte h3{margin:6px 0}
+.carte .ico{font-size:30px}
+
+/* ---------- Forms ---------- */
+form{display:flex;flex-direction:column;width:100%;max-width:340px;margin:auto;text-align:start}
+input,select{margin:6px 0;padding:14px;border:none;border-radius:12px;font-size:16px;font-family:inherit;width:100%}
+.btn-valider{margin-top:18px;padding:14px;border:none;border-radius:25px;background:var(--vert);color:#fff;font-size:18px;cursor:pointer}
+.btn-valider:hover{opacity:.85}
+#price{font-size:26px;text-align:center;margin:20px 0 4px}
+#validite{text-align:center;font-size:14px;min-height:20px;margin:0}
+.erreur{background:#c0392b;color:#fff;border-radius:10px;padding:10px 14px;margin:14px 0 0;text-align:center}
+
+/* ---------- Plans ---------- */
+.tarifs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:340px;margin:0 auto 18px}
+.tarif{background:var(--verre);border:2px solid var(--bord);border-radius:14px;padding:12px 8px;color:#fff;cursor:pointer;font-size:15px}
+.tarif strong{display:block;font-size:18px}
+.tarif span,.tarif small{display:block}
+.tarif small{color:#9fe3b6}
+.tarif:hover{background:rgba(255,255,255,.18)}
+.tarif.choisi{border-color:#2ecc71;background:rgba(39,174,96,.28)}
+
+/* ---------- Searching page ---------- */
+.spinner{width:64px;height:64px;margin:0 auto 24px;border:6px solid var(--bord);border-top-color:#fff;border-radius:50%;animation:tour 1s linear infinite}
+@keyframes tour{to{transform:rotate(360deg)}}
+.etapes{list-style:none;padding:0;margin:26px auto;max-width:340px;text-align:start}
+.etapes li{padding:10px 14px;margin:8px 0;background:var(--verre);border-radius:12px}
+.etapes li.fait::before{content:"✔ ";color:#2ecc71}
+.etapes li.cours::before{content:"⏳ "}
+.etapes li.attente::before{content:"• "}
+#idCard{max-width:340px;margin:0 auto 20px}
+#idCard p{margin:6px 0}
+.bigid{font-size:34px;font-weight:bold;letter-spacing:3px;color:#fff;direction:ltr}
+
+/* ---------- Account result ---------- */
+.resultat{margin-top:22px;text-align:start}
+.resultat dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.resultat dt{color:var(--doux)}
+.resultat dd{margin:0;font-weight:bold}
+.badge{display:inline-block;padding:3px 12px;border-radius:20px;font-size:14px}
+.badge.ok{background:var(--vert)}
+.badge.exp{background:#c0392b}
+
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,120px);background:#fff;color:#1e3c72;padding:12px 20px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .3s;z-index:10;max-width:90%}
+#toast.visible{transform:translate(-50%,0)}
+#toast.erreur{background:#c0392b;color:#fff}
+footer{padding:20px;color:var(--doux);font-size:13px}
+
+@media (max-width:560px){
+  h1{font-size:28px}
+  .topbar{padding:10px 14px;justify-content:center}
+  .nav a{padding:6px 10px;font-size:14px}
+  .container{margin-top:30px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#home" data-go="home">💳 Smart Payment</a>
+  <nav class="nav">
+    <a href="#home" data-v="home" data-go="home" data-i18n="home"></a>
+    <a href="#inscription" data-v="inscription" data-go="inscription" data-i18n="newsub"></a>
+    <a href="#login" data-v="login" data-go="login" data-i18n="account"></a>
+  </nav>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" class="lang" data-l="ar" title="العربية">AR</button>
+    <button type="button" class="lang" data-l="fr" title="Français">FR</button>
+    <button type="button" class="lang" data-l="en" title="English">EN</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= HOME ================= -->
+<section id="home" class="vue">
+  <div class="container">
+    <h1 data-i18n="welcome"></h1>
+    <p data-i18n="intro"></p>
+
+    <svg class="illus" viewBox="0 0 320 200" role="img" data-i18n-aria="svgAria">
+      <defs><linearGradient id="fond" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe9fb"/></linearGradient></defs>
+      <rect width="320" height="200" fill="url(#fond)"/>
+      <rect y="160" width="320" height="40" fill="#c9d6ef"/>
+      <circle cx="34" cy="34" r="16" fill="#f7b731"/><text x="34" y="39" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3c72" data-i18n="da"></text>
+      <text x="175" y="38" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e3c72" data-i18n="svgTitle"></text>
+      <rect x="18" y="62" width="170" height="88" rx="14" fill="#f7b731"/>
+      <rect x="30" y="74" width="34" height="30" rx="4" fill="#cfe8ff"/><rect x="70" y="74" width="34" height="30" rx="4" fill="#cfe8ff"/><rect x="110" y="74" width="34" height="30" rx="4" fill="#cfe8ff"/>
+      <rect x="152" y="74" width="26" height="62" rx="4" fill="#cfe8ff"/>
+      <rect x="18" y="118" width="130" height="6" fill="#1e3c72"/>
+      <circle cx="58" cy="152" r="15" fill="#2d3436"/><circle cx="58" cy="152" r="6" fill="#b2bec3"/>
+      <circle cx="148" cy="152" r="15" fill="#2d3436"/><circle cx="148" cy="152" r="6" fill="#b2bec3"/>
+      <rect x="211" y="144" width="6" height="16" fill="#636e72"/>
+      <rect x="198" y="88" width="32" height="56" rx="6" fill="#1e3c72"/>
+      <rect x="204" y="95" width="20" height="14" rx="2" fill="#2ecc71"/>
+      <path d="M208 102 l4 4 l8 -8" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M240 100 q8 8 0 16" stroke="#27ae60" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M246 94 q13 14 0 28" stroke="#27ae60" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M252 88 q18 20 0 40" stroke="#27ae60" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="268" y="62" width="40" height="76" rx="8" fill="#2d3436"/>
+      <rect x="272" y="70" width="32" height="56" rx="3" fill="#fff"/>
+      <rect x="275" y="82" width="26" height="17" rx="3" fill="#2a5298"/><rect x="275" y="87" width="26" height="4" fill="#f7b731"/>
+      <text x="288" y="115" text-anchor="middle" font-size="8" font-weight="bold" fill="#27ae60" data-i18n="svgPaid"></text>
+    </svg>
+
+    <button class="btn-grand btn-vert" onclick="go('inscription')" data-i18n="btnNew"></button>
+    <button class="btn-grand btn-bleu" onclick="go('login')" data-i18n="btnPrev"></button>
+  </div>
+
+  <div class="avantages">
+    <div class="carte"><div class="ico">⚡</div><h3 data-i18n="f1t"></h3><p data-i18n="f1d"></p></div>
+    <div class="carte"><div class="ico">💳</div><h3 data-i18n="f2t"></h3><p data-i18n="f2d"></p></div>
+    <div class="carte"><div class="ico">📩</div><h3 data-i18n="f3t"></h3><p data-i18n="f3d"></p></div>
+  </div>
+</section>
+
+<!-- ================= NEW SUBSCRIPTION ================= -->
+<section id="inscription" class="vue">
+  <div class="container">
+    <h1 data-i18n="subTitle"></h1>
+
+    <div class="tarifs" role="group" data-i18n-aria="tarifsAria">
+      <button type="button" class="tarif" data-d="1"><strong data-i18n="m1"></strong><span data-px="500"></span><small>&nbsp;</small></button>
+      <button type="button" class="tarif" data-d="3"><strong data-i18n="m3"></strong><span data-px="1200"></span><small data-save="300"></small></button>
+      <button type="button" class="tarif" data-d="6"><strong data-i18n="m6"></strong><span data-px="2000"></span><small data-save="1000"></small></button>
+      <button type="button" class="tarif" data-d="12"><strong data-i18n="m12"></strong><span data-px="3500"></span><small data-save="2500"></small></button>
+    </div>
+
+    <form id="formAbo" onsubmit="validerAbonnement(); return false;">
+      <input type="text" name="name" data-i18n-ph="famName" data-i18n-aria="famName">
+      <input type="email" name="email" data-i18n-ph="email" data-i18n-aria="email">
+      <input type="tel" name="telephone" inputmode="tel" data-i18n-ph="phone" data-i18n-aria="phone">
+
+      <select name="duree" id="subscription" onchange="showPrice()" data-i18n-aria="durAria">
+        <option value="" data-i18n="chooseDur"></option>
+        <option value="1" data-i18n="m1"></option>
+        <option value="3" data-i18n="m3"></option>
+        <option value="6" data-i18n="m6"></option>
+        <option value="12" data-i18n="m12"></option>
+      </select>
+
+      <h2 id="price"></h2>
+      <p id="validite"></p>
+      <p id="formError" class="erreur" role="alert" hidden></p>
+
+      <button type="button" class="btn-valider" onclick="validerAbonnement()" data-i18n="validate"></button>
+    </form>
+
+    <button class="btn-lien" onclick="go('home')" data-i18n="back"></button>
+  </div>
+</section>
+
+<!-- ================= PREVIOUS SUBSCRIPTION ================= -->
+<section id="login" class="vue">
+  <div class="container">
+    <h1 data-i18n="myTitle"></h1>
+    <p data-i18n="myIntro"></p>
+
+    <form id="formLogin" onsubmit="consulterCompte(); return false;">
+      <input type="text" id="idCompte" autocomplete="off" data-i18n-ph="idPh" data-i18n-aria="idAria" data-i18n-title="idTitle">
+      <button type="button" class="btn-valider" style="background:var(--bleu)" onclick="consulterCompte()" data-i18n="check"></button>
+    </form>
+
+    <div id="resultat" class="carte resultat" hidden></div>
+
+    <button class="btn-lien" onclick="go('home')" data-i18n="back"></button>
+  </div>
+</section>
+
+<!-- ================= SEARCHING ================= -->
+<section id="recherche" class="vue">
+  <div class="container">
+    <div class="spinner" id="spinner" aria-hidden="true"></div>
+    <h1 id="rTitle"></h1>
+
+    <p data-i18n="procIntro"></p>
+    <p data-i18n="willReceive"></p>
+
+    <ul class="etapes" id="etapes">
+      <li class="fait" data-i18n="st1"></li>
+      <li class="cours" data-i18n="st2"></li>
+      <li class="attente" data-i18n="st3"></li>
+    </ul>
+
+    <div id="idCard" class="carte" hidden>
+      <p class="bigid" id="idShow" hidden></p>
+      <p id="idMail"></p>
+      <button type="button" class="btn-valider" id="btnRetry" hidden onclick="envoyerMail(dernierCompte)" data-i18n="retry"></button>
+    </div>
+
+    <button class="btn-grand btn-bleu" onclick="go('login')" data-i18n="haveId"></button>
+    <button class="btn-lien" onclick="go('home')" data-i18n="back"></button>
+  </div>
+</section>
+
+</main>
+
+<footer>© <span id="annee"></span> Smart Payment – <span data-i18n="footer"></span></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   EMAIL SETTINGS – the Account ID is sent by email with EmailJS (free, works
+   from a plain HTML file, no server needed). Fill the 3 values below.
+   --- EmailJS steps ---
+   1) Create a free account on https://www.emailjs.com
+   2) Add an "Email Service" and connect wahibadjerboub@gmail.com (Gmail)
+   3) Create a template that uses: {{to_email}}, {{to_name}}, {{id_compte}},
+      {{duration}}, {{expires}}  (set "To email" = {{to_email}})
+   4) Paste the 3 values below.
+   ===================================================================== */
+const EMAILJS = { publicKey:'', serviceId:'', templateId:'' };
+
+/* While the EmailJS values above are empty, no email can be sent. With this set to
+   true, the Account ID is then shown on the page so the site still works for testing.
+   Set it to false to NEVER show the ID on the page (only by email). */
+const AFFICHER_ID_SANS_EMAIL = true;
+
+/* ---------- Prices ---------- */
+const PRIX = {1:500, 3:1200, 6:2000, 12:3500};
+
+/* ---------- Translations ---------- */
+const TXT = {
+en:{
+ title:"Smart Payment – Electronic Transport Payment", da:"DA",
+ home:"Home", newsub:"New Subscription", account:"My Account", welcome:"Welcome",
+ intro:"Smart Payment: pay for your bus trips electronically, subscribe in a few clicks and receive your Account ID by email.",
+ svgAria:"Electronic payment in public transport", svgTitle:"Contactless payment", svgPaid:"PAID ✔",
+ btnNew:"🟢 New Subscription", btnPrev:"🔵 Previous Subscription",
+ f1t:"Fast", f1d:"Sign up in less than a minute, no need to travel.",
+ f2t:"Clear pricing", f2d:"From 1 to 12 months: the longer the plan, the more you save.",
+ f3t:"ID by email", f3d:"Your Account ID is sent to you as soon as your request is validated.",
+ subTitle:"New Subscription", tarifsAria:"Choose a duration",
+ m1:"1 Month", m3:"3 Months", m6:"6 Months", m12:"12 Months", save:"Save {n} DA",
+ famName:"Family Name", email:"Email", phone:"Phone number", chooseDur:"Choose the duration", durAria:"Duration",
+ price:"Price: {n} DA", validUntil:"Valid until {d}", validate:"Validate", back:"← Back to home",
+ errName:"Please enter your family name.", errEmail:"Please enter a valid email address.",
+ errPhone:"Please enter a valid phone number (e.g. 0550123456).", errDur:"Please choose the subscription duration.",
+ myTitle:"My Subscription", myIntro:"Enter the Account ID you received by email or SMS to view your subscription.",
+ idPh:"Account ID (e.g. C12345)", idTitle:"Format: C followed by 5 digits", idAria:"Account ID", check:"Check",
+ notFound:"Account ID not found on this device.",
+ rName:"Name", rId:"Account ID", rDur:"Duration", rExp:"Expires on", rStatus:"Status", active:"Active", expired:"Expired",
+ searchTitle:"Searching...", doneTitle:"Request approved",
+ procIntro:"Your request is being processed.", willReceive:"You will receive your Account ID by Email or SMS.",
+ st1:"Request recorded", st2:"Checking your file", st3:"Sending your Account ID", haveId:"I already have my Account ID",
+ mailSending:"Sending the email...", mailSent:"Your Account ID has been sent to {e}. Check your inbox (and your spam folder).",
+ mailFail:"The email could not be sent. Please check your address and try again.",
+ mailOff:"Email sending is not set up yet: the site owner must add the EmailJS keys.", mailOffShow:"Email sending is not set up yet, so your Account ID is shown here. Please keep it.", retry:"Send it again",
+ footer:"Smart transport project"},
+fr:{
+ title:"Smart Payment – Paiement électronique du transport", da:"DA",
+ home:"Accueil", newsub:"Nouvel abonnement", account:"Mon compte", welcome:"Bienvenue",
+ intro:"Smart Payment : payez vos trajets de bus en ligne, abonnez-vous en quelques clics et recevez votre ID Compte par e-mail.",
+ svgAria:"Paiement électronique dans les transports en commun", svgTitle:"Paiement sans contact", svgPaid:"PAYÉ ✔",
+ btnNew:"🟢 Nouvel abonnement", btnPrev:"🔵 Abonnement précédent",
+ f1t:"Rapide", f1d:"Inscription en moins d’une minute, sans déplacement.",
+ f2t:"Tarifs clairs", f2d:"De 1 à 12 mois : plus la durée est longue, plus vous économisez.",
+ f3t:"ID par e-mail", f3d:"Votre ID Compte vous est envoyé dès la validation de votre demande.",
+ subTitle:"Nouvel abonnement", tarifsAria:"Choisir une durée",
+ m1:"1 Mois", m3:"3 Mois", m6:"6 Mois", m12:"12 Mois", save:"Économie {n} DA",
+ famName:"Nom de famille", email:"E-mail", phone:"Numéro de téléphone", chooseDur:"Choisir la durée", durAria:"Durée",
+ price:"Prix : {n} DA", validUntil:"Valable jusqu’au {d}", validate:"Valider", back:"← Retour à l’accueil",
+ errName:"Veuillez saisir votre nom de famille.", errEmail:"Veuillez saisir une adresse e-mail valide.",
+ errPhone:"Veuillez saisir un numéro de téléphone valide (ex. 0550123456).", errDur:"Veuillez choisir la durée de l’abonnement.",
+ myTitle:"Mon abonnement", myIntro:"Saisissez l’ID Compte reçu par e-mail ou SMS pour consulter votre abonnement.",
+ idPh:"ID Compte (ex. C12345)", idTitle:"Format : C suivi de 5 chiffres", idAria:"ID Compte", check:"Consulter",
+ notFound:"ID Compte introuvable sur cet appareil.",
+ rName:"Nom", rId:"ID Compte", rDur:"Durée", rExp:"Expire le", rStatus:"Statut", active:"Actif", expired:"Expiré",
+ searchTitle:"Recherche en cours...", doneTitle:"Demande validée",
+ procIntro:"Votre demande est en traitement.", willReceive:"Vous recevrez votre ID Compte par e-mail ou SMS.",
+ st1:"Demande enregistrée", st2:"Vérification du dossier", st3:"Envoi de votre ID Compte", haveId:"J’ai déjà mon ID Compte",
+ mailSending:"Envoi de l’e-mail...", mailSent:"Votre ID Compte a été envoyé à {e}. Vérifiez votre boîte de réception (et vos spams).",
+ mailFail:"L’e-mail n’a pas pu être envoyé. Vérifiez votre adresse et réessayez.",
+ mailOff:"L’envoi d’e-mails n’est pas encore configuré : le propriétaire du site doit ajouter les clés EmailJS.", mailOffShow:"L’envoi d’e-mails n’est pas encore configuré : votre ID Compte s’affiche donc ici. Conservez-le.", retry:"Renvoyer",
+ footer:"Projet de transport intelligent"},
+ar:{
+ title:"Smart Payment – الدفع الإلكتروني للنقل", da:"دج",
+ home:"الرئيسية", newsub:"اشتراك جديد", account:"حسابي", welcome:"مرحباً",
+ intro:"Smart Payment: ادفع رحلات الحافلة إلكترونياً، واشترك ببضع نقرات، واستلم رقم حسابك (ID) عبر البريد الإلكتروني.",
+ svgAria:"الدفع الإلكتروني في النقل العمومي", svgTitle:"دفع بدون تلامس", svgPaid:"تم الدفع ✔",
+ btnNew:"🟢 اشتراك جديد", btnPrev:"🔵 اشتراك سابق",
+ f1t:"سريع", f1d:"سجّل في أقل من دقيقة دون أي تنقّل.",
+ f2t:"أسعار واضحة", f2d:"من شهر إلى 12 شهراً: كلما طالت المدة زاد التوفير.",
+ f3t:"الـ ID عبر البريد", f3d:"يصلك رقم حسابك فور اعتماد طلبك.",
+ subTitle:"اشتراك جديد", tarifsAria:"اختر المدة",
+ m1:"شهر واحد", m3:"3 أشهر", m6:"6 أشهر", m12:"12 شهراً", save:"وفّر {n} دج",
+ famName:"اللقب", email:"البريد الإلكتروني", phone:"رقم الهاتف", chooseDur:"اختر المدة", durAria:"المدة",
+ price:"السعر: {n} دج", validUntil:"صالح حتى {d}", validate:"تأكيد", back:"→ العودة إلى الرئيسية",
+ errName:"يرجى إدخال اللقب.", errEmail:"يرجى إدخال بريد إلكتروني صالح.",
+ errPhone:"يرجى إدخال رقم هاتف صالح (مثال: 0550123456).", errDur:"يرجى اختيار مدة الاشتراك.",
+ myTitle:"اشتراكي", myIntro:"أدخل رقم الحساب (ID) الذي وصلك عبر البريد أو الرسائل القصيرة لعرض اشتراكك.",
+ idPh:"رقم الحساب (مثال: C12345)", idTitle:"الصيغة: حرف C متبوع بـ 5 أرقام", idAria:"رقم الحساب", check:"عرض",
+ notFound:"رقم الحساب غير موجود على هذا الجهاز.",
+ rName:"الاسم", rId:"رقم الحساب", rDur:"المدة", rExp:"ينتهي في", rStatus:"الحالة", active:"ساري", expired:"منتهي",
+ searchTitle:"جارٍ البحث...", doneTitle:"تم اعتماد الطلب",
+ procIntro:"طلبك قيد المعالجة.", willReceive:"سيصلك رقم حسابك عبر البريد الإلكتروني أو الرسائل القصيرة.",
+ st1:"تم تسجيل الطلب", st2:"جارٍ فحص الملف", st3:"إرسال رقم حسابك", haveId:"لدي رقم حساب بالفعل",
+ mailSending:"جارٍ إرسال البريد...", mailSent:"تم إرسال رقم حسابك إلى {e}. تحقق من صندوق الوارد (ومن البريد المزعج).",
+ mailFail:"تعذّر إرسال البريد الإلكتروني. تحقق من عنوانك وأعد المحاولة.",
+ mailOff:"إرسال البريد الإلكتروني غير مُفعّل بعد: على صاحب الموقع إضافة مفاتيح EmailJS.", mailOffShow:"إرسال البريد الإلكتروني غير مُفعّل بعد، لذلك يظهر رقم حسابك هنا. احتفظ به.", retry:"إعادة الإرسال",
+ footer:"مشروع النقل الذكي"}
+};
+const LOCALE = {en:'en-GB', fr:'fr-FR', ar:'ar-u-nu-latn'};
+let lang = 'en';
+try{ const l = localStorage.getItem('sp_lang'); if(TXT[l]) lang = l; }catch(e){}
+
+function t(k, v){
+  let s = (TXT[lang][k] !== undefined ? TXT[lang][k] : TXT.en[k]) || k;
+  if(v) for(const x in v) s = s.replace('{'+x+'}', v[x]);
+  return s;
+}
+const $  = id => document.getElementById(id);
+const $$ = sel => document.querySelectorAll(sel);
+function fmtDate(iso){ return new Date(iso+'T00:00:00').toLocaleDateString(LOCALE[lang],{day:'2-digit',month:'long',year:'numeric'}); }
+
+/* ---------- Page navigation ---------- */
+const VUES = ['home','inscription','login','recherche'];
+function show(v){
+  if(!VUES.includes(v)) v = 'home';
+  VUES.forEach(n => $(n).classList.toggle('actif', n===v));
+  $$('.nav a').forEach(a => a.classList.toggle('actif', a.dataset.v===v));
+  window.scrollTo(0,0);
+  if(v==='recherche') animerEtapes();
+}
+function go(v){ show(v); try{ history.replaceState(null,'','#'+v); }catch(e){} }
+function route(){ let h='home'; try{ h = location.hash.replace('#',''); }catch(e){} show(h); }
+window.addEventListener('hashchange', route);
+$$('[data-go]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); go(el.dataset.go); }));
+
+/* ---------- Language ---------- */
+function applyLang(){
+  const h = document.documentElement; h.lang = lang; h.dir = lang==='ar' ? 'rtl' : 'ltr';
+  document.title = t('title');
+  $$('[data-i18n]').forEach(e => e.textContent = t(e.dataset.i18n));
+  $$('[data-i18n-ph]').forEach(e => e.placeholder = t(e.dataset.i18nPh));
+  $$('[data-i18n-aria]').forEach(e => e.setAttribute('aria-label', t(e.dataset.i18nAria)));
+  $$('[data-i18n-title]').forEach(e => e.title = t(e.dataset.i18nTitle));
+  $$('[data-px]').forEach(e => e.textContent = e.dataset.px + ' ' + t('da'));
+  $$('[data-save]').forEach(e => e.textContent = t('save',{n:e.dataset.save}));
+  $$('.lang').forEach(b => { const on = b.dataset.l===lang; b.classList.toggle('actif',on); b.setAttribute('aria-pressed',on); });
+  showPrice(); renderResultat(); renderRecherche();
+}
+$$('.lang').forEach(b => b.addEventListener('click', () => {
+  lang = b.dataset.l; try{ localStorage.setItem('sp_lang',lang); }catch(e){}
+  applyLang();
+}));
+
+/* ---------- Price and validity date ---------- */
+function showPrice(){
+  const m = $('subscription').value;
+  $('price').textContent = t('price',{n: PRIX[m] || 0});
+  $('validite').textContent = m ? t('validUntil',{d: fmtDate(ajouterMois(+m))}) : '';
+  $$('.tarif').forEach(x => x.classList.toggle('choisi', x.dataset.d===m));
+  $('formError').hidden = true;
+}
+$$('.tarif').forEach(x => x.addEventListener('click', () => { $('subscription').value = x.dataset.d; showPrice(); }));
+
+function iso(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function ajouterMois(n){ const d = new Date(); d.setMonth(d.getMonth()+n); return iso(d); }
+
+/* ---------- Toast ---------- */
+let toastTimer;
+function toast(msg, erreur){
+  const el = $('toast'); el.textContent = msg; el.className = 'visible' + (erreur ? ' erreur' : '');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.className = '', 4000);
+}
+
+/* ---------- Storage (accounts saved in this browser) ---------- */
+let mem = {};
+function lireClients(){ try{ return JSON.parse(localStorage.getItem('sp_clients') || '{}'); }catch(e){ return mem; } }
+function ecrireClients(o){ mem = o; try{ localStorage.setItem('sp_clients', JSON.stringify(o)); }catch(e){} }
+function nouvelId(){
+  const all = lireClients(); let id;
+  do{ id = 'C' + (10000 + Math.floor(Math.random()*90000)); }while(all[id]);
+  return id;
+}
+
+/* ---------- Email (EmailJS) ---------- */
+function chargerEmailJS(){
+  return new Promise((ok, ko) => {
+    if(window.emailjs) return ok();
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js';
+    s.onload = ok; s.onerror = ko; document.head.appendChild(s);
+  });
+}
+async function envoyerMail(c){
+  const avecEmailJS = EMAILJS.publicKey && EMAILJS.serviceId && EMAILJS.templateId;
+  if(!avecEmailJS){ dernierCompte.mail = 'off'; renderRecherche(); return; }
+  dernierCompte.mail = 'sending'; renderRecherche();
+  try{
+    await chargerEmailJS();
+    await emailjs.send(EMAILJS.serviceId, EMAILJS.templateId,
+      {to_email:c.email, to_name:c.name, id_compte:c.id, duration:t('m'+c.mois), expires:c.expiration, lang:lang},
+      {publicKey: EMAILJS.publicKey});
+    dernierCompte.mail = 'sent';
+  }catch(e){ dernierCompte.mail = 'fail'; }
+  renderRecherche();
+}
+
+/* ---------- "Validate": check, save, go to the next page ---------- */
+let dernierCompte = null, fini = false;
+function validerAbonnement(){
+  const f = $('formAbo'), el = f.elements, err = $('formError');
+  const nom = el['name'], mail = el['email'], tel = el['telephone'], duree = el['duree'];
+  function stop(champ, k){ err.textContent = t(k); err.hidden = false; champ.focus(); }
+
+  tel.value = tel.value.replace(/[\s.\-()]/g,'');
+  if(nom.value.trim().length < 2) return stop(nom,'errName');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim())) return stop(mail,'errEmail');
+  if(!/^\+?[0-9]{9,13}$/.test(tel.value)) return stop(tel,'errPhone');
+  if(!duree.value) return stop(duree,'errDur');
+  err.hidden = true;
+
+  const mois = +duree.value;
+  const c = {id:nouvelId(), name:nom.value.trim(), email:mail.value.trim(), telephone:tel.value,
+             mois:mois, activation:iso(new Date()), expiration:ajouterMois(mois)};
+  const all = lireClients(); all[c.id] = c; ecrireClients(all);
+
+  dernierCompte = Object.assign({mail:'off'}, c);
+  f.reset(); showPrice();
+  go('recherche');
+  envoyerMail(c);
+}
+
+/* ---------- Searching page ---------- */
+let etapesTimer;
+function animerEtapes(){
+  const li = $$('#etapes li');
+  li[0].className = 'fait'; li[1].className = 'cours'; li[2].className = 'attente';
+  fini = false; renderRecherche();
+  clearTimeout(etapesTimer);
+  etapesTimer = setTimeout(() => {
+    li[1].className = 'fait'; li[2].className = 'fait'; fini = true; renderRecherche();
+  }, 3500);
+}
+function renderRecherche(){
+  $('rTitle').textContent = t(fini ? 'doneTitle' : 'searchTitle');
+  $('spinner').style.display = fini ? 'none' : 'block';
+  const card = $('idCard');
+  if(!(fini && dernierCompte)){ card.hidden = true; return; }
+  card.hidden = false;
+  const m = dernierCompte.mail;
+  $('idMail').textContent = m==='sent' ? t('mailSent',{e:dernierCompte.email}) : m==='sending' ? t('mailSending')
+                          : m==='fail' ? t('mailFail') : t(AFFICHER_ID_SANS_EMAIL ? 'mailOffShow' : 'mailOff');
+  const montrer = m==='off' && AFFICHER_ID_SANS_EMAIL;
+  $('idShow').hidden = !montrer; $('idShow').textContent = montrer ? dernierCompte.id : '';
+  $('btnRetry').hidden = m!=='fail';
+}
+
+/* ---------- Previous subscription ---------- */
+let dernierResultat = null;
+function consulterCompte(){
+  const id = $('idCompte').value.trim().toUpperCase();
+  if(!/^C[0-9]{5}$/.test(id)){ toast(t('idTitle'), true); return; }
+  const c = lireClients()[id];
+  if(!c){ dernierResultat = null; renderResultat(); toast(t('notFound'), true); return; }
+  dernierResultat = c; renderResultat();
+}
+function renderResultat(){
+  const zone = $('resultat');
+  if(!dernierResultat){ zone.hidden = true; return; }
+  const c = dernierResultat, actif = c.expiration >= iso(new Date());
+  zone.innerHTML = '<dl></dl>';
+  const dl = zone.firstChild;
+  [['rName', c.name], ['rId', c.id], ['rDur', t('m'+c.mois)], ['rExp', fmtDate(c.expiration)]].forEach(r => {
+    const a = document.createElement('dt'), b = document.createElement('dd');
+    a.textContent = t(r[0]); b.textContent = r[1]; dl.append(a, b);
+  });
+  const a = document.createElement('dt'), b = document.createElement('dd'), s = document.createElement('span');
+  a.textContent = t('rStatus'); s.className = 'badge ' + (actif ? 'ok' : 'exp'); s.textContent = t(actif ? 'active' : 'expired');
+  b.appendChild(s); dl.append(a, b);
+  zone.hidden = false;
+}
+
+$('annee').textContent = new Date().getFullYear();
+applyLang();
+route();
+</script>
+</body>
+</html>
