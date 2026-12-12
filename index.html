@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Smart Payment</title>
+<title>Smart Transport</title>
+<link rel="icon" id="favicon" type="image/png" href="data:,">
 <style>
 :root{
   --bleu1:#1e3c72; --bleu2:#2a5298; --vert:#27ae60; --bleu:#2980b9;
@@ -15,10 +16,11 @@ body{
   background:linear-gradient(to right,var(--bleu1),var(--bleu2)); background-attachment:fixed;
   color:var(--texte); text-align:center; display:flex; flex-direction:column;
 }
-/* ---------- Top bar ---------- */
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding:12px 24px;
   background:rgba(0,0,0,.18);backdrop-filter:blur(6px);position:sticky;top:0;z-index:5}
-.brand{font-weight:bold;font-size:20px;color:#fff;text-decoration:none}
+.brand{font-weight:bold;font-size:20px;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo{height:38px;width:auto}
+.logo.hero{display:block;height:110px;margin:0 auto 14px}
 .nav{display:flex;gap:6px;flex-wrap:wrap}
 .nav a{color:var(--doux);text-decoration:none;padding:8px 14px;border-radius:20px;font-size:15px}
 .nav a:hover,.nav a.actif{background:var(--verre);color:#fff}
@@ -27,7 +29,6 @@ body{
 .lang.actif{background:#fff;color:#1e3c72;font-weight:bold}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
 
-/* ---------- Layout ---------- */
 main{flex:1}
 .container{margin:50px auto 30px;padding:0 20px;max-width:560px}
 .vue{display:none}
@@ -37,7 +38,6 @@ h2{margin:18px 0 6px}
 p{line-height:1.6;color:var(--doux)}
 .illus{display:block;width:320px;max-width:100%;margin:0 auto 30px;border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
 
-/* ---------- Buttons ---------- */
 button{font-family:inherit}
 .btn-grand{display:block;width:260px;max-width:100%;margin:15px auto;padding:15px;font-size:18px;border:none;border-radius:30px;cursor:pointer;color:#fff;transition:opacity .2s}
 .btn-vert{background:var(--vert)}
@@ -45,20 +45,27 @@ button{font-family:inherit}
 .btn-grand:hover{opacity:.85}
 .btn-lien{background:none;border:none;color:var(--doux);cursor:pointer;text-decoration:underline;margin-top:14px;font-size:15px}
 
-/* ---------- Home ---------- */
 .avantages{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:50px auto 0;max-width:900px;padding:0 20px}
 .carte{background:var(--verre);border:1px solid var(--bord);border-radius:16px;padding:20px}
 .carte h3{margin:6px 0}
 .carte .ico{font-size:30px}
 
-/* ---------- Forms ---------- */
 form{display:flex;flex-direction:column;width:100%;max-width:340px;margin:auto;text-align:start}
 input,select{margin:6px 0;padding:14px;border:none;border-radius:12px;font-size:16px;font-family:inherit;width:100%}
 .btn-valider{margin-top:18px;padding:14px;border:none;border-radius:25px;background:var(--vert);color:#fff;font-size:18px;cursor:pointer}
 .btn-valider:hover{opacity:.85}
+.btn-valider:disabled{opacity:.6;cursor:wait}
 #price{font-size:26px;text-align:center;margin:20px 0 4px}
 #validite{text-align:center;font-size:14px;min-height:20px;margin:0}
 .erreur{background:#c0392b;color:#fff;border-radius:10px;padding:10px 14px;margin:14px 0 0;text-align:center}
+
+/* ---------- Client / Agent switch ---------- */
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:340px;margin:0 auto 18px}
+.role{padding:13px;border-radius:25px;border:1px solid var(--bord);background:var(--verre);color:#fff;cursor:pointer;font-size:16px}
+.role:hover{background:rgba(255,255,255,.18)}
+.role.choisi{background:var(--vert);border-color:var(--vert);font-weight:bold}
+.hint{font-size:14px;margin:0 0 14px}
+.only-client.cache,.only-agent.cache,#pwWrap.cache,#idCompte2.cache{display:none}
 
 /* ---------- Plans ---------- */
 .tarifs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:340px;margin:0 auto 18px}
@@ -89,6 +96,49 @@ input,select{margin:6px 0;padding:14px;border:none;border-radius:12px;font-size:
 .badge{display:inline-block;padding:3px 12px;border-radius:20px;font-size:14px}
 .badge.ok{background:var(--vert)}
 .badge.exp{background:#c0392b}
+.badge.agent{background:#8e44ad}
+.sessionbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px;padding:12px 16px}
+.sessionbar[hidden]{display:none}
+.pwwrap{position:relative}
+.pwwrap input{padding-inline-end:48px}
+.pwwrap button{position:absolute;top:50%;inset-inline-end:10px;transform:translateY(-50%);background:none;border:none;font-size:20px;cursor:pointer;padding:4px}
+.container.wide{max-width:1040px}
+.tools select{margin:0;padding:10px;font-size:14px;width:auto;flex:1;min-width:130px}
+#adminStats span{background:var(--verre);border:1px solid var(--bord);border-radius:12px;padding:8px 12px}
+#adminPage h3{margin:22px 0 10px;text-align:start}
+.badge.bl{background:#2e86c1}.badge.bl2{background:#1e88ff}.badge.tp{background:#e67e22}
+.btn-out{padding:9px 18px;border:none;border-radius:20px;background:#c0392b;color:#fff;cursor:pointer;font-size:15px}
+.btn-out:hover{opacity:.85}
+#agentDash{margin-top:22px}
+.dash{display:block;width:100%;max-width:340px;margin:10px auto;padding:14px;border:none;border-radius:25px;color:#fff;font-size:17px;cursor:pointer;transition:opacity .2s,box-shadow .2s}
+.dash:hover{opacity:.88}
+.dash.sel{box-shadow:0 0 0 3px #ffd166}
+.d-create{background:#2eb83e}.d-topup{background:#2e86c1}.d-renew{background:#1e88ff}.d-toggle{background:#e0474c}
+.dashmsg{border-radius:10px;padding:10px 14px;margin:12px 0 0;text-align:center;color:#fff}
+.dashmsg.ok{background:rgba(39,174,96,.55)}
+.dashmsg.ko{background:#c0392b}
+#dashBody .btn-valider{width:100%}
+#dashBody .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#tripResult.ok{border-color:#2ecc71;background:rgba(39,174,96,.28)}
+#tripResult.ko{border-color:#e74c3c;background:rgba(192,57,43,.35)}
+#tripResult p{margin:4px 0;color:#fff}
+
+/* ---------- Agent panel ---------- */
+#agentPanel{max-width:100%}
+#agentPanel h3{margin:0 0 12px;text-align:center}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tools input{margin:0;flex:1;min-width:150px;padding:10px;font-size:14px}
+.tools button{padding:10px 14px;border:none;border-radius:12px;background:var(--bleu);color:#fff;cursor:pointer}
+.scroll{overflow-x:auto}
+.table-agent{width:100%;border-collapse:collapse;font-size:13px;min-width:680px}
+.table-agent th,.table-agent td{padding:8px 6px;border-bottom:1px solid var(--bord);text-align:start}
+.table-agent th{color:var(--doux);font-weight:normal}
+.table-agent td.id{font-weight:bold;direction:ltr}
+.mini{border:none;border-radius:8px;padding:5px 9px;cursor:pointer;color:#fff;font-size:12px;margin:0 2px}
+.mini.renew{background:var(--vert)}
+.mini.del{background:#c0392b}
+.mini.bal{background:var(--bleu)}
+.stats{display:flex;gap:10px;justify-content:center;margin-bottom:12px;font-size:14px;flex-wrap:wrap}
 
 #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,120px);background:#fff;color:#1e3c72;padding:12px 20px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .3s;z-index:10;max-width:90%}
 #toast.visible{transform:translate(-50%,0)}
@@ -107,11 +157,12 @@ footer{padding:20px;color:var(--doux);font-size:13px}
 <body>
 
 <header class="topbar">
-  <a class="brand" href="#home" data-go="home">💳 Smart Payment</a>
+  <a class="brand" href="#home" data-go="home"><img class="logo" alt="">Smart Transport</a>
   <nav class="nav">
     <a href="#home" data-v="home" data-go="home" data-i18n="home"></a>
     <a href="#inscription" data-v="inscription" data-go="inscription" data-i18n="newsub"></a>
     <a href="#login" data-v="login" data-go="login" data-i18n="account"></a>
+    <a href="#trajet" data-v="trajet" data-go="trajet" data-i18n="tripNav"></a>
   </nav>
   <div class="langs" role="group" aria-label="Language">
     <button type="button" class="lang" data-l="ar" title="العربية">AR</button>
@@ -125,6 +176,7 @@ footer{padding:20px;color:var(--doux);font-size:13px}
 <!-- ================= HOME ================= -->
 <section id="home" class="vue">
   <div class="container">
+    <img class="logo hero" alt="Smart Transport">
     <h1 data-i18n="welcome"></h1>
     <p data-i18n="intro"></p>
 
@@ -169,19 +221,27 @@ footer{padding:20px;color:var(--doux);font-size:13px}
   <div class="container">
     <h1 data-i18n="subTitle"></h1>
 
-    <div class="tarifs" role="group" data-i18n-aria="tarifsAria">
-      <button type="button" class="tarif" data-d="1"><strong data-i18n="m1"></strong><span data-px="500"></span><small>&nbsp;</small></button>
-      <button type="button" class="tarif" data-d="3"><strong data-i18n="m3"></strong><span data-px="1200"></span><small data-save="300"></small></button>
-      <button type="button" class="tarif" data-d="6"><strong data-i18n="m6"></strong><span data-px="2000"></span><small data-save="1000"></small></button>
-      <button type="button" class="tarif" data-d="12"><strong data-i18n="m12"></strong><span data-px="3500"></span><small data-save="2500"></small></button>
+    <div class="roles" role="group" data-i18n-aria="roleAria">
+      <button type="button" class="role choisi" data-role="client" data-i18n="roleClient"></button>
+      <button type="button" class="role" data-role="agent" data-i18n="roleAgent"></button>
     </div>
+
+    <!-- Plans (clients only) -->
+    <div class="tarifs only-client" role="group" data-i18n-aria="tarifsAria">
+      <button type="button" class="tarif" data-d="1"><strong data-i18n="m1"></strong><span data-px="100"></span><small>&nbsp;</small></button>
+      <button type="button" class="tarif" data-d="3"><strong data-i18n="m3"></strong><span data-px="250"></span><small data-save="50"></small></button>
+      <button type="button" class="tarif" data-d="6"><strong data-i18n="m6"></strong><span data-px="400"></span><small data-save="200"></small></button>
+      <button type="button" class="tarif" data-d="12"><strong data-i18n="m12"></strong><span data-px="500"></span><small data-save="700"></small></button>
+    </div>
+
+    <p class="hint only-agent cache" data-i18n="agentHint"></p>
 
     <form id="formAbo" onsubmit="validerAbonnement(); return false;">
       <input type="text" name="name" data-i18n-ph="famName" data-i18n-aria="famName">
       <input type="email" name="email" data-i18n-ph="email" data-i18n-aria="email">
       <input type="tel" name="telephone" inputmode="tel" data-i18n-ph="phone" data-i18n-aria="phone">
 
-      <select name="duree" id="subscription" onchange="showPrice()" data-i18n-aria="durAria">
+      <select name="duree" id="subscription" class="only-client" onchange="showPrice()" data-i18n-aria="durAria">
         <option value="" data-i18n="chooseDur"></option>
         <option value="1" data-i18n="m1"></option>
         <option value="3" data-i18n="m3"></option>
@@ -189,35 +249,183 @@ footer{padding:20px;color:var(--doux);font-size:13px}
         <option value="12" data-i18n="m12"></option>
       </select>
 
-      <h2 id="price"></h2>
-      <p id="validite"></p>
+      <input type="text" id="agAdmin" class="only-agent cache" autocomplete="off" data-i18n-ph="agAdminPh" data-i18n-aria="agAdminPh">
+      <input type="password" id="agCode" class="only-agent cache" autocomplete="new-password" data-i18n-ph="agentCode" data-i18n-aria="agentCode">
+
+      <h2 id="price" class="only-client"></h2>
+      <p id="validite" class="only-client"></p>
       <p id="formError" class="erreur" role="alert" hidden></p>
 
-      <button type="button" class="btn-valider" onclick="validerAbonnement()" data-i18n="validate"></button>
+      <button type="button" class="btn-valider" id="btnValider" onclick="validerAbonnement()" data-i18n="validate"></button>
     </form>
 
     <button class="btn-lien" onclick="go('home')" data-i18n="back"></button>
   </div>
 </section>
 
-<!-- ================= PREVIOUS SUBSCRIPTION ================= -->
+<!-- ================= MY ACCOUNT ================= -->
 <section id="login" class="vue">
-  <div class="container">
+  <div class="container" id="loginBox">
     <h1 data-i18n="myTitle"></h1>
-    <p data-i18n="myIntro"></p>
+
+    <div id="loginChoose">
+      <p data-i18n="loginAsk"></p>
+      <div class="roles" role="group" style="grid-template-columns:repeat(3,1fr);max-width:440px">
+        <button type="button" class="role" data-lrole="client" data-i18n="roleClient"></button>
+        <button type="button" class="role" data-lrole="agent" data-i18n="roleAgent"></button>
+        <button type="button" class="role" data-lrole="admin" data-i18n="roleAdmin"></button>
+      </div>
+    </div>
+
+    <div id="loginFormWrap" hidden>
+    <p id="loginIntro"></p>
 
     <form id="formLogin" onsubmit="consulterCompte(); return false;">
       <input type="text" id="idCompte" autocomplete="off" data-i18n-ph="idPh" data-i18n-aria="idAria" data-i18n-title="idTitle">
-      <button type="button" class="btn-valider" style="background:var(--bleu)" onclick="consulterCompte()" data-i18n="check"></button>
+      <input type="text" id="idCompte2" autocomplete="off" data-i18n-ph="accLoginPh" data-i18n-aria="accLoginPh">
+      <div id="pwWrap" class="pwwrap cache"><input type="password" id="agentCodeLogin" autocomplete="off" data-i18n-ph="agentCode" data-i18n-aria="agentCode"><button type="button" id="pwEye" aria-label="show / hide">👁</button></div>
+      <button type="button" class="btn-valider" id="btnCheck" style="background:var(--bleu)" onclick="consulterCompte()" data-i18n="check"></button>
     </form>
+    <button type="button" class="btn-lien" id="loginChange" data-i18n="changeType"></button>
+    <button type="button" class="btn-lien" id="adminRegToggle" data-i18n="adRegLink" hidden></button>
+    <div id="adminReg" class="carte" hidden style="max-width:340px;margin:12px auto 0;text-align:start">
+      <input type="text" id="arName" data-i18n-ph="arName">
+      <input type="text" id="arUser" autocomplete="off" data-i18n-ph="arUser">
+      <input type="password" id="arPass" autocomplete="new-password" data-i18n-ph="pwPh">
+      <input type="password" id="arCode" autocomplete="off" data-i18n-ph="arCode">
+      <button type="button" class="btn-valider" id="arBtn" style="width:100%" data-i18n="adRegBtn"></button>
+      <p id="arMsg" class="dashmsg" hidden></p>
+    </div>
+    </div>
+
+    <div id="sessionBar" class="carte sessionbar" hidden>
+      <span id="sessionName"></span>
+      <button type="button" class="btn-out" id="btnLogout" data-i18n="logout"></button>
+    </div>
+
+    <div id="adminDash" class="carte" hidden>
+      <div id="adminMenu">
+        <h2 data-i18n="adTitle" style="margin-top:0"></h2>
+        <p id="adminWho" style="margin:0 0 4px"></p>
+        <p data-i18n="adSub"></p>
+        <button type="button" class="dash d-create" id="btnViewTx" data-i18n="adView"></button>
+        <button type="button" class="dash d-topup" id="btnViewAgents" data-i18n="adAgents"></button>
+        <button type="button" class="dash d-renew" id="btnViewTerms" data-i18n="adTerms"></button>
+        <button type="button" class="dash d-toggle" id="btnAdminOut" data-i18n="logout"></button>
+      </div>
+      <div id="adminPage" hidden>
+        <h2 data-i18n="adTxTitle" style="margin-top:0"></h2>
+        <p data-i18n="adTxSub"></p>
+        <div id="adminStats" class="stats"></div>
+        <div class="tools">
+          <select id="fType"></select>
+          <select id="fAgent"></select>
+          <select id="fPer"></select>
+          <input type="search" id="fQ" data-i18n-ph="fSearch">
+          <button type="button" id="fRefresh" data-i18n="refresh"></button>
+        </div>
+        <h3 data-i18n="secOps"></h3>
+        <div class="scroll" id="adminTx"></div>
+        <h3 data-i18n="secRiders"></h3>
+        <div class="scroll" id="adminRiders"></div>
+        <button type="button" class="btn-lien" id="adminBack" data-i18n="dashBack"></button>
+      </div>
+      <div id="adminAgentsPage" hidden>
+        <h2 data-i18n="agTitle" style="margin-top:0"></h2>
+        <p data-i18n="agSub"></p>
+        <div class="carte" style="max-width:380px;margin:0 auto 10px;text-align:start">
+          <h3 data-i18n="agNew" style="margin-top:0;text-align:center"></h3>
+          <input type="text" id="agName" data-i18n-ph="famName">
+          <input type="email" id="agEmail" data-i18n-ph="email">
+          <input type="tel" id="agPhone" inputmode="tel" data-i18n-ph="phone">
+          <input type="password" id="agPass" autocomplete="new-password" data-i18n-ph="agentCode">
+          <button type="button" class="btn-valider" id="agCreate" style="width:100%" data-i18n="agCreate"></button>
+          <p id="agMsg" class="dashmsg" hidden></p>
+        </div>
+        <h3 data-i18n="secAgents" style="margin:22px 0 10px;text-align:start"></h3>
+        <div class="scroll" id="agList"></div>
+        <h3 id="agClientsTitle" style="margin:22px 0 10px;text-align:start"></h3>
+        <div class="scroll" id="agClients"></div>
+        <button type="button" class="btn-lien" id="agBack" data-i18n="dashBack"></button>
+      </div>
+      <div id="adminTermsPage" hidden>
+        <h2 data-i18n="tmTitle" style="margin-top:0"></h2>
+        <p data-i18n="tmSub"></p>
+        <div class="carte" style="max-width:380px;margin:0 auto 10px;text-align:start">
+          <h3 data-i18n="tmNew" style="margin-top:0;text-align:center"></h3>
+          <select id="tmType"></select>
+          <input type="text" id="tmName" data-i18n-ph="tmNamePh">
+          <button type="button" class="btn-valider" id="tmCreate" style="width:100%" data-i18n="tmCreate"></button>
+          <p id="tmMsg" class="dashmsg" hidden></p>
+        </div>
+        <div class="scroll" id="tmList"></div>
+        <button type="button" class="btn-lien" id="tmBack" data-i18n="dashBack"></button>
+      </div>
+    </div>
 
     <div id="resultat" class="carte resultat" hidden></div>
+
+    <div id="recharge" class="carte" hidden>
+      <h3 data-i18n="rechTitle"></h3>
+      <div class="tarifs" role="group" data-i18n-aria="tarifsAria" style="margin-top:14px">
+        <button type="button" class="tarif rch" data-d="1"><strong data-i18n="m1"></strong><span data-px="100"></span><small>&nbsp;</small></button>
+        <button type="button" class="tarif rch" data-d="3"><strong data-i18n="m3"></strong><span data-px="250"></span><small data-save="50"></small></button>
+        <button type="button" class="tarif rch" data-d="6"><strong data-i18n="m6"></strong><span data-px="400"></span><small data-save="200"></small></button>
+        <button type="button" class="tarif rch" data-d="12"><strong data-i18n="m12"></strong><span data-px="500"></span><small data-save="700"></small></button>
+      </div>
+      <p id="rechargeInfo" style="min-height:22px;margin:0"></p>
+      <button type="button" class="btn-valider" id="btnRecharge" style="width:100%" onclick="recharger()" data-i18n="rechBtn"></button>
+    </div>
+
+    <div id="topup" class="carte" hidden style="margin-top:16px">
+      <h3 data-i18n="topTitle"></h3>
+      <input type="number" id="topAmount" inputmode="numeric" min="100" max="50000" step="50" data-i18n-ph="topPh" data-i18n-aria="topPh" style="margin-top:14px">
+      <p id="topInfo" style="min-height:22px;margin:6px 0 0"></p>
+      <button type="button" class="btn-valider" id="btnTop" style="width:100%" onclick="ajouterSolde()" data-i18n="topBtn"></button>
+    </div>
+
+    <div id="agentDash" class="carte" hidden>
+      <div id="dashMenu">
+        <h2 data-i18n="dashTitle" style="margin-top:0"></h2>
+        <p data-i18n="dashSub"></p>
+        <button type="button" class="dash d-create" data-op="create" data-i18n="opCreate"></button>
+        <button type="button" class="dash d-topup" data-op="topup" data-i18n="opTopup"></button>
+        <button type="button" class="dash d-renew" data-op="renew" data-i18n="opRenew"></button>
+        <button type="button" class="dash d-toggle" data-op="toggle" data-i18n="opToggle"></button>
+      </div>
+      <div id="dashPage" hidden>
+        <h2 id="dashPTitle" style="margin-top:0"></h2>
+        <p id="dashPSub"></p>
+        <div id="dashBody" style="max-width:340px;margin:14px auto 0;text-align:start"></div>
+        <button type="button" class="btn-lien" id="dashBack"></button>
+      </div>
+    </div>
+
+    <div id="agentPanel" class="carte resultat" hidden></div>
 
     <button class="btn-lien" onclick="go('home')" data-i18n="back"></button>
   </div>
 </section>
 
-<!-- ================= SEARCHING ================= -->
+<!-- ================= PAY A TRIP ================= -->
+<section id="trajet" class="vue">
+  <div class="container">
+    <h1 data-i18n="tripTitle"></h1>
+    <p id="tripIntro"></p>
+
+    <form id="formTrip" onsubmit="payerTrajet(); return false;">
+      <input type="text" id="tripTerm" autocomplete="off" data-i18n-ph="termPh" data-i18n-aria="termPh">
+      <input type="text" id="tripId" autocomplete="off" data-i18n-ph="idTripPh" data-i18n-aria="idTripPh">
+      <button type="button" class="btn-valider" id="btnTrip" onclick="payerTrajet()"></button>
+    </form>
+
+    <div id="tripResult" class="carte resultat" hidden style="text-align:center"></div>
+
+    <button class="btn-lien" onclick="go('home')" data-i18n="back"></button>
+  </div>
+</section>
+
+<!-- ================= PROCESSING ================= -->
 <section id="recherche" class="vue">
   <div class="container">
     <div class="spinner" id="spinner" aria-hidden="true"></div>
@@ -232,8 +440,10 @@ footer{padding:20px;color:var(--doux);font-size:13px}
       <li class="attente" data-i18n="st3"></li>
     </ul>
 
+    <p id="pendingNote" class="erreur" style="background:#8e6d0f" hidden></p>
     <div id="idCard" class="carte" hidden>
       <p class="bigid" id="idShow" hidden></p>
+      <p class="bigid" id="cardShow" hidden style="font-size:24px"></p>
       <p id="idMail"></p>
       <button type="button" class="btn-valider" id="btnRetry" hidden onclick="envoyerMail(dernierCompte)" data-i18n="retry"></button>
     </div>
@@ -245,110 +455,265 @@ footer{padding:20px;color:var(--doux);font-size:13px}
 
 </main>
 
-<footer>© <span id="annee"></span> Smart Payment – <span data-i18n="footer"></span></footer>
+<footer>© <span id="annee"></span> Smart Transport – <span data-i18n="footer"></span></footer>
 <div id="toast" role="status" aria-live="polite"></div>
+
+<!-- ================= FIREBASE SDK ================= -->
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
 <script>
 /* =====================================================================
-   EMAIL SETTINGS – the Account ID is sent by email with EmailJS (free, works
-   from a plain HTML file, no server needed). Fill the 3 values below.
-   --- EmailJS steps ---
-   1) Create a free account on https://www.emailjs.com
-   2) Add an "Email Service" and connect wahibadjerboub@gmail.com (Gmail)
-   3) Create a template that uses: {{to_email}}, {{to_name}}, {{id_compte}},
-      {{duration}}, {{expires}}  (set "To email" = {{to_email}})
-   4) Paste the 3 values below.
+   FIREBASE
    ===================================================================== */
-const EMAILJS = { publicKey:'', serviceId:'', templateId:'' };
+const firebaseConfig = {
+  apiKey: "AIzaSyBGp3BEXq6FIi39V8R7bslS3wPEhNrjAPE",
+  authDomain: "smart-transport-10d99.firebaseapp.com",
+  projectId: "smart-transport-10d99",
+  storageBucket: "smart-transport-10d99.firebasestorage.app",
+  messagingSenderId: "1085791846657",
+  appId: "1:1085791846657:web:5e45d41c63b1be7f4f5b00",
+  measurementId: "G-8LGQWL0FJE"
+};
+/* =====================================================================
+   ✉️ EMAIL KEYS (EmailJS) — PASTE YOUR 3 VALUES HERE, NOTHING ELSE TO CHANGE
+   ===================================================================== */
+const EMAILJS = {
+  publicKey:  'LI2BpRFZBHwxFXR2w',
+  serviceId:  'service_ww7tyyh',
+  templateId: 'template_1qhc0k3',
+  templateAgentId: ''      // optional: a separate EmailJS template for agent e-mails (empty = use templateId)
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+const LOGO = 'data:image/png;base64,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';
+const COL = "clients";          // Firestore collection: clients only (IDs C12345)
+const COL_AGENTS = "agents";    // Firestore collection: agents only  (IDs A12345)
+const colOf = idOrRole => (String(idOrRole).toUpperCase().startsWith('A') ? COL_AGENTS : COL);
 
-/* While the EmailJS values above are empty, no email can be sent. With this set to
-   true, the Account ID is then shown on the page so the site still works for testing.
-   Set it to false to NEVER show the ID on the page (only by email). */
-const AFFICHER_ID_SANS_EMAIL = true;
-
-/* ---------- Prices ---------- */
-const PRIX = {1:500, 3:1200, 6:2000, 12:3500};
+/* =====================================================================
+   SETTINGS
+   ===================================================================== */
+const AFFICHER_ID_SANS_EMAIL = false;     // false = ID is sent by email (EmailJS keys are filled below)
+const COL_ADMINS = "admins";              // Firestore collection: admin accounts (username + hashed password)
+const ADMIN_MASTER_CODE = 'master2026';   // secret code needed to CREATE an admin account -> CHANGE IT
+async function hashPw(p){
+  try{
+    if(window.crypto && crypto.subtle){
+      const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(p));
+      return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2,'0')).join('');
+    }
+  }catch(e){}
+  return 'plain:' + p;
+}
+const PRIX = {1:100, 3:250, 6:400, 12:500};   // card activation fee per duration (DA); 12 months = 500 DA
+const COL_TERM = "terminals";             // vehicle numbers (bus / tram / metro) created by admins
+const COL_TX = "transactions";            // every operation is logged here (agents, clients, bus terminals)
+const PRIX_TRAJET = 30;                   // amount deducted from the card balance for each trip (DA)
 
 /* ---------- Translations ---------- */
 const TXT = {
 en:{
- title:"Smart Payment – Electronic Transport Payment", da:"DA",
+ title:"Smart Transport – Electronic Transport Payment", da:"DA",
  home:"Home", newsub:"New Subscription", account:"My Account", welcome:"Welcome",
- intro:"Smart Payment: pay for your bus trips electronically, subscribe in a few clicks and receive your Account ID by email.",
+ intro:"Smart Transport: pay for your bus trips electronically, subscribe in a few clicks and receive your Account ID by email.",
  svgAria:"Electronic payment in public transport", svgTitle:"Contactless payment", svgPaid:"PAID ✔",
  btnNew:"🟢 New Subscription", btnPrev:"🔵 Previous Subscription",
  f1t:"Fast", f1d:"Sign up in less than a minute, no need to travel.",
  f2t:"Clear pricing", f2d:"From 1 to 12 months: the longer the plan, the more you save.",
  f3t:"ID by email", f3d:"Your Account ID is sent to you as soon as your request is validated.",
- subTitle:"New Subscription", tarifsAria:"Choose a duration",
+ subTitle:"New Subscription", tarifsAria:"Choose a duration", roleAria:"Account type",
+ roleClient:"Client", roleAgent:"Agent", agentCode:"Agent access code",
+ agentHint:"Agent account: you manage your own clients. Your admin must approve the account.",
+ tripNav:"Pay a trip", tripTitle:"Pay a trip", tripIntro:"Enter the terminal number of the vehicle and the client card: {n} DA will be deducted from the card balance.", tripBtn:"Pay {n} DA", idTripPh:"Card ID or account ID", errIdC:"Enter a client ID: C followed by 5 digits.",
+ tripOk:"Trip paid, {name}!", tripDeducted:"{n} DA deducted.", tripBal:"Remaining balance: {b} DA", tripNoFunds:"Insufficient balance ({b} DA). A trip costs {n} DA. Please top up the card.",
+ accLoginPh:"Account ID (e.g. C12345)", errAcc:"Enter your account ID too (C followed by 5 digits).", mismatch:"The card number and the account ID do not match.", agentLoginHint:"Agent? Enter your agent ID (A12345) in the first field, then your access code.",
+ loginAsk:"Choose your account type:", changeType:"← Change account type", logout:"Log out", loggedAs:"Signed in: {name}", loggedOut:"You have been signed out.", idPhAgent:"Agent ID (e.g. A12345)", idTitleAgent:"Enter your agent ID (A + 5 digits).", myIntroAgent:"Enter your agent ID and your access code.",
+ roleAdmin:"Admin", idPhAdmin:"Username", pwPh:"Password", myIntroAdmin:"Sign in to the administration panel.", errAdmin:"Wrong username or password.",
+ adTitle:"Admin Dashboard", adSub:"Manage transactions and administration", adView:"View Transactions", adTxTitle:"Transactions", adTxSub:"Every operation made by agents, clients and bus terminals.",
+ stAgents:"Agents", stClients:"Clients", stTrips:"Trips today", stRech:"Recharges today", stOps:"Operations today",
+ fAllTypes:"All types", fAllAgents:"All agents", fSelfSrv:"Self-service / terminal", perToday:"Today", perWeek:"Last 7 days", perAll:"All time", fSearch:"Search client, card or agent",
+ tx_create:"Creation", tx_topup:"Recharge", tx_renew:"Renewal", tx_on:"Activation", tx_off:"Deactivation", tx_trip:"Trip", tx_delete:"Deletion",
+ thDate:"Date", thTime:"Time", thType:"Type", thBy:"Done by", thClient:"Client", thDetails:"Details", txNone:"No operations for these filters.",
+ secOps:"Operations", secAgents:"Agents", secRiders:"Clients who rode today", thCreated:"Clients created", thRecharges:"Recharges", thRenewals:"Renewals", thOps:"Operations", thLast:"Last activity", thTrips:"Trips", thPaid:"Paid",
+ noRiders:"No trips today.", noAgents:"No agents yet.", byClient:"Client (self-service)", bySelf:"Self-registration", byTerminal:"Bus terminal",
+ detTopup:"+{n} DA", detTrip:"-{n} DA", detRenew:"+{m} months, until {d}",
+ adWho:"Signed in as {name}", adAgents:"My agents", agTitle:"My agents", agSub:"Create your agents and see the clients of each one.", agNew:"New agent", agCreate:"Create agent",
+ agentCreated:"Agent created. Agent ID: {id}.", agentMailed:"ID and access code sent to {e}.", agentNotMailed:"The e-mail could not be sent: give him the ID and the access code yourself.", mailAccessLine:"Access code: {code}", errPw4:"Access code: at least 4 characters.", viewClients:"Clients", clientsOf:"Clients of {name}",
+ errUser:"Username: 3 to 20 letters, digits, dots or underscores.", errPw:"Password: at least 6 characters.", errMaster:"Wrong master code.", userUsed:"This username is already taken.",
+ adRegLink:"Create an admin account", adRegBtn:"Create admin account", adRegOk:"Admin account created. You can sign in with “{u}”.", arName:"Full name", arUser:"Username", arCode:"Master code",
+ agAdminPh:"Your admin’s username", errAdminEmpty:"Enter your admin’s username.", errAdminNo:"This admin username does not exist.",
+ pendingAgent:"Your agent account is waiting for your admin’s approval. You can sign in once he approves it.", pendingLogin:"Your agent account is not approved yet. Ask your admin to approve it.", pending:"Pending", approve:"Approve", approvedOk:"Agent approved.",
+ termPh:"Terminal number", errTerm:"Enter the terminal number.", noTerm:"Unknown or deactivated terminal number.",
+ veh_bus:"Bus", veh_tram:"Tram", veh_metro:"Metro",
+ adTerms:"My vehicles", tmTitle:"My vehicles", tmSub:"Create a number for each bus, tram or metro. Trips paid with that number appear in your operations.", tmNew:"New vehicle",
+ tmNamePh:"Line or vehicle name (optional)", tmCreate:"Create number", tmCreated:"Terminal number created: {id}", noTerms:"No vehicles yet.",
+ thNumber:"Number", thVehicle:"Vehicle", thTripsAll:"Trips · revenue",
+ pgCreate:"Create client", pgCreateSub:"Create a client account", pgTopup:"Top up", pgTopupSub:"Recharge client account", pgRenew:"Renewal", pgRenewSub:"Renew client subscription", pgCard:"Card management", pgCardSub:"Search and manage RFID cards",
+ cardPh:"Card ID (RFID)", accPh:"Account ID", btnGenId:"Create account ID", btnSearch:"Search", dashBack:"← Back to dashboard", rCard:"Card ID",
+ errCard:"Enter a valid card ID (4 to 20 letters or digits).", cardUsed:"This card ID is already assigned to another client.", cardNotFound:"Card not found.",
+ dashTitle:"Dashboard Agent", dashSub:"Manage subscriptions and cards", opCreate:"Create", opTopup:"Top up", opRenew:"Renew", opToggle:"Activate / Deactivate",
+ btnCreate:"Create account", btnTopup:"Add funds", btnRenew:"Renew", btnOn:"Activate", btnOff:"Deactivate", cardOff:"Deactivated",
+ createdOk:"Account created: {id} — Card: {card}.", mailOkShort:"ID sent to {e}.", mailKoShort:"Email could not be sent.",
+ topDone:"{name}: +{n} DA. New balance: {b} DA.", renewDone:"{name}: renewed until {d}.", onDone:"{name}: card activated.", offDone:"{name}: card deactivated.", cardOffMsg:"This card is deactivated. Please contact an agent.",
+ topPh:"Amount to add (DA)", errAmt:"Enter a valid amount (min {min} DA, max {max} DA).",
+ rBal:"Card balance", topTitle:"Top up my card", topBtn:"Add funds", topQ:"Add {n} DA to your card?", topOk:"Done! New balance: {n} DA.", pickAmt:"Please choose an amount.", thBal:"Balance", addBal:"+ Funds", addBalQ:"Amount to add (DA)?", balOk:"Balance updated.",
+ rechTitle:"Recharge my subscription", rechBtn:"Recharge", newExp:"New expiry: {d}", rechQ:"Recharge for {n} DA?", rechOk:"Recharged! Valid until {d}.",
  m1:"1 Month", m3:"3 Months", m6:"6 Months", m12:"12 Months", save:"Save {n} DA",
  famName:"Family Name", email:"Email", phone:"Phone number", chooseDur:"Choose the duration", durAria:"Duration",
- price:"Price: {n} DA", validUntil:"Valid until {d}", validate:"Validate", back:"← Back to home",
+ price:"Price: {n} DA", validUntil:"Valid until {d}", validate:"Validate", back:"← Back to home", wait:"Please wait...",
  errName:"Please enter your family name.", errEmail:"Please enter a valid email address.",
  errPhone:"Please enter a valid phone number (e.g. 0550123456).", errDur:"Please choose the subscription duration.",
- myTitle:"My Subscription", myIntro:"Enter the Account ID you received by email or SMS to view your subscription.",
- idPh:"Account ID (e.g. C12345)", idTitle:"Format: C followed by 5 digits", idAria:"Account ID", check:"Check",
- notFound:"Account ID not found on this device.",
- rName:"Name", rId:"Account ID", rDur:"Duration", rExp:"Expires on", rStatus:"Status", active:"Active", expired:"Expired",
+ errAgent:"Wrong agent code.", errDb:"Could not reach the database. Try again later.", errUnknown:"Unexpected error.",
+ myTitle:"My Account", myIntro:"Enter your card number and your account ID, received by email, to view your account.",
+ idPh:"Card number (12 digits)", idTitle:"Enter your 12-digit card number (clients) or your agent ID (A + 5 digits)", idAria:"Account ID", check:"Check",
+ notFound:"Account ID not found.", errConn:"Connection error.",
+ rName:"Name", rId:"Account ID", rDur:"Duration", rExp:"Expires on", rStatus:"Status", rType:"Type", active:"Active", expired:"Expired",
+ allClients:"My clients", search:"Search name, ID or phone", refresh:"Refresh", total:"Total", activeN:"Active", expiredN:"Expired",
+ thId:"ID", thName:"Name", thPhone:"Phone", thExp:"Expires", thStatus:"Status", thAct:"Actions",
+ renew:"Renew", renewQ:"Renew for how many months? (1, 3, 6 or 12)", renewed:"Subscription renewed.",
+ del:"Delete", delQ:"Delete this client?", deleted:"Client deleted.", noClients:"No clients yet.",
  searchTitle:"Searching...", doneTitle:"Request approved",
  procIntro:"Your request is being processed.", willReceive:"You will receive your Account ID by Email or SMS.",
  st1:"Request recorded", st2:"Checking your file", st3:"Sending your Account ID", haveId:"I already have my Account ID",
- mailSending:"Sending the email...", mailSent:"Your Account ID has been sent to {e}. Check your inbox (and your spam folder).",
+ mailSending:"Sending the email...", mailSent:"Your account ID and card number have been sent to {e}. Check your inbox (and your spam folder).",
  mailFail:"The email could not be sent. Please check your address and try again.",
- mailOff:"Email sending is not set up yet: the site owner must add the EmailJS keys.", mailOffShow:"Email sending is not set up yet, so your Account ID is shown here. Please keep it.", retry:"Send it again",
- footer:"Smart transport project"},
+ mailOff:"Email sending is not set up yet: the site owner must add the EmailJS keys.", mailOffShow:"Email sending is not set up yet, so your account ID and card number are shown here. Please keep them.", retry:"Send it again",
+ footer:"Electronic payment for public transport"},
 fr:{
- title:"Smart Payment – Paiement électronique du transport", da:"DA",
+ title:"Smart Transport – Paiement électronique du transport", da:"DA",
  home:"Accueil", newsub:"Nouvel abonnement", account:"Mon compte", welcome:"Bienvenue",
- intro:"Smart Payment : payez vos trajets de bus en ligne, abonnez-vous en quelques clics et recevez votre ID Compte par e-mail.",
+ intro:"Smart Transport : payez vos trajets de bus en ligne, abonnez-vous en quelques clics et recevez votre ID Compte par e-mail.",
  svgAria:"Paiement électronique dans les transports en commun", svgTitle:"Paiement sans contact", svgPaid:"PAYÉ ✔",
  btnNew:"🟢 Nouvel abonnement", btnPrev:"🔵 Abonnement précédent",
  f1t:"Rapide", f1d:"Inscription en moins d’une minute, sans déplacement.",
  f2t:"Tarifs clairs", f2d:"De 1 à 12 mois : plus la durée est longue, plus vous économisez.",
  f3t:"ID par e-mail", f3d:"Votre ID Compte vous est envoyé dès la validation de votre demande.",
- subTitle:"Nouvel abonnement", tarifsAria:"Choisir une durée",
+ subTitle:"Nouvel abonnement", tarifsAria:"Choisir une durée", roleAria:"Type de compte",
+ roleClient:"Client", roleAgent:"Agent", agentCode:"Code d’accès agent",
+ agentHint:"Compte agent : vous gérez vos propres clients. Votre admin doit approuver le compte.",
+ tripNav:"Payer un trajet", tripTitle:"Payer un trajet", tripIntro:"Saisissez le n° du terminal du véhicule et la carte du client : {n} DA seront déduits du solde de la carte.", tripBtn:"Payer {n} DA", idTripPh:"ID carte ou ID compte", errIdC:"Saisissez un ID client : C suivi de 5 chiffres.",
+ tripOk:"Trajet payé, {name} !", tripDeducted:"{n} DA déduits.", tripBal:"Solde restant : {b} DA", tripNoFunds:"Solde insuffisant ({b} DA). Un trajet coûte {n} DA. Veuillez recharger la carte.",
+ accLoginPh:"ID Compte (ex. C12345)", errAcc:"Saisissez aussi votre ID compte (C suivi de 5 chiffres).", mismatch:"Le numéro de carte et l’ID compte ne correspondent pas.", agentLoginHint:"Agent ? Saisissez votre ID agent (A12345) dans le premier champ, puis votre code d’accès.",
+ loginAsk:"Choisissez votre type de compte :", changeType:"← Changer de type de compte", logout:"Déconnexion", loggedAs:"Connecté : {name}", loggedOut:"Vous êtes déconnecté.", idPhAgent:"ID agent (ex. A12345)", idTitleAgent:"Saisissez votre ID agent (A + 5 chiffres).", myIntroAgent:"Saisissez votre ID agent et votre code d’accès.",
+ roleAdmin:"Admin", idPhAdmin:"Nom d’utilisateur", pwPh:"Mot de passe", myIntroAdmin:"Connectez-vous au panneau d’administration.", errAdmin:"Nom d’utilisateur ou mot de passe incorrect.",
+ adTitle:"Admin Dashboard", adSub:"Gestion des transactions et administration", adView:"Voir Transactions", adTxTitle:"Transactions", adTxSub:"Toutes les opérations des agents, des clients et des terminaux de bus.",
+ stAgents:"Agents", stClients:"Clients", stTrips:"Trajets aujourd’hui", stRech:"Recharges aujourd’hui", stOps:"Opérations aujourd’hui",
+ fAllTypes:"Tous les types", fAllAgents:"Tous les agents", fSelfSrv:"Libre-service / terminal", perToday:"Aujourd’hui", perWeek:"7 derniers jours", perAll:"Tout", fSearch:"Rechercher client, carte ou agent",
+ tx_create:"Création", tx_topup:"Recharge", tx_renew:"Renouvellement", tx_on:"Activation", tx_off:"Désactivation", tx_trip:"Trajet", tx_delete:"Suppression",
+ thDate:"Date", thTime:"Heure", thType:"Type", thBy:"Effectué par", thClient:"Client", thDetails:"Détails", txNone:"Aucune opération pour ces filtres.",
+ secOps:"Opérations", secAgents:"Agents", secRiders:"Clients qui ont voyagé aujourd’hui", thCreated:"Clients créés", thRecharges:"Recharges", thRenewals:"Renouvellements", thOps:"Opérations", thLast:"Dernière activité", thTrips:"Trajets", thPaid:"Payé",
+ noRiders:"Aucun trajet aujourd’hui.", noAgents:"Aucun agent pour le moment.", byClient:"Client (libre-service)", bySelf:"Auto-inscription", byTerminal:"Terminal de bus",
+ detTopup:"+{n} DA", detTrip:"-{n} DA", detRenew:"+{m} mois, jusqu’au {d}",
+ adWho:"Connecté : {name}", adAgents:"Mes agents", agTitle:"Mes agents", agSub:"Créez vos agents et consultez les clients de chacun.", agNew:"Nouvel agent", agCreate:"Créer l’agent",
+ agentCreated:"Agent créé. ID agent : {id}.", agentMailed:"ID et code d’accès envoyés à {e}.", agentNotMailed:"L’e-mail n’a pas pu être envoyé : donnez-lui vous-même l’ID et le code d’accès.", mailAccessLine:"Code d’accès : {code}", errPw4:"Code d’accès : 4 caractères minimum.", viewClients:"Clients", clientsOf:"Clients de {name}",
+ errUser:"Nom d’utilisateur : 3 à 20 lettres, chiffres, points ou underscores.", errPw:"Mot de passe : 6 caractères minimum.", errMaster:"Code maître incorrect.", userUsed:"Ce nom d’utilisateur est déjà pris.",
+ adRegLink:"Créer un compte admin", adRegBtn:"Créer le compte admin", adRegOk:"Compte admin créé. Vous pouvez vous connecter avec « {u} ».", arName:"Nom complet", arUser:"Nom d’utilisateur", arCode:"Code maître",
+ agAdminPh:"Nom d’utilisateur de votre admin", errAdminEmpty:"Saisissez le nom d’utilisateur de votre admin.", errAdminNo:"Ce nom d’utilisateur admin n’existe pas.",
+ pendingAgent:"Votre compte agent attend l’approbation de votre admin. Vous pourrez vous connecter dès qu’il l’aura approuvé.", pendingLogin:"Votre compte agent n’est pas encore approuvé. Demandez à votre admin de l’approuver.", pending:"En attente", approve:"Approuver", approvedOk:"Agent approuvé.",
+ termPh:"N° du terminal", errTerm:"Saisissez le n° du terminal.", noTerm:"N° de terminal inconnu ou désactivé.",
+ veh_bus:"Bus", veh_tram:"Tramway", veh_metro:"Métro",
+ adTerms:"Mes véhicules", tmTitle:"Mes véhicules", tmSub:"Créez un numéro pour chaque bus, tramway ou métro. Les trajets payés avec ce numéro apparaissent dans vos opérations.", tmNew:"Nouveau véhicule",
+ tmNamePh:"Ligne ou nom du véhicule (facultatif)", tmCreate:"Créer le numéro", tmCreated:"N° de terminal créé : {id}", noTerms:"Aucun véhicule pour le moment.",
+ thNumber:"Numéro", thVehicle:"Véhicule", thTripsAll:"Trajets · recettes",
+ pgCreate:"Création Client", pgCreateSub:"Créer un compte client", pgTopup:"Rechargement", pgTopupSub:"Recharger le compte client", pgRenew:"Renouvellement", pgRenewSub:"Renouveler l’abonnement du client", pgCard:"Gestion Carte", pgCardSub:"Rechercher et gérer les cartes RFID",
+ cardPh:"ID Carte (RFID)", accPh:"ID Compte", btnGenId:"Créer ID Compte", btnSearch:"Rechercher", dashBack:"← Retour au dashboard", rCard:"ID Carte",
+ errCard:"Saisissez un ID carte valide (4 à 20 lettres ou chiffres).", cardUsed:"Cet ID carte est déjà attribué à un autre client.", cardNotFound:"Carte introuvable.",
+ dashTitle:"Dashboard Agent", dashSub:"Gestion des abonnements et cartes", opCreate:"Création", opTopup:"Rechargement", opRenew:"Renouvellement", opToggle:"Activation / Désactivation",
+ btnCreate:"Créer le compte", btnTopup:"Ajouter le solde", btnRenew:"Renouveler", btnOn:"Activer", btnOff:"Désactiver", cardOff:"Désactivée",
+ createdOk:"Compte créé : {id} — Carte : {card}.", mailOkShort:"ID envoyé à {e}.", mailKoShort:"L’e-mail n’a pas pu être envoyé.",
+ topDone:"{name} : +{n} DA. Nouveau solde : {b} DA.", renewDone:"{name} : renouvelé jusqu’au {d}.", onDone:"{name} : carte activée.", offDone:"{name} : carte désactivée.", cardOffMsg:"Cette carte est désactivée. Contactez un agent.",
+ topPh:"Montant à ajouter (DA)", errAmt:"Saisissez un montant valide (min {min} DA, max {max} DA).",
+ rBal:"Solde de la carte", topTitle:"Recharger ma carte", topBtn:"Ajouter le montant", topQ:"Ajouter {n} DA à votre carte ?", topOk:"Terminé ! Nouveau solde : {n} DA.", pickAmt:"Veuillez choisir un montant.", thBal:"Solde", addBal:"+ Solde", addBalQ:"Montant à ajouter (DA) ?", balOk:"Solde mis à jour.",
+ rechTitle:"Recharger mon abonnement", rechBtn:"Recharger", newExp:"Nouvelle expiration : {d}", rechQ:"Recharger pour {n} DA ?", rechOk:"Rechargé ! Valable jusqu’au {d}.",
  m1:"1 Mois", m3:"3 Mois", m6:"6 Mois", m12:"12 Mois", save:"Économie {n} DA",
  famName:"Nom de famille", email:"E-mail", phone:"Numéro de téléphone", chooseDur:"Choisir la durée", durAria:"Durée",
- price:"Prix : {n} DA", validUntil:"Valable jusqu’au {d}", validate:"Valider", back:"← Retour à l’accueil",
+ price:"Prix : {n} DA", validUntil:"Valable jusqu’au {d}", validate:"Valider", back:"← Retour à l’accueil", wait:"Veuillez patienter...",
  errName:"Veuillez saisir votre nom de famille.", errEmail:"Veuillez saisir une adresse e-mail valide.",
  errPhone:"Veuillez saisir un numéro de téléphone valide (ex. 0550123456).", errDur:"Veuillez choisir la durée de l’abonnement.",
- myTitle:"Mon abonnement", myIntro:"Saisissez l’ID Compte reçu par e-mail ou SMS pour consulter votre abonnement.",
- idPh:"ID Compte (ex. C12345)", idTitle:"Format : C suivi de 5 chiffres", idAria:"ID Compte", check:"Consulter",
- notFound:"ID Compte introuvable sur cet appareil.",
- rName:"Nom", rId:"ID Compte", rDur:"Durée", rExp:"Expire le", rStatus:"Statut", active:"Actif", expired:"Expiré",
+ errAgent:"Code agent incorrect.", errDb:"Impossible de joindre la base de données. Réessayez plus tard.", errUnknown:"Erreur inattendue.",
+ myTitle:"Mon compte", myIntro:"Saisissez votre numéro de carte et votre ID compte, reçus par e-mail, pour consulter votre compte.",
+ idPh:"N° de carte (12 chiffres)", idTitle:"Saisissez votre n° de carte à 12 chiffres (clients) ou votre ID agent (A + 5 chiffres)", idAria:"ID Compte", check:"Consulter",
+ notFound:"ID Compte introuvable.", errConn:"Erreur de connexion.",
+ rName:"Nom", rId:"ID Compte", rDur:"Durée", rExp:"Expire le", rStatus:"Statut", rType:"Type", active:"Actif", expired:"Expiré",
+ allClients:"Mes clients", search:"Rechercher nom, ID ou téléphone", refresh:"Actualiser", total:"Total", activeN:"Actifs", expiredN:"Expirés",
+ thId:"ID", thName:"Nom", thPhone:"Téléphone", thExp:"Expire", thStatus:"Statut", thAct:"Actions",
+ renew:"Renouveler", renewQ:"Renouveler pour combien de mois ? (1, 3, 6 ou 12)", renewed:"Abonnement renouvelé.",
+ del:"Supprimer", delQ:"Supprimer ce client ?", deleted:"Client supprimé.", noClients:"Aucun client pour le moment.",
  searchTitle:"Recherche en cours...", doneTitle:"Demande validée",
  procIntro:"Votre demande est en traitement.", willReceive:"Vous recevrez votre ID Compte par e-mail ou SMS.",
  st1:"Demande enregistrée", st2:"Vérification du dossier", st3:"Envoi de votre ID Compte", haveId:"J’ai déjà mon ID Compte",
- mailSending:"Envoi de l’e-mail...", mailSent:"Votre ID Compte a été envoyé à {e}. Vérifiez votre boîte de réception (et vos spams).",
+ mailSending:"Envoi de l’e-mail...", mailSent:"Votre ID compte et votre numéro de carte ont été envoyés à {e}. Vérifiez votre boîte de réception (et vos spams).",
  mailFail:"L’e-mail n’a pas pu être envoyé. Vérifiez votre adresse et réessayez.",
- mailOff:"L’envoi d’e-mails n’est pas encore configuré : le propriétaire du site doit ajouter les clés EmailJS.", mailOffShow:"L’envoi d’e-mails n’est pas encore configuré : votre ID Compte s’affiche donc ici. Conservez-le.", retry:"Renvoyer",
- footer:"Projet de transport intelligent"},
+ mailOff:"L’envoi d’e-mails n’est pas encore configuré : le propriétaire du site doit ajouter les clés EmailJS.", mailOffShow:"L’envoi d’e-mails n’est pas encore configuré : votre ID compte et votre numéro de carte s’affichent donc ici. Conservez-les.", retry:"Renvoyer",
+ footer:"Paiement électronique du transport public"},
 ar:{
- title:"Smart Payment – الدفع الإلكتروني للنقل", da:"دج",
+ title:"Smart Transport – الدفع الإلكتروني للنقل", da:"دج",
  home:"الرئيسية", newsub:"اشتراك جديد", account:"حسابي", welcome:"مرحباً",
- intro:"Smart Payment: ادفع رحلات الحافلة إلكترونياً، واشترك ببضع نقرات، واستلم رقم حسابك (ID) عبر البريد الإلكتروني.",
+ intro:"Smart Transport: ادفع رحلات الحافلة إلكترونياً، واشترك ببضع نقرات، واستلم رقم حسابك (ID) عبر البريد الإلكتروني.",
  svgAria:"الدفع الإلكتروني في النقل العمومي", svgTitle:"دفع بدون تلامس", svgPaid:"تم الدفع ✔",
  btnNew:"🟢 اشتراك جديد", btnPrev:"🔵 اشتراك سابق",
  f1t:"سريع", f1d:"سجّل في أقل من دقيقة دون أي تنقّل.",
  f2t:"أسعار واضحة", f2d:"من شهر إلى 12 شهراً: كلما طالت المدة زاد التوفير.",
  f3t:"الـ ID عبر البريد", f3d:"يصلك رقم حسابك فور اعتماد طلبك.",
- subTitle:"اشتراك جديد", tarifsAria:"اختر المدة",
+ subTitle:"اشتراك جديد", tarifsAria:"اختر المدة", roleAria:"نوع الحساب",
+ roleClient:"زبون", roleAgent:"وكيل", agentCode:"رمز دخول الوكيل",
+ agentHint:"حساب الوكيل: تدير زبائنك أنت. لازم الأدمن تاعك يوافق على الحساب.",
+ tripNav:"دفع رحلة", tripTitle:"دفع رحلة", tripIntro:"أدخل رقم ابراي الخاص بالمركبة ورقم بطاقة الزبون: سيتم خصم {n} دج من رصيد البطاقة.", tripBtn:"دفع {n} دج", idTripPh:"رقم البطاقة أو رقم الحساب", errIdC:"أدخل رقم زبون: حرف C متبوع بـ 5 أرقام.",
+ tripOk:"تم دفع الرحلة، {name}!", tripDeducted:"تم خصم {n} دج.", tripBal:"الرصيد المتبقي: {b} دج", tripNoFunds:"الرصيد غير كافٍ ({b} دج). سعر الرحلة {n} دج. يرجى شحن البطاقة.",
+ accLoginPh:"رقم الحساب (مثال: C12345)", errAcc:"أدخل رقم حسابك أيضاً (حرف C متبوع بـ 5 أرقام).", mismatch:"رقم البطاقة ورقم الحساب غير متطابقين.", agentLoginHint:"وكيل؟ أدخل رقمك (A12345) في الخانة الأولى، ثم رمز الدخول.",
+ loginAsk:"اختر نوع حسابك:", changeType:"→ تغيير نوع الحساب", logout:"تسجيل الخروج", loggedAs:"مسجّل الدخول: {name}", loggedOut:"تم تسجيل الخروج.", idPhAgent:"رقم الوكيل (مثال: A12345)", idTitleAgent:"أدخل رقم الوكيل (A + 5 أرقام).", myIntroAgent:"أدخل رقم الوكيل ورمز الدخول.",
+ roleAdmin:"أدمن", idPhAdmin:"اسم المستخدم", pwPh:"كلمة السر", myIntroAdmin:"سجّل الدخول إلى لوحة الإدارة.", errAdmin:"اسم المستخدم أو كلمة السر غير صحيحة.",
+ adTitle:"لوحة الأدمن", adSub:"إدارة العمليات والإدارة العامة", adView:"عرض العمليات", adTxTitle:"العمليات", adTxSub:"كل العمليات التي قام بها الوكلاء والزبائن وأجهزة الحافلات.",
+ stAgents:"الوكلاء", stClients:"الزبائن", stTrips:"رحلات اليوم", stRech:"شحن اليوم", stOps:"عمليات اليوم",
+ fAllTypes:"كل الأنواع", fAllAgents:"كل الوكلاء", fSelfSrv:"خدمة ذاتية / جهاز الحافلة", perToday:"اليوم", perWeek:"آخر 7 أيام", perAll:"الكل", fSearch:"ابحث بالزبون أو البطاقة أو الوكيل",
+ tx_create:"إنشاء", tx_topup:"شحن رصيد", tx_renew:"تجديد", tx_on:"تفعيل", tx_off:"إلغاء التفعيل", tx_trip:"رحلة", tx_delete:"حذف",
+ thDate:"التاريخ", thTime:"الوقت", thType:"النوع", thBy:"بواسطة", thClient:"الزبون", thDetails:"التفاصيل", txNone:"لا توجد عمليات بهذه الفلاتر.",
+ secOps:"العمليات", secAgents:"الوكلاء", secRiders:"الزبائن الذين ركبوا اليوم", thCreated:"زبائن أنشأهم", thRecharges:"الشحن", thRenewals:"التجديدات", thOps:"العمليات", thLast:"آخر نشاط", thTrips:"الرحلات", thPaid:"المدفوع",
+ noRiders:"لا توجد رحلات اليوم.", noAgents:"لا يوجد وكلاء بعد.", byClient:"الزبون (خدمة ذاتية)", bySelf:"تسجيل ذاتي", byTerminal:"جهاز الحافلة",
+ detTopup:"+{n} دج", detTrip:"-{n} دج", detRenew:"+{m} أشهر، حتى {d}",
+ adWho:"مسجّل الدخول: {name}", adAgents:"وكلائي", agTitle:"وكلائي", agSub:"أنشئ وكلاءك واطلع على زبائن كل وكيل.", agNew:"وكيل جديد", agCreate:"إنشاء الوكيل",
+ agentCreated:"تم إنشاء الوكيل. رقم الوكيل: {id}.", agentMailed:"تم إرسال رقم الحساب ورمز الدخول إلى {e}.", agentNotMailed:"تعذّر إرسال البريد: أعطِه رقم الحساب ورمز الدخول بنفسك.", mailAccessLine:"رمز الدخول: {code}", errPw4:"رمز الدخول: 4 أحرف على الأقل.", viewClients:"الزبائن", clientsOf:"زبائن {name}",
+ errUser:"اسم المستخدم: من 3 إلى 20 حرفاً أو رقماً أو نقطة أو شرطة سفلية.", errPw:"كلمة السر: 6 أحرف على الأقل.", errMaster:"الرمز الرئيسي غير صحيح.", userUsed:"اسم المستخدم هذا مستعمل.",
+ adRegLink:"إنشاء حساب أدمن", adRegBtn:"إنشاء حساب الأدمن", adRegOk:"تم إنشاء حساب الأدمن. يمكنك الدخول باسم “{u}”.", arName:"الاسم الكامل", arUser:"اسم المستخدم", arCode:"الرمز الرئيسي",
+ agAdminPh:"اسم مستخدم الأدمن تاعك", errAdminEmpty:"أدخل اسم مستخدم الأدمن تاعك.", errAdminNo:"اسم مستخدم الأدمن هذا غير موجود.",
+ pendingAgent:"حساب الوكيل تاعك في انتظار موافقة الأدمن. تقدر تدخل كي يوافق عليه.", pendingLogin:"حساب الوكيل لم تتم الموافقة عليه بعد. اطلب من الأدمن الموافقة.", pending:"في الانتظار", approve:"موافقة", approvedOk:"تمت الموافقة على الوكيل.",
+ termPh:"رقم ابراي", errTerm:"أدخل رقم ابراي.", noTerm:"رقم ابراي غير موجود أو معطّل.",
+ veh_bus:"حافلة", veh_tram:"ترامواي", veh_metro:"ميترو",
+ adTerms:"مركباتي", tmTitle:"مركباتي", tmSub:"أنشئ رقماً لكل حافلة أو ترامواي أو ميترو. الرحلات المدفوعة بهذا الرقم تظهر في عملياتك.", tmNew:"مركبة جديدة",
+ tmNamePh:"اسم الخط أو المركبة (اختياري)", tmCreate:"إنشاء الرقم", tmCreated:"تم إنشاء رقم ابراي: {id}", noTerms:"لا توجد مركبات بعد.",
+ thNumber:"الرقم", thVehicle:"المركبة", thTripsAll:"الرحلات · المداخيل",
+ pgCreate:"إنشاء زبون", pgCreateSub:"إنشاء حساب زبون", pgTopup:"شحن الرصيد", pgTopupSub:"شحن حساب الزبون", pgRenew:"تجديد الاشتراك", pgRenewSub:"تجديد اشتراك الزبون", pgCard:"إدارة البطاقة", pgCardSub:"البحث وإدارة بطاقات RFID",
+ cardPh:"رقم البطاقة (RFID)", accPh:"رقم الحساب", btnGenId:"إنشاء رقم الحساب", btnSearch:"بحث", dashBack:"→ العودة إلى اللوحة", rCard:"رقم البطاقة",
+ errCard:"أدخل رقم بطاقة صالحاً (من 4 إلى 20 حرفاً أو رقماً).", cardUsed:"رقم البطاقة هذا مستعمل عند زبون آخر.", cardNotFound:"البطاقة غير موجودة.",
+ dashTitle:"لوحة الوكيل", dashSub:"إدارة الاشتراكات والبطاقات", opCreate:"إنشاء", opTopup:"شحن الرصيد", opRenew:"تجديد", opToggle:"تفعيل / إلغاء التفعيل",
+ btnCreate:"إنشاء الحساب", btnTopup:"إضافة الرصيد", btnRenew:"تجديد", btnOn:"تفعيل", btnOff:"إلغاء التفعيل", cardOff:"معطّلة",
+ createdOk:"تم إنشاء الحساب: {id} — البطاقة: {card}.", mailOkShort:"تم إرسال الـ ID إلى {e}.", mailKoShort:"تعذّر إرسال البريد.",
+ topDone:"{name}: +{n} دج. الرصيد الجديد: {b} دج.", renewDone:"{name}: تم التجديد حتى {d}.", onDone:"{name}: تم تفعيل البطاقة.", offDone:"{name}: تم إلغاء تفعيل البطاقة.", cardOffMsg:"هذه البطاقة معطّلة. تواصل مع الوكيل.",
+ topPh:"المبلغ المراد إضافته (دج)", errAmt:"أدخل مبلغاً صالحاً (من {min} دج إلى {max} دج).",
+ rBal:"رصيد البطاقة", topTitle:"شحن رصيد بطاقتي", topBtn:"إضافة الرصيد", topQ:"إضافة {n} دج إلى بطاقتك؟", topOk:"تمت العملية! رصيدك الجديد: {n} دج.", pickAmt:"يرجى اختيار مبلغ.", thBal:"الرصيد", addBal:"+ رصيد", addBalQ:"المبلغ المراد إضافته (دج)؟", balOk:"تم تحديث الرصيد.",
+ rechTitle:"شحن اشتراكي", rechBtn:"شحن", newExp:"تاريخ الانتهاء الجديد: {d}", rechQ:"شحن الاشتراك مقابل {n} دج؟", rechOk:"تم الشحن! صالح حتى {d}.",
  m1:"شهر واحد", m3:"3 أشهر", m6:"6 أشهر", m12:"12 شهراً", save:"وفّر {n} دج",
  famName:"اللقب", email:"البريد الإلكتروني", phone:"رقم الهاتف", chooseDur:"اختر المدة", durAria:"المدة",
- price:"السعر: {n} دج", validUntil:"صالح حتى {d}", validate:"تأكيد", back:"→ العودة إلى الرئيسية",
+ price:"السعر: {n} دج", validUntil:"صالح حتى {d}", validate:"تأكيد", back:"→ العودة إلى الرئيسية", wait:"جاري المعالجة...",
  errName:"يرجى إدخال اللقب.", errEmail:"يرجى إدخال بريد إلكتروني صالح.",
  errPhone:"يرجى إدخال رقم هاتف صالح (مثال: 0550123456).", errDur:"يرجى اختيار مدة الاشتراك.",
- myTitle:"اشتراكي", myIntro:"أدخل رقم الحساب (ID) الذي وصلك عبر البريد أو الرسائل القصيرة لعرض اشتراكك.",
- idPh:"رقم الحساب (مثال: C12345)", idTitle:"الصيغة: حرف C متبوع بـ 5 أرقام", idAria:"رقم الحساب", check:"عرض",
- notFound:"رقم الحساب غير موجود على هذا الجهاز.",
- rName:"الاسم", rId:"رقم الحساب", rDur:"المدة", rExp:"ينتهي في", rStatus:"الحالة", active:"ساري", expired:"منتهي",
+ errAgent:"رمز الوكيل غير صحيح.", errDb:"حدث خطأ في الاتصال بقاعدة البيانات. حاول لاحقاً.", errUnknown:"حدث خطأ غير متوقع.",
+ myTitle:"حسابي", myIntro:"أدخل رقم بطاقتك ورقم حسابك اللذين وصلاك عبر البريد لعرض حسابك.",
+ idPh:"رقم البطاقة (12 رقماً)", idTitle:"أدخل رقم البطاقة المكوّن من 12 رقماً (الزبون) أو رقم الوكيل (A + 5 أرقام)", idAria:"رقم الحساب", check:"عرض",
+ notFound:"رقم الحساب غير موجود.", errConn:"خطأ في الاتصال.",
+ rName:"الاسم", rId:"رقم الحساب", rDur:"المدة", rExp:"ينتهي في", rStatus:"الحالة", rType:"النوع", active:"ساري", expired:"منتهي",
+ allClients:"زبائني", search:"ابحث بالاسم أو الـ ID أو الهاتف", refresh:"تحديث", total:"المجموع", activeN:"ساري", expiredN:"منتهي",
+ thId:"ID", thName:"الاسم", thPhone:"الهاتف", thExp:"ينتهي", thStatus:"الحالة", thAct:"إجراءات",
+ renew:"تجديد", renewQ:"التجديد لكم شهر؟ (1 أو 3 أو 6 أو 12)", renewed:"تم تجديد الاشتراك.",
+ del:"حذف", delQ:"حذف هذا الزبون؟", deleted:"تم حذف الزبون.", noClients:"لا يوجد زبائن بعد.",
  searchTitle:"جارٍ البحث...", doneTitle:"تم اعتماد الطلب",
  procIntro:"طلبك قيد المعالجة.", willReceive:"سيصلك رقم حسابك عبر البريد الإلكتروني أو الرسائل القصيرة.",
  st1:"تم تسجيل الطلب", st2:"جارٍ فحص الملف", st3:"إرسال رقم حسابك", haveId:"لدي رقم حساب بالفعل",
- mailSending:"جارٍ إرسال البريد...", mailSent:"تم إرسال رقم حسابك إلى {e}. تحقق من صندوق الوارد (ومن البريد المزعج).",
+ mailSending:"جارٍ إرسال البريد...", mailSent:"تم إرسال رقم حسابك ورقم بطاقتك إلى {e}. تحقق من صندوق الوارد (ومن البريد المزعج).",
  mailFail:"تعذّر إرسال البريد الإلكتروني. تحقق من عنوانك وأعد المحاولة.",
- mailOff:"إرسال البريد الإلكتروني غير مُفعّل بعد: على صاحب الموقع إضافة مفاتيح EmailJS.", mailOffShow:"إرسال البريد الإلكتروني غير مُفعّل بعد، لذلك يظهر رقم حسابك هنا. احتفظ به.", retry:"إعادة الإرسال",
- footer:"مشروع النقل الذكي"}
+ mailOff:"إرسال البريد الإلكتروني غير مُفعّل بعد: على صاحب الموقع إضافة مفاتيح EmailJS.", mailOffShow:"إرسال البريد الإلكتروني غير مُفعّل بعد، لذلك يظهر رقم حسابك ورقم بطاقتك هنا. احتفظ بهما.", retry:"إعادة الإرسال",
+ footer:"الدفع الإلكتروني للنقل العمومي"}
 };
 const LOCALE = {en:'en-GB', fr:'fr-FR', ar:'ar-u-nu-latn'};
 let lang = 'en';
@@ -361,10 +726,17 @@ function t(k, v){
 }
 const $  = id => document.getElementById(id);
 const $$ = sel => document.querySelectorAll(sel);
-function fmtDate(iso){ return new Date(iso+'T00:00:00').toLocaleDateString(LOCALE[lang],{day:'2-digit',month:'long',year:'numeric'}); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function durLabel(n){
+  n = +n || 0;
+  if([1,3,6,12].includes(n)) return t('m'+n);
+  if(lang === 'ar') return n === 2 ? 'شهران' : n + (n <= 10 ? ' أشهر' : ' شهراً');
+  return n + (lang === 'fr' ? ' Mois' : ' Months');
+}
+function fmtDate(isoStr){ return new Date(isoStr+'T00:00:00').toLocaleDateString(LOCALE[lang],{day:'2-digit',month:'long',year:'numeric'}); }
 
-/* ---------- Page navigation ---------- */
-const VUES = ['home','inscription','login','recherche'];
+/* ---------- Navigation ---------- */
+const VUES = ['home','inscription','login','trajet','recherche'];
 function show(v){
   if(!VUES.includes(v)) v = 'home';
   VUES.forEach(n => $(n).classList.toggle('actif', n===v));
@@ -388,25 +760,36 @@ function applyLang(){
   $$('[data-px]').forEach(e => e.textContent = e.dataset.px + ' ' + t('da'));
   $$('[data-save]').forEach(e => e.textContent = t('save',{n:e.dataset.save}));
   $$('.lang').forEach(b => { const on = b.dataset.l===lang; b.classList.toggle('actif',on); b.setAttribute('aria-pressed',on); });
-  showPrice(); renderResultat(); renderRecherche();
+  showPrice(); renderResultat(); renderRecherche(); renderAgentPanel(); renderTrip(); renderDash(); renderLogin();
 }
 $$('.lang').forEach(b => b.addEventListener('click', () => {
   lang = b.dataset.l; try{ localStorage.setItem('sp_lang',lang); }catch(e){}
   applyLang();
 }));
 
-/* ---------- Price and validity date ---------- */
+/* ---------- Client / Agent switch ---------- */
+let role = 'client';
+function setRole(r){
+  role = r;
+  $$('#inscription .role').forEach(b => { const on = b.dataset.role === r; b.classList.toggle('choisi', on); b.setAttribute('aria-pressed', on); });
+  $$('#inscription .only-client').forEach(e => e.classList.toggle('cache', r === 'agent'));
+  $$('#inscription .only-agent').forEach(e => e.classList.toggle('cache', r !== 'agent'));
+  $('formError').hidden = true;
+}
+$$('#inscription .role').forEach(b => b.addEventListener('click', () => setRole(b.dataset.role)));
+
+/* ---------- Price and validity ---------- */
 function showPrice(){
   const m = $('subscription').value;
   $('price').textContent = t('price',{n: PRIX[m] || 0});
   $('validite').textContent = m ? t('validUntil',{d: fmtDate(ajouterMois(+m))}) : '';
-  $$('.tarif').forEach(x => x.classList.toggle('choisi', x.dataset.d===m));
+  $$('#inscription .tarif').forEach(x => x.classList.toggle('choisi', x.dataset.d===m));
   $('formError').hidden = true;
 }
-$$('.tarif').forEach(x => x.addEventListener('click', () => { $('subscription').value = x.dataset.d; showPrice(); }));
+$$('#inscription .tarif').forEach(x => x.addEventListener('click', () => { $('subscription').value = x.dataset.d; showPrice(); }));
 
 function iso(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
-function ajouterMois(n){ const d = new Date(); d.setMonth(d.getMonth()+n); return iso(d); }
+function ajouterMois(n, from){ const d = from ? new Date(from+'T00:00:00') : new Date(); d.setMonth(d.getMonth()+n); return iso(d); }
 
 /* ---------- Toast ---------- */
 let toastTimer;
@@ -415,13 +798,55 @@ function toast(msg, erreur){
   clearTimeout(toastTimer); toastTimer = setTimeout(() => el.className = '', 4000);
 }
 
-/* ---------- Storage (accounts saved in this browser) ---------- */
-let mem = {};
-function lireClients(){ try{ return JSON.parse(localStorage.getItem('sp_clients') || '{}'); }catch(e){ return mem; } }
-function ecrireClients(o){ mem = o; try{ localStorage.setItem('sp_clients', JSON.stringify(o)); }catch(e){} }
-function nouvelId(){
-  const all = lireClients(); let id;
-  do{ id = 'C' + (10000 + Math.floor(Math.random()*90000)); }while(all[id]);
+/* =====================================================================
+   FIRESTORE
+   ===================================================================== */
+async function sauvegarderClient(client){
+  try{ await db.collection(colOf(client.id)).doc(client.id).set(client); return true; }
+  catch(e){ console.error('save error:', e); return false; }
+}
+async function getClient(id){
+  const doc = await db.collection(colOf(id)).doc(id).get();
+  return doc.exists ? doc.data() : null;
+}
+async function findClient(value){
+  const v = String(value || '').trim().toUpperCase();
+  if(!v) return null;
+  if(/^C[0-9]{5}$/.test(v)){
+    const d = await db.collection(COL).doc(v).get();
+    if(d.exists) return d;
+  }
+  const q = await db.collection(COL).where('carteId','==',v).limit(1).get();
+  return q.empty ? null : q.docs[0];
+}
+function txDoc(type, c, extra, actor){
+  const d = new Date(), a = dernierResultat, ag = (!actor && a && a.role === 'agent') ? a : null;
+  const who = actor || (ag ? {byRole:'agent', byId:a.id, byName:a.name} : {byRole:'self', byId:'', byName:''});
+  return Object.assign({
+    type:type, ts:d.getTime(), date:iso(d), time:d.toTimeString().slice(0,5),
+    clientId:(c && c.id) || '', clientName:(c && c.name) || '', clientCard:(c && c.carteId) || '',
+    adminId: ag ? (a.adminId || '') : ((c && c.adminId) || ''),
+    agentId: ag ? a.id : ((c && c.agentId) || '')
+  }, who, extra || {});
+}
+function logTx(type, c, extra, actor){
+  return db.collection(COL_TX).add(txDoc(type, c, extra, actor)).catch(e => console.error('log error:', e));
+}
+async function nouvelCarte(){
+  // RFID-style card number: 12 digits, unique in the database
+  let card, used = true;
+  while(used){
+    card = String(100000000000 + Math.floor(Math.random() * 900000000000));
+    used = !(await db.collection(COL).where('carteId','==',card).limit(1).get()).empty;
+  }
+  return card;
+}
+async function nouvelId(prefix){
+  let id, exists = true;
+  while(exists){
+    id = prefix + (10000 + Math.floor(Math.random() * 90000));
+    exists = (await db.collection(colOf(id)).doc(id).get()).exists;
+  }
   return id;
 }
 
@@ -441,39 +866,70 @@ async function envoyerMail(c){
   try{
     await chargerEmailJS();
     await emailjs.send(EMAILJS.serviceId, EMAILJS.templateId,
-      {to_email:c.email, to_name:c.name, id_compte:c.id, duration:t('m'+c.mois), expires:c.expiration, lang:lang},
+      {to_email:c.email, to_name:c.name, id_compte:c.id, carte_id:c.carteId || '', duration:c.mois ? durLabel(c.mois) : t('roleAgent'), expires:c.expiration, lang:lang},
       {publicKey: EMAILJS.publicKey});
     dernierCompte.mail = 'sent';
   }catch(e){ dernierCompte.mail = 'fail'; }
   renderRecherche();
 }
 
-/* ---------- "Validate": check, save, go to the next page ---------- */
+/* ---------- Validate: check, save to Firebase, next page ---------- */
 let dernierCompte = null, fini = false;
-function validerAbonnement(){
+
+async function validerAbonnement(){
   const f = $('formAbo'), el = f.elements, err = $('formError');
   const nom = el['name'], mail = el['email'], tel = el['telephone'], duree = el['duree'];
   function stop(champ, k){ err.textContent = t(k); err.hidden = false; champ.focus(); }
+  const isAgent = role === 'agent';
 
   tel.value = tel.value.replace(/[\s.\-()]/g,'');
   if(nom.value.trim().length < 2) return stop(nom,'errName');
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim())) return stop(mail,'errEmail');
   if(!/^\+?[0-9]{9,13}$/.test(tel.value)) return stop(tel,'errPhone');
-  if(!duree.value) return stop(duree,'errDur');
+  const admName = $('agAdmin').value.trim().toLowerCase(), agPw = $('agCode').value;
+  if(!isAgent && !duree.value) return stop(duree,'errDur');
+  if(isAgent && !admName) return stop($('agAdmin'),'errAdminEmpty');
+  if(isAgent && agPw.length < 4) return stop($('agCode'),'errPw4');
   err.hidden = true;
 
-  const mois = +duree.value;
-  const c = {id:nouvelId(), name:nom.value.trim(), email:mail.value.trim(), telephone:tel.value,
-             mois:mois, activation:iso(new Date()), expiration:ajouterMois(mois)};
-  const all = lireClients(); all[c.id] = c; ecrireClients(all);
+  const btn = $('btnValider'), originalText = btn.textContent;
+  btn.textContent = t('wait'); btn.disabled = true;
 
-  dernierCompte = Object.assign({mail:'off'}, c);
-  f.reset(); showPrice();
-  go('recherche');
-  envoyerMail(c);
+  try{
+    if(isAgent){
+      const ad = await db.collection(COL_ADMINS).doc(admName).get();       // the admin must exist
+      if(!ad.exists){ err.textContent = t('errAdminNo'); err.hidden = false; $('agAdmin').focus(); return; }
+    }
+    const newId = await nouvelId(isAgent ? 'A' : 'C');
+    const c = {
+      id: newId,
+      role: isAgent ? 'agent' : 'client',
+      name: nom.value.trim(),
+      email: mail.value.trim(),
+      telephone: tel.value,
+      activation: iso(new Date())
+    };
+    if(isAgent){ c.mois = 0; c.expiration = '2999-12-31'; c.adminId = admName; c.codeHash = await hashPw(agPw); c.approved = false; }
+    else{ c.mois = +duree.value; c.expiration = ajouterMois(c.mois); c.solde = 0; c.carteId = await nouvelCarte(); }
+
+    if(!await sauvegarderClient(c)){
+      err.textContent = t('errDb'); err.hidden = false; return;
+    }
+    if(!isAgent) logTx('create', c, {months:c.mois}, {byRole:'self', byId:'', byName:''});
+
+    dernierCompte = Object.assign({mail:'off'}, c);
+    f.reset(); setRole('client'); showPrice();
+    go('recherche');
+    envoyerMail(c);
+  }catch(error){
+    console.error(error);
+    err.textContent = t('errUnknown'); err.hidden = false;
+  }finally{
+    btn.textContent = originalText; btn.disabled = false;
+  }
 }
 
-/* ---------- Searching page ---------- */
+/* ---------- Processing page ---------- */
 let etapesTimer;
 function animerEtapes(){
   const li = $$('#etapes li');
@@ -488,42 +944,806 @@ function renderRecherche(){
   $('rTitle').textContent = t(fini ? 'doneTitle' : 'searchTitle');
   $('spinner').style.display = fini ? 'none' : 'block';
   const card = $('idCard');
-  if(!(fini && dernierCompte)){ card.hidden = true; return; }
+  if(!(fini && dernierCompte)){ card.hidden = true; $('pendingNote').hidden = true; return; }
   card.hidden = false;
   const m = dernierCompte.mail;
   $('idMail').textContent = m==='sent' ? t('mailSent',{e:dernierCompte.email}) : m==='sending' ? t('mailSending')
                           : m==='fail' ? t('mailFail') : t(AFFICHER_ID_SANS_EMAIL ? 'mailOffShow' : 'mailOff');
-  const montrer = m==='off' && AFFICHER_ID_SANS_EMAIL;
+  const montrer = (m==='off' && AFFICHER_ID_SANS_EMAIL) || m==='fail';
   $('idShow').hidden = !montrer; $('idShow').textContent = montrer ? dernierCompte.id : '';
+  const pn = $('pendingNote'); pn.hidden = dernierCompte.role !== 'agent'; pn.textContent = t('pendingAgent');
+  const showCard = montrer && !!dernierCompte.carteId, cs = $('cardShow');
+  cs.hidden = !showCard; cs.textContent = showCard ? t('rCard') + ': ' + dernierCompte.carteId : '';
   $('btnRetry').hidden = m!=='fail';
 }
 
-/* ---------- Previous subscription ---------- */
-let dernierResultat = null;
-function consulterCompte(){
-  const id = $('idCompte').value.trim().toUpperCase();
-  if(!/^C[0-9]{5}$/.test(id)){ toast(t('idTitle'), true); return; }
-  const c = lireClients()[id];
-  if(!c){ dernierResultat = null; renderResultat(); toast(t('notFound'), true); return; }
-  dernierResultat = c; renderResultat();
+/* ---------- My account ---------- */
+let dernierResultat = null, loginRole = null, adminOn = false, adminView = null, adminData = null, adminBusy = false;
+
+function renderLogin(){
+  const logged = !!dernierResultat || adminOn, agent = loginRole === 'agent', adm = loginRole === 'admin';
+  $('loginChoose').hidden = logged || !!loginRole;
+  $('loginFormWrap').hidden = logged || !loginRole;
+  $('sessionBar').hidden = !logged || adminOn;
+  $('idCompte2').classList.toggle('cache', agent || adm);
+  $('pwWrap').classList.toggle('cache', !(agent || adm));
+  $('idCompte').placeholder = t(adm ? 'idPhAdmin' : agent ? 'idPhAgent' : 'idPh');
+  $('agentCodeLogin').placeholder = t(adm ? 'pwPh' : 'agentCode');
+  $('loginIntro').textContent = loginRole ? t(adm ? 'myIntroAdmin' : agent ? 'myIntroAgent' : 'myIntro') : '';
+  $('sessionName').textContent = (dernierResultat && !adminOn) ? t('loggedAs',{name: dernierResultat.name}) : '';
+  if(!adm) adminRegOpen = false;
+  $('adminRegToggle').hidden = !adm || !!adminOn;
+  $('adminReg').hidden = !(adm && adminRegOpen && !adminOn);
+  renderAdmin();
 }
+function deconnecter(){
+  dernierResultat = null; agentData = null; loginRole = null; dashOp = null; dashFound = null; rechargeM = 0;
+  adminOn = false; adminView = null; adminData = null; adminRegOpen = false; agSel = null; $('agentCodeLogin').type = 'password';
+  ['idCompte','idCompte2','agentCodeLogin','topAmount'].forEach(i => { $(i).value = ''; });
+  renderResultat(); renderAgentPanel(); renderLogin();
+  toast(t('loggedOut'));
+}
+$$('[data-lrole]').forEach(b => b.addEventListener('click', () => { loginRole = b.dataset.lrole; renderLogin(); }));
+$('loginChange').addEventListener('click', () => { loginRole = null; renderLogin(); });
+$('btnLogout').addEventListener('click', deconnecter);
+
+async function consulterCompte(){
+  const id = $('idCompte').value.trim().toUpperCase();
+  if(loginRole === 'admin'){                       // admin: username + password
+    const u = $('idCompte').value.trim().toLowerCase(), pw = $('agentCodeLogin').value;
+    try{
+      const d = (u && pw) ? await db.collection(COL_ADMINS).doc(u).get() : null;
+      if(d && d.exists && d.data().passHash === await hashPw(pw)){
+        adminOn = {username:d.id, name:d.data().name}; adminView = null; adminData = null;
+        $('agentCodeLogin').value = ''; renderLogin();
+      }else toast(t('errAdmin'), true);
+    }catch(e){ console.error(e); toast(t('errConn'), true); }
+    return;
+  }
+  const id2 = $('idCompte2').value.trim().toUpperCase();
+  const agentMode = loginRole === 'agent';
+  const isAgentId = agentMode && /^A[0-9]{5}$/.test(id);
+  const isCard = !agentMode && /^([0-9]{12}|R[0-9]{8})$/.test(id), isOld = !agentMode && /^C[0-9]{5}$/.test(id);
+  if(!loginRole) return;
+  if(!isAgentId && !isCard && !isOld){ toast(t(agentMode ? 'idTitleAgent' : 'idTitle'), true); return; }
+  if(isCard && !/^C[0-9]{5}$/.test(id2)){ toast(t('errAcc'), true); $('idCompte2').focus(); return; }
+
+  const btn = $('btnCheck'), originalText = btn.textContent;
+  btn.textContent = "..."; btn.disabled = true;
+
+  try{
+    let c = null, msg = 'notFound';
+    if(isAgentId) c = await getClient(id);
+    else{
+      const d = await findClient(id); c = d ? d.data() : null;
+      if(c && isCard && c.id !== id2){ c = null; msg = 'mismatch'; }          // card and account ID must belong to the same client
+      if(c && isOld && c.carteId){ c = null; msg = 'idTitle'; }              // accounts that already have a card must log in with it
+    }
+    if(!c){
+      dernierResultat = null; agentData = null;
+      renderResultat(); renderAgentPanel();
+      toast(t(msg), true);
+      return;
+    }
+    if(c.role === 'agent' && (await hashPw($('agentCodeLogin').value)) !== c.codeHash){
+      dernierResultat = null; agentData = null;
+      renderResultat(); renderAgentPanel();
+      $('agentCodeLogin').focus();
+      toast(t('errAgent'), true);
+      return;
+    }
+    if(c.role === 'agent' && c.approved === false){
+      dernierResultat = null; agentData = null; renderResultat(); renderAgentPanel();
+      toast(t('pendingLogin'), true);
+      return;
+    }
+    if(c.role !== 'agent' && !c.carteId){      // older accounts: give them a card number
+      c.carteId = await nouvelCarte();
+      await db.collection(COL).doc(c.id).update({carteId: c.carteId});
+    }
+    dernierResultat = c; rechargeM = 0; $('topAmount').value = '';
+    renderResultat(); renderLogin();
+    if(c.role === 'agent') await chargerClients(); else { agentData = null; renderAgentPanel(); }
+  }catch(error){
+    console.error(error);
+    toast(t('errConn'), true);
+  }finally{
+    btn.textContent = originalText; btn.disabled = false;
+  }
+}
+
+const SOLDE_MIN = 100, SOLDE_MAX = 50000;   // allowed top-up range (DA)
+function renderTopup(){
+  const z = $('topup');
+  if(!dernierResultat || dernierResultat.role === 'agent'){ z.hidden = true; return; }
+  z.hidden = false;
+  const n = parseInt($('topAmount').value, 10);
+  $('topInfo').textContent = n > 0 ? t('rBal') + ': ' + ((dernierResultat.solde || 0) + n) + ' ' + t('da') : '';
+}
+$('topAmount').addEventListener('input', renderTopup);
+
+async function ajouterSolde(){
+  const c = dernierResultat;
+  if(!c || c.role === 'agent') return;
+  const n = parseInt($('topAmount').value, 10);
+  if(!(n >= SOLDE_MIN && n <= SOLDE_MAX)){ toast(t('errAmt',{min:SOLDE_MIN, max:SOLDE_MAX}), true); return; }
+  if(!confirm(t('topQ',{n:n}))) return;
+  const btn = $('btnTop'); btn.disabled = true;
+  try{
+    await db.collection(COL).doc(c.id).update({solde: firebase.firestore.FieldValue.increment(n)});
+    logTx('topup', c, {amount:n}, {byRole:'client', byId:c.id, byName:c.name});
+    c.solde = (c.solde || 0) + n; $('topAmount').value = '';
+    renderResultat();
+    toast(t('topOk',{n:c.solde}));
+  }catch(e){ console.error(e); toast(t('errConn'), true); }
+  finally{ btn.disabled = false; }
+}
+
+let rechargeM = 0;
+function renderRecharge(){
+  const z = $('recharge');
+  if(!dernierResultat || dernierResultat.role === 'agent'){ z.hidden = true; return; }
+  z.hidden = false;
+  $$('#recharge .tarif').forEach(x => x.classList.toggle('choisi', +x.dataset.d === rechargeM));
+  const today = iso(new Date()), base = dernierResultat.expiration > today ? dernierResultat.expiration : today;
+  $('rechargeInfo').textContent = rechargeM
+    ? t('price',{n:PRIX[rechargeM]}) + ' — ' + t('newExp',{d:fmtDate(ajouterMois(rechargeM, base))}) : '';
+}
+$$('#recharge .tarif').forEach(x => x.addEventListener('click', () => { rechargeM = +x.dataset.d; renderRecharge(); }));
+
+async function recharger(){
+  const c = dernierResultat;
+  if(!c || c.role === 'agent') return;
+  if(!rechargeM){ toast(t('errDur'), true); return; }
+  if(!confirm(t('rechQ',{n:PRIX[rechargeM]}))) return;
+  const btn = $('btnRecharge'); btn.disabled = true;
+  try{
+    const today = iso(new Date()), base = c.expiration > today ? c.expiration : today;
+    const exp = ajouterMois(rechargeM, base);
+    const total = c.expiration > today ? (c.mois || 0) + rechargeM : rechargeM;   // still active: months add up
+    await db.collection(COL).doc(c.id).update({mois: total, expiration: exp});
+    logTx('renew', c, {months:rechargeM, expiration:exp}, {byRole:'client', byId:c.id, byName:c.name});
+    c.mois = total; c.expiration = exp; rechargeM = 0;
+    renderResultat();
+    toast(t('rechOk',{d:fmtDate(exp)}));
+  }catch(e){ console.error(e); toast(t('errConn'), true); }
+  finally{ btn.disabled = false; }
+}
+
 function renderResultat(){
   const zone = $('resultat');
-  if(!dernierResultat){ zone.hidden = true; return; }
-  const c = dernierResultat, actif = c.expiration >= iso(new Date());
+  if(!dernierResultat){ zone.hidden = true; renderRecharge(); renderTopup(); return; }
+  const c = dernierResultat, isAgent = c.role === 'agent', actif = c.expiration >= iso(new Date());
   zone.innerHTML = '<dl></dl>';
   const dl = zone.firstChild;
-  [['rName', c.name], ['rId', c.id], ['rDur', t('m'+c.mois)], ['rExp', fmtDate(c.expiration)]].forEach(r => {
+  const rows = [['rName', c.name], ['rId', c.id], ['rType', isAgent ? t('roleAgent') : t('roleClient')]];
+  if(!isAgent){ rows.push(['rCard', c.carteId || '—'], ['rBal', (c.solde || 0) + ' ' + t('da')], ['rDur', durLabel(c.mois)], ['rExp', fmtDate(c.expiration)]); }
+  rows.forEach(r => {
     const a = document.createElement('dt'), b = document.createElement('dd');
     a.textContent = t(r[0]); b.textContent = r[1]; dl.append(a, b);
   });
   const a = document.createElement('dt'), b = document.createElement('dd'), s = document.createElement('span');
-  a.textContent = t('rStatus'); s.className = 'badge ' + (actif ? 'ok' : 'exp'); s.textContent = t(actif ? 'active' : 'expired');
+  a.textContent = t('rStatus');
+  s.className = 'badge ' + (isAgent ? 'agent' : (actif && !c.desactive) ? 'ok' : 'exp');
+  s.textContent = isAgent ? t('roleAgent') : c.desactive ? t('cardOff') : t(actif ? 'active' : 'expired');
   b.appendChild(s); dl.append(a, b);
   zone.hidden = false;
+  renderRecharge(); renderTopup();
 }
 
+/* =====================================================================
+   PAY A TRIP: each operation deducts PRIX_TRAJET from the card balance
+   ===================================================================== */
+let tripState = null;
+
+function renderTrip(){
+  $('tripIntro').textContent = t('tripIntro',{n:PRIX_TRAJET});
+  $('btnTrip').textContent = t('tripBtn',{n:PRIX_TRAJET});
+  const z = $('tripResult');
+  if(!tripState){ z.hidden = true; return; }
+  z.innerHTML = '';
+  const add = txt => { const p = document.createElement('p'); p.textContent = txt; z.appendChild(p); };
+  if(tripState.type === 'ok'){
+    z.className = 'carte resultat ok';
+    add('✔ ' + t('tripOk',{name:tripState.name}));
+    add(t('veh_' + tripState.veh) + ' · ' + tripState.vid);
+    add(t('tripDeducted',{n:PRIX_TRAJET}));
+    add(t('tripBal',{b:tripState.bal}));
+  }else if(tripState.type === 'noTerm'){
+    z.className = 'carte resultat ko';
+    add(t('noTerm'));
+  }else if(tripState.type === 'blocked'){
+    z.className = 'carte resultat ko';
+    add(t('cardOffMsg'));
+  }else if(tripState.type === 'noFunds'){
+    z.className = 'carte resultat ko';
+    add(t('tripNoFunds',{b:tripState.bal, n:PRIX_TRAJET}));
+  }else{
+    z.className = 'carte resultat ko';
+    add(t('cardNotFound'));
+  }
+  z.hidden = false;
+}
+
+async function payerTrajet(){
+  const tn = $('tripTerm').value.trim().toUpperCase(), val = $('tripId').value.trim();
+  if(!tn){ toast(t('errTerm'), true); return; }
+  if(!val){ toast(t('errCard'), true); return; }
+  const btn = $('btnTrip'); btn.disabled = true;
+  try{
+    const tdoc = await db.collection(COL_TERM).doc(tn).get();
+    if(!tdoc.exists || tdoc.data().active === false){ tripState = {type:'noTerm'}; return; }
+    const T = tdoc.data();
+    const found = await findClient(val);
+    if(!found){ tripState = {type:'notFound'}; return; }
+    const id = found.id, ref = found.ref;
+    // transaction: reads the balance and deducts atomically so it can never go below zero
+    tripState = await db.runTransaction(async tx => {
+      const d = await tx.get(ref);
+      if(!d.exists) return {type:'notFound'};
+      const c = d.data(), bal = c.solde || 0;
+      if(c.desactive) return {type:'blocked'};
+      if(bal < PRIX_TRAJET) return {type:'noFunds', bal};
+      tx.update(ref, {solde: bal - PRIX_TRAJET});
+      tx.set(db.collection(COL_TX).doc(), txDoc('trip', c,
+        {amount:PRIX_TRAJET, balance: bal - PRIX_TRAJET, terminalId:T.id, vehicleType:T.type, vehicleName:T.name || '', adminId:T.adminId},   // the trip is booked on the admin who owns the vehicle
+        {byRole:'terminal', byId:T.id, byName:T.name || ''}));
+      return {type:'ok', name:c.name, bal: bal - PRIX_TRAJET, veh:T.type, vid:T.id};
+    });
+    if(tripState.type === 'ok' && dernierResultat && dernierResultat.id === id){
+      dernierResultat.solde = tripState.bal; renderResultat();
+    }
+    if(tripState.type === 'ok') $('tripId').value = '';
+  }catch(e){ console.error(e); tripState = null; toast(t('errConn'), true); }
+  finally{ btn.disabled = false; renderTrip(); }
+}
+
+/* =====================================================================
+   AGENT DASHBOARD: Create / Top up / Renew / Activate-Deactivate
+   ===================================================================== */
+let dashOp = null, dashBusy = false, dashFound = null;
+
+async function sendIdMail(c){
+  if(!(EMAILJS.publicKey && EMAILJS.serviceId && EMAILJS.templateId)) return false;
+  try{
+    await chargerEmailJS();
+    await emailjs.send(EMAILJS.serviceId, EMAILJS.templateId,
+      {to_email:c.email, to_name:c.name, id_compte:c.id, carte_id:c.carteId || '', duration:durLabel(c.mois), expires:c.expiration, lang:lang},
+      {publicKey: EMAILJS.publicKey});
+    return true;
+  }catch(e){ return false; }
+}
+
+function dashMsg(txt, ok){
+  const m = $('dashMsg'); if(!m) return;
+  m.textContent = txt; m.className = 'dashmsg ' + (ok ? 'ok' : 'ko'); m.hidden = false;
+}
+function durOptions(){
+  return '<option value="">' + esc(t('chooseDur')) + '</option>'
+    + [1,3,6,12].map(m => '<option value="'+m+'">' + esc(t('m'+m)) + ' — ' + PRIX[m] + ' ' + esc(t('da')) + '</option>').join('');
+}
+function cleanCard(v){ return String(v || '').trim().toUpperCase(); }
+const CARD_RE = /^[A-Z0-9]{4,20}$/;
+
+function foundHTML(){
+  if(!dashFound) return '';
+  const c = dashFound, off = !!c.desactive, actif = c.expiration >= iso(new Date());
+  const badge = off ? ['exp', t('cardOff')] : actif ? ['ok', t('active')] : ['exp', t('expired')];
+  return '<div class="carte resultat" style="margin-top:14px;padding:14px"><dl>'
+    + '<dt>' + t('rName') + '</dt><dd>' + esc(c.name) + '</dd>'
+    + '<dt>' + t('rId') + '</dt><dd dir="ltr">' + esc(c.id) + '</dd>'
+    + '<dt>' + t('rCard') + '</dt><dd dir="ltr">' + esc(c.carteId || '—') + '</dd>'
+    + '<dt>' + t('rBal') + '</dt><dd>' + esc(c.solde || 0) + ' ' + t('da') + '</dd>'
+    + '<dt>' + t('rExp') + '</dt><dd>' + esc(fmtDate(c.expiration)) + '</dd>'
+    + '<dt>' + t('rStatus') + '</dt><dd><span class="badge ' + badge[0] + '">' + badge[1] + '</span></dd>'
+    + '</dl><div class="row2" style="margin-top:12px">'
+    + '<button type="button" class="btn-valider" style="background:#2eb83e;margin-top:0" data-do="on">' + t('btnOn') + '</button>'
+    + '<button type="button" class="btn-valider" style="background:#e0474c;margin-top:0" data-do="off">' + t('btnOff') + '</button>'
+    + '</div></div>';
+}
+
+function renderDash(){
+  const menu = $('dashMenu'), page = $('dashPage'), box = $('dashBody');
+  menu.hidden = !!dashOp; page.hidden = !dashOp;
+  $('dashBack').textContent = t('dashBack');
+  if(!dashOp){ box.innerHTML = ''; return; }
+  const names = {create:['pgCreate','pgCreateSub'], topup:['pgTopup','pgTopupSub'], renew:['pgRenew','pgRenewSub'], toggle:['pgCard','pgCardSub']}[dashOp];
+  $('dashPTitle').textContent = t(names[0]); $('dashPSub').textContent = t(names[1]);
+  const card = '<input type="text" id="dCard" autocomplete="off" placeholder="' + esc(t('cardPh')) + '">';
+  const valider = '<button type="button" class="btn-valider" data-do="' + dashOp + '">' + t('validate') + '</button>';
+  let h = '';
+  if(dashOp === 'create'){
+    h = '<input type="text" id="dName" placeholder="' + esc(t('famName')) + '">'
+      + '<input type="email" id="dEmail" placeholder="' + esc(t('email')) + '">'
+      + '<input type="tel" id="dPhone" inputmode="tel" placeholder="' + esc(t('phone')) + '">'
+      + '<input type="text" id="dCard" readonly placeholder="' + esc(t('cardPh')) + '" value="' + esc(dashGenCard) + '">'
+      + '<select id="dDur">' + durOptions() + '</select>'
+      + '<input type="text" id="dAcc" readonly placeholder="' + esc(t('accPh')) + '" value="' + esc(dashGenId) + '">'
+      + '<button type="button" class="btn-valider" style="background:var(--bleu)" data-do="genid">' + t('btnGenId') + '</button>'
+      + valider;
+  }else if(dashOp === 'topup'){
+    h = card + '<input type="number" id="dAmt" inputmode="numeric" min="1" placeholder="' + esc(t('topPh')) + '">' + valider;
+  }else if(dashOp === 'renew'){
+    h = card + '<select id="dDur">' + durOptions() + '</select>' + valider;
+  }else{
+    h = card + '<button type="button" class="btn-valider" data-do="search">' + t('btnSearch') + '</button><div id="dashFound">' + foundHTML() + '</div>';
+  }
+  box.innerHTML = h + '<p id="dashMsg" class="dashmsg" hidden></p>';
+}
+let dashGenId = '', dashGenCard = '';
+
+async function dashGenerate(){
+  try{
+    dashGenId = await nouvelId('C'); dashGenCard = await nouvelCarte();
+    const a = $('dAcc'), c = $('dCard');
+    if(a) a.value = dashGenId; if(c) c.value = dashGenCard;
+  }catch(e){ console.error(e); }
+}
+function openDash(op){
+  dashOp = op; dashFound = null; dashGenId = ''; dashGenCard = ''; renderDash();
+  if(op === 'create') dashGenerate();
+}
+
+async function sendAgentMail(a, code){
+  const tpl = EMAILJS.templateAgentId || EMAILJS.templateId;
+  if(!(EMAILJS.publicKey && EMAILJS.serviceId && tpl)) return false;
+  try{
+    await chargerEmailJS();
+    await emailjs.send(EMAILJS.serviceId, tpl,
+      {to_email:a.email, to_name:a.name, id_compte:a.id, access_code:code, carte_id:'', duration:t('roleAgent'), expires:'—',
+       extra_info:t('mailAccessLine',{code:code}), lang:lang},
+      {publicKey: EMAILJS.publicKey});
+    return true;
+  }catch(e){ console.error(e); return false; }
+}
+
+async function dashRun(action){
+  if(dashBusy) return;
+  dashBusy = true;
+  try{
+    if(action === 'genid'){
+      await dashGenerate(); return;
+    }
+
+    if(action === 'create'){
+      if(!$('dCard').value || !$('dAcc').value) await dashGenerate();
+      const name = $('dName').value.trim(), email = $('dEmail').value.trim(), card = cleanCard($('dCard').value);
+      const tel = $('dPhone').value.replace(/[\s.\-()]/g,''), m = +$('dDur').value;
+      if(name.length < 2) return dashMsg(t('errName'), false);
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return dashMsg(t('errEmail'), false);
+      if(!/^\+?[0-9]{9,13}$/.test(tel)) return dashMsg(t('errPhone'), false);
+      if(!CARD_RE.test(card)) return dashMsg(t('errCard'), false);
+      if(!m) return dashMsg(t('errDur'), false);
+      const used = await db.collection(COL).where('carteId','==',card).limit(1).get();
+      if(!used.empty) return dashMsg(t('cardUsed'), false);
+      let id = $('dAcc').value;
+      if(!id || (await db.collection(COL).doc(id).get()).exists) id = await nouvelId('C');
+      const c = {id:id, role:'client', name:name, email:email, telephone:tel, carteId:card, activation:iso(new Date()), mois:m, expiration:ajouterMois(m), solde:0, agentId:dernierResultat.id, adminId:dernierResultat.adminId || ''};
+      if(!await sauvegarderClient(c)) return dashMsg(t('errDb'), false);
+      logTx('create', c, {months:m});
+      const mailed = await sendIdMail(c);
+      dashGenId = ''; dashGenCard = ''; renderDash();
+      dashMsg(t('createdOk',{id:id, card:card}) + ' ' + (mailed ? t('mailOkShort',{e:email}) : t('mailKoShort')), true);
+      dashGenerate();
+      await chargerClients();
+      return;
+    }
+
+    const card = cleanCard($('dCard').value);
+    if(!CARD_RE.test(card) && !/^C[0-9]{5}$/.test(card)) return dashMsg(t('errCard'), false);
+    const snap = await findClient(card);
+    if(!snap) { if(action === 'search') dashFound = null; renderFoundOnly(); return dashMsg(t('cardNotFound'), false); }
+    const ref = snap.ref;
+
+    if(action === 'search'){
+      dashFound = snap.data(); renderFoundOnly(); return;
+    }else if(action === 'topup'){
+      const n = parseInt($('dAmt').value, 10);
+      if(!(n > 0 && n <= SOLDE_MAX)) return dashMsg(t('errAmt',{min:1, max:SOLDE_MAX}), false);
+      const r = await db.runTransaction(async tx => {
+        const d = await tx.get(ref); if(!d.exists) return null;
+        const c = d.data(), b = (c.solde || 0) + n;
+        tx.update(ref, {solde:b}); return {name:c.name, b:b};
+      });
+      if(!r) return dashMsg(t('cardNotFound'), false);
+      logTx('topup', {id:snap.id, name:r.name, carteId:snap.data().carteId}, {amount:n, balance:r.b});
+      dashMsg(t('topDone',{name:r.name, n:n, b:r.b}), true);
+    }else if(action === 'renew'){
+      const m = +$('dDur').value;
+      if(!m) return dashMsg(t('errDur'), false);
+      const r = await db.runTransaction(async tx => {
+        const d = await tx.get(ref); if(!d.exists) return null;
+        const c = d.data(), today = iso(new Date());
+        const act = c.expiration > today, exp = ajouterMois(m, act ? c.expiration : today);
+        tx.update(ref, {mois: act ? (c.mois || 0) + m : m, expiration:exp}); return {name:c.name, exp:exp};
+      });
+      if(!r) return dashMsg(t('cardNotFound'), false);
+      logTx('renew', {id:snap.id, name:r.name, carteId:snap.data().carteId}, {months:m, expiration:r.exp});
+      dashMsg(t('renewDone',{name:r.name, d:fmtDate(r.exp)}), true);
+    }
+    await chargerClients();
+  }catch(e){ console.error(e); dashMsg(t('errConn'), false); }
+  finally{ dashBusy = false; }
+}
+
+function renderFoundOnly(){ const z = $('dashFound'); if(z) z.innerHTML = foundHTML(); }
+
+async function dashToggle(off){
+  if(dashBusy || !dashFound) return;
+  dashBusy = true;
+  try{
+    await db.collection(COL).doc(dashFound.id).update({desactive: off});
+    logTx(off ? 'off' : 'on', dashFound, {});
+    dashFound.desactive = off; renderFoundOnly();
+    dashMsg(t(off ? 'offDone' : 'onDone',{name:dashFound.name}), true);
+    await chargerClients();
+  }catch(e){ console.error(e); dashMsg(t('errConn'), false); }
+  finally{ dashBusy = false; }
+}
+
+$('agentDash').addEventListener('click', e => {
+  const op = e.target.closest('button[data-op]');
+  if(op){ openDash(op.dataset.op); return; }
+  if(e.target.closest('#dashBack')){ openDash(null); return; }
+  const act = e.target.closest('button[data-do]');
+  if(!act) return;
+  if(act.dataset.do === 'on') dashToggle(false);
+  else if(act.dataset.do === 'off') dashToggle(true);
+  else dashRun(act.dataset.do);
+});
+
+/* =====================================================================
+   AGENT PANEL (list / search / renew / delete clients)
+   ===================================================================== */
+let agentData = null, agentFilter = '';
+
+async function chargerClients(){
+  try{
+    if(!dernierResultat || dernierResultat.role !== 'agent') return;
+    const snap = await db.collection(COL).where('agentId','==',dernierResultat.id).get();   // only MY clients
+    agentData = [];
+    snap.forEach(d => { const x = d.data(); if(x.role !== 'agent') agentData.push(x); });
+    agentData.sort((a,b) => (b.activation||'').localeCompare(a.activation||''));
+  }catch(e){
+    console.error(e); agentData = null; toast(t('errConn'), true);
+  }
+  renderAgentPanel();
+}
+
+function renderAgentPanel(){
+  const zone = $('agentPanel');
+  const isAg = !!(dernierResultat && dernierResultat.role === 'agent');
+  $('agentDash').hidden = !isAg;
+  if(!isAg){ dashOp = null; renderDash(); }
+  if(!isAg || !agentData){ zone.hidden = true; return; }
+  const today = iso(new Date());
+  const q = agentFilter.trim().toLowerCase();
+  const list = agentData.filter(x => !q || [x.id, x.carteId, x.name, x.telephone, x.email].join(' ').toLowerCase().includes(q));
+  const nAct = agentData.filter(x => x.expiration >= today).length;
+
+  let rows = '';
+  list.forEach(x => {
+    const ok = x.expiration >= today && !x.desactive;
+    rows += '<tr>'
+      + '<td class="id">'+esc(x.id)+'</td>'
+      + '<td>'+esc(x.name)+'</td>'
+      + '<td dir="ltr">'+esc(x.carteId || '—')+'</td>'
+      + '<td dir="ltr">'+esc(x.telephone)+'</td>'
+      + '<td dir="ltr">'+esc(x.expiration)+'</td>'
+      + '<td dir="ltr">'+esc(x.solde || 0)+' '+t('da')+'</td>'
+      + '<td><span class="badge '+(ok?'ok':'exp')+'">'+t(x.desactive?'cardOff':(ok?'active':'expired'))+'</span></td>'
+      + '<td><button type="button" class="mini renew" data-act="renew" data-id="'+esc(x.id)+'">'+t('renew')+'</button>'
+      + '<button type="button" class="mini bal" data-act="bal" data-id="'+esc(x.id)+'">'+t('addBal')+'</button>'
+      + '<button type="button" class="mini del" data-act="del" data-id="'+esc(x.id)+'">'+t('del')+'</button></td>'
+      + '</tr>';
+  });
+  if(!rows) rows = '<tr><td colspan="8">'+t('noClients')+'</td></tr>';
+
+  zone.innerHTML =
+    '<h3>'+t('allClients')+'</h3>'
+    + '<div class="stats"><span>'+t('total')+': <b>'+agentData.length+'</b></span><span>'+t('activeN')+': <b>'+nAct+'</b></span><span>'+t('expiredN')+': <b>'+(agentData.length-nAct)+'</b></span></div>'
+    + '<div class="tools"><input type="search" id="agentSearch" value="'+esc(agentFilter)+'" placeholder="'+esc(t('search'))+'">'
+    + '<button type="button" id="agentRefresh">'+t('refresh')+'</button></div>'
+    + '<div class="scroll"><table class="table-agent"><thead><tr>'
+    + '<th>'+t('thId')+'</th><th>'+t('thName')+'</th><th>'+t('rCard')+'</th><th>'+t('thPhone')+'</th><th>'+t('thExp')+'</th><th>'+t('thBal')+'</th><th>'+t('thStatus')+'</th><th>'+t('thAct')+'</th>'
+    + '</tr></thead><tbody>'+rows+'</tbody></table></div>';
+  zone.hidden = false;
+
+  const s = $('agentSearch');
+  s.addEventListener('input', () => {
+    agentFilter = s.value; const pos = s.selectionStart;
+    renderAgentPanel(); const n = $('agentSearch'); n.focus(); n.setSelectionRange(pos,pos);
+  });
+  $('agentRefresh').addEventListener('click', chargerClients);
+}
+
+$('agentPanel').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-act]'); if(!b) return;
+  const id = b.dataset.id, c = agentData && agentData.find(x => x.id === id); if(!c) return;
+  try{
+    if(b.dataset.act === 'del'){
+      if(!confirm(t('delQ'))) return;
+      await db.collection(COL).doc(id).delete();
+      logTx('delete', c, {});
+      toast(t('deleted'));
+    }else if(b.dataset.act === 'bal'){
+      const n = parseInt(prompt(t('addBalQ'), '1000'), 10);
+      if(!(n > 0)) return;
+      await db.collection(COL).doc(id).update({solde: firebase.firestore.FieldValue.increment(n)});
+      logTx('topup', c, {amount:n});
+      toast(t('balOk'));
+    }else{
+      const n = parseInt(prompt(t('renewQ'), '1'), 10);
+      if(!PRIX[n]) return;
+      const base = c.expiration > iso(new Date()) ? c.expiration : iso(new Date());
+      const exp = ajouterMois(n, base);
+      await db.collection(COL).doc(id).update({mois: c.expiration > iso(new Date()) ? (c.mois || 0) + n : n, expiration: exp});
+      logTx('renew', c, {months:n, expiration:exp});
+      toast(t('renewed'));
+    }
+    await chargerClients();
+  }catch(err){ console.error(err); toast(t('errConn'), true); }
+});
+
+
+
+/* =====================================================================
+   ADMIN: all operations of agents / clients / terminals, agents and today's riders
+   ===================================================================== */
+const adminF = {type:'', agent:'', per:'today', q:''};
+const TX_TYPES = ['create','topup','renew','on','off','trip','delete'];
+const TX_BADGE = {create:'ok', topup:'bl', renew:'bl2', on:'ok', off:'exp', trip:'tp', delete:'exp'};
+
+async function loadAdmin(){
+  if(adminBusy) return;
+  adminBusy = true;
+  try{
+    if(!adminOn) return;
+    const me = adminOn.username;
+    const r = await Promise.all([
+      db.collection(COL_AGENTS).where('adminId','==',me).get(),
+      db.collection(COL).where('adminId','==',me).get(),
+      db.collection(COL_TX).where('adminId','==',me).limit(1000).get(),
+      db.collection(COL_TERM).where('adminId','==',me).get()
+    ]);
+    adminData = {agents: r[0].docs.map(d => d.data()), clients: r[1].docs.map(d => d.data()),
+                 txs: r[2].docs.map(d => d.data()).sort((x, y) => y.ts - x.ts),
+                 terms: r[3].docs.map(d => d.data())};
+  }catch(e){ console.error(e); adminData = null; toast(t('errConn'), true); }
+  finally{ adminBusy = false; }
+  renderAdmin();
+}
+
+function renderAdmin(){
+  $('adminDash').hidden = !adminOn;
+  const tx = !!adminOn && adminView === 'tx', ag = !!adminOn && adminView === 'agents', tm = !!adminOn && adminView === 'terms';
+  $('adminMenu').hidden = tx || ag || tm; $('adminPage').hidden = !tx; $('adminAgentsPage').hidden = !ag; $('adminTermsPage').hidden = !tm;
+  $('loginBox').classList.toggle('wide', tx || ag || tm);
+  $('adminWho').textContent = adminOn ? t('adWho',{name:adminOn.name}) : '';
+  if(ag) renderAgentsPage();
+  if(tm) renderTermsPage();
+  if(!tx) return;
+  const setOpts = (id, opts, val) => {
+    const el = $(id);
+    el.innerHTML = opts.map(o => '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>').join('');
+    el.value = val;
+  };
+  setOpts('fType', [['', t('fAllTypes')]].concat(TX_TYPES.map(k => [k, t('tx_'+k)])), adminF.type);
+  const ags = (adminData ? adminData.agents : []).map(a => ['agent:' + a.id, a.name + ' (' + a.id + ')']);
+  setOpts('fAgent', [['', t('fAllAgents')], ['self', t('fSelfSrv')]].concat(ags), adminF.agent);
+  setOpts('fPer', [['today', t('perToday')], ['week', t('perWeek')], ['all', t('perAll')]], adminF.per);
+  renderAdminTables();
+}
+
+function txBy(x){
+  if(x.byRole === 'agent') return (x.byName || '') + ' (' + x.byId + ')';
+  if(x.byRole === 'terminal') return x.vehicleType ? t('veh_' + x.vehicleType) + ' · ' + x.byId : t('byTerminal');
+  return t(x.byRole === 'client' ? 'byClient' : 'bySelf');
+}
+function txDetail(x){
+  if(x.type === 'topup') return t('detTopup',{n:x.amount || 0});
+  if(x.type === 'trip') return t('detTrip',{n:x.amount || 0}) + (x.vehicleName ? ' · ' + x.vehicleName : '');
+  if(x.type === 'renew') return t('detRenew',{m:x.months || 0, d:x.expiration ? fmtDate(x.expiration) : ''});
+  if(x.type === 'create') return x.months ? durLabel(x.months) : '';
+  return '';
+}
+
+function renderAdminTables(){
+  const stats = $('adminStats'), A = $('adminTx'), C = $('adminRiders');
+  if(!adminData){ stats.innerHTML = ''; A.innerHTML = C.innerHTML = ''; return; }
+  const today = iso(new Date()), txs = adminData.txs, td = txs.filter(x => x.date === today);
+  const nTrips = td.filter(x => x.type === 'trip').length;
+  const sumRech = td.filter(x => x.type === 'topup').reduce((a, x) => a + (x.amount || 0), 0);
+  stats.innerHTML = '<span>' + t('stAgents') + ': <b>' + adminData.agents.length + '</b></span>'
+    + '<span>' + t('stClients') + ': <b>' + adminData.clients.length + '</b></span>'
+    + '<span>' + t('stTrips') + ': <b>' + nTrips + '</b></span>'
+    + '<span>' + t('stRech') + ': <b>' + sumRech + ' ' + t('da') + '</b></span>'
+    + '<span>' + t('stOps') + ': <b>' + td.length + '</b></span>';
+
+  // 1) operations (filtered)
+  const weekAgo = Date.now() - 7 * 86400000, q = adminF.q.trim().toLowerCase();
+  const list = txs.filter(x => {
+    if(adminF.type && x.type !== adminF.type) return false;
+    if(adminF.agent === 'self' && x.byRole === 'agent') return false;
+    if(adminF.agent.indexOf('agent:') === 0 && !(x.byRole === 'agent' && x.byId === adminF.agent.slice(6))) return false;
+    if(adminF.per === 'today' && x.date !== today) return false;
+    if(adminF.per === 'week' && x.ts < weekAgo) return false;
+    if(q && [x.clientName, x.clientId, x.clientCard, x.byName, x.byId].join(' ').toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+  let rows = list.slice(0, 300).map(x =>
+    '<tr><td dir="ltr">' + esc(x.date) + '</td><td dir="ltr">' + esc(x.time) + '</td>'
+    + '<td><span class="badge ' + (TX_BADGE[x.type] || 'bl') + '">' + esc(t('tx_' + x.type)) + '</span></td>'
+    + '<td>' + esc(txBy(x)) + '</td>'
+    + '<td>' + esc(x.clientName) + '<br><small dir="ltr">' + esc(x.clientCard || x.clientId) + '</small></td>'
+    + '<td>' + esc(txDetail(x)) + '</td></tr>').join('');
+  if(!rows) rows = '<tr><td colspan="6">' + t('txNone') + '</td></tr>';
+  A.innerHTML = '<table class="table-agent"><thead><tr><th>' + t('thDate') + '</th><th>' + t('thTime') + '</th><th>' + t('thType')
+    + '</th><th>' + t('thBy') + '</th><th>' + t('thClient') + '</th><th>' + t('thDetails') + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
+
+  // 3) clients who rode today
+  const riders = {};
+  td.filter(x => x.type === 'trip').forEach(x => {
+    const k = x.clientId || x.clientCard;
+    (riders[k] = riders[k] || {name:x.clientName, card:x.clientCard || x.clientId, n:0, sum:0, last:x.time});
+    riders[k].n++; riders[k].sum += (x.amount || 0);
+  });
+  let rr = Object.keys(riders).map(k => riders[k]).sort((a, b) => b.n - a.n).map(r =>
+    '<tr><td>' + esc(r.name) + '</td><td dir="ltr">' + esc(r.card) + '</td><td>' + r.n + '</td><td>' + r.sum + ' ' + t('da') + '</td><td dir="ltr">' + esc(r.last) + '</td></tr>').join('');
+  if(!rr) rr = '<tr><td colspan="5">' + t('noRiders') + '</td></tr>';
+  C.innerHTML = '<table class="table-agent" style="min-width:420px"><thead><tr><th>' + t('thName') + '</th><th>' + t('rCard')
+    + '</th><th>' + t('thTrips') + '</th><th>' + t('thPaid') + '</th><th>' + t('thLast') + '</th></tr></thead><tbody>' + rr + '</tbody></table>';
+}
+
+$('btnViewTx').addEventListener('click', () => { adminView = 'tx'; renderAdmin(); loadAdmin(); });
+$('btnAdminOut').addEventListener('click', deconnecter);
+$('adminBack').addEventListener('click', () => { adminView = null; renderAdmin(); });
+$('fRefresh').addEventListener('click', loadAdmin);
+$('fType').addEventListener('change', e => { adminF.type = e.target.value; renderAdminTables(); });
+$('fAgent').addEventListener('change', e => { adminF.agent = e.target.value; renderAdminTables(); });
+$('fPer').addEventListener('change', e => { adminF.per = e.target.value; renderAdminTables(); });
+$('fQ').addEventListener('input', e => { adminF.q = e.target.value; renderAdminTables(); });
+$('pwEye').addEventListener('click', () => { const i = $('agentCodeLogin'); i.type = i.type === 'password' ? 'text' : 'password'; });
+
+let adminRegOpen = false, agSel = null;
+
+function boxMsg(id, txt, ok){ const m = $(id); m.textContent = txt; m.className = 'dashmsg ' + (ok ? 'ok' : 'ko'); m.hidden = false; }
+
+async function creerAdmin(){
+  const name = $('arName').value.trim(), u = $('arUser').value.trim().toLowerCase(), pw = $('arPass').value, code = $('arCode').value;
+  if(name.length < 2) return boxMsg('arMsg', t('errName'), false);
+  if(!/^[a-z0-9_.]{3,20}$/.test(u)) return boxMsg('arMsg', t('errUser'), false);
+  if(pw.length < 6) return boxMsg('arMsg', t('errPw'), false);
+  if(code !== ADMIN_MASTER_CODE) return boxMsg('arMsg', t('errMaster'), false);
+  const btn = $('arBtn'); btn.disabled = true;
+  try{
+    const ref = db.collection(COL_ADMINS).doc(u);
+    if((await ref.get()).exists) return boxMsg('arMsg', t('userUsed'), false);
+    await ref.set({username:u, name:name, passHash: await hashPw(pw), created: iso(new Date())});
+    ['arName','arUser','arPass','arCode'].forEach(i => { $(i).value = ''; });
+    boxMsg('arMsg', t('adRegOk',{u:u}), true);
+  }catch(e){ console.error(e); boxMsg('arMsg', t('errDb'), false); }
+  finally{ btn.disabled = false; }
+}
+
+async function creerAgent(){
+  if(!adminOn) return;
+  const name = $('agName').value.trim(), email = $('agEmail').value.trim(), tel = $('agPhone').value.replace(/[\s.\-()]/g,''), pw = $('agPass').value;
+  if(name.length < 2) return boxMsg('agMsg', t('errName'), false);
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return boxMsg('agMsg', t('errEmail'), false);
+  if(!/^\+?[0-9]{9,13}$/.test(tel)) return boxMsg('agMsg', t('errPhone'), false);
+  if(pw.length < 4) return boxMsg('agMsg', t('errPw4'), false);
+  const btn = $('agCreate'); btn.disabled = true;
+  try{
+    const id = await nouvelId('A');
+    const ag = {id:id, role:'agent', name:name, email:email, telephone:tel, adminId:adminOn.username,
+                codeHash: await hashPw(pw), activation: iso(new Date()), mois:0, expiration:'2999-12-31'};
+    if(!await sauvegarderClient(ag)) return boxMsg('agMsg', t('errDb'), false);
+    const mailed = await sendAgentMail(ag, pw);          // the agent receives his ID + access code by e-mail
+    ['agName','agEmail','agPhone','agPass'].forEach(i => { $(i).value = ''; });
+    boxMsg('agMsg', t('agentCreated',{id:id}) + ' ' + (mailed ? t('agentMailed',{e:email}) : t('agentNotMailed')), true);
+    await loadAdmin();
+  }catch(e){ console.error(e); boxMsg('agMsg', t('errDb'), false); }
+  finally{ btn.disabled = false; }
+}
+
+function renderAgentsPage(){
+  const L = $('agList'), C = $('agClients'), T = $('agClientsTitle');
+  if(!adminData){ L.innerHTML = ''; C.innerHTML = ''; T.textContent = ''; return; }
+  const today = iso(new Date()), txs = adminData.txs;
+  let rows = adminData.agents.map(a => {
+    const ops = txs.filter(x => x.byRole === 'agent' && x.byId === a.id), rech = ops.filter(x => x.type === 'topup');
+    return '<tr><td>' + esc(a.name) + (a.approved === false ? ' <span class="badge exp">' + t('pending') + '</span>' : '') + '</td><td dir="ltr">' + esc(a.id) + '</td><td dir="ltr">' + esc(a.telephone) + '</td>'
+      + '<td>' + adminData.clients.filter(c => c.agentId === a.id).length + '</td>'
+      + '<td>' + rech.length + ' · ' + rech.reduce((n, x) => n + (x.amount || 0), 0) + ' ' + t('da') + '</td>'
+      + '<td>' + ops.length + '</td><td dir="ltr">' + (ops[0] ? esc(ops[0].date + ' ' + ops[0].time) : '—') + '</td>'
+      + '<td>' + (a.approved === false ? '<button type="button" class="mini renew" data-approve="' + esc(a.id) + '">' + t('approve') + '</button>' : '')
+      + '<button type="button" class="mini bal" data-agent="' + esc(a.id) + '">' + t('viewClients') + '</button></td></tr>';
+  }).join('');
+  if(!rows) rows = '<tr><td colspan="8">' + t('noAgents') + '</td></tr>';
+  L.innerHTML = '<table class="table-agent"><thead><tr><th>' + t('thName') + '</th><th>' + t('thId') + '</th><th>' + t('thPhone')
+    + '</th><th>' + t('stClients') + '</th><th>' + t('thRecharges') + '</th><th>' + t('thOps') + '</th><th>' + t('thLast') + '</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>';
+
+  if(!agSel){ T.textContent = ''; C.innerHTML = ''; return; }
+  const ag = adminData.agents.find(a => a.id === agSel);
+  T.textContent = t('clientsOf',{name: ag ? ag.name : agSel});
+  let cr = adminData.clients.filter(c => c.agentId === agSel).map(c => {
+    const off = !!c.desactive, ok = c.expiration >= today && !off;
+    return '<tr><td>' + esc(c.name) + '</td><td dir="ltr">' + esc(c.carteId || '—') + '</td><td dir="ltr">' + esc(c.id) + '</td><td dir="ltr">' + esc(c.telephone)
+      + '</td><td>' + esc(c.solde || 0) + ' ' + t('da') + '</td><td dir="ltr">' + esc(c.expiration)
+      + '</td><td><span class="badge ' + (ok ? 'ok' : 'exp') + '">' + t(off ? 'cardOff' : ok ? 'active' : 'expired') + '</span></td></tr>';
+  }).join('');
+  if(!cr) cr = '<tr><td colspan="7">' + t('noClients') + '</td></tr>';
+  C.innerHTML = '<table class="table-agent"><thead><tr><th>' + t('thName') + '</th><th>' + t('rCard') + '</th><th>' + t('rId') + '</th><th>' + t('thPhone')
+    + '</th><th>' + t('thBal') + '</th><th>' + t('thExp') + '</th><th>' + t('thStatus') + '</th></tr></thead><tbody>' + cr + '</tbody></table>';
+}
+
+$('btnViewAgents').addEventListener('click', () => { adminView = 'agents'; agSel = null; renderAdmin(); loadAdmin(); });
+$('agBack').addEventListener('click', () => { adminView = null; renderAdmin(); });
+$('agCreate').addEventListener('click', creerAgent);
+$('agList').addEventListener('click', async e => {
+  const ap = e.target.closest('button[data-approve]');
+  if(ap){
+    try{ await db.collection(COL_AGENTS).doc(ap.dataset.approve).update({approved:true}); toast(t('approvedOk')); await loadAdmin(); }
+    catch(err){ console.error(err); toast(t('errConn'), true); }
+    return;
+  }
+  const b = e.target.closest('button[data-agent]');
+  if(b){ agSel = b.dataset.agent; renderAgentsPage(); }
+});
+$('adminRegToggle').addEventListener('click', () => { adminRegOpen = !adminRegOpen; renderLogin(); });
+$('arBtn').addEventListener('click', creerAdmin);
+$$('.logo').forEach(i => { i.src = LOGO; });
+$('favicon').href = LOGO;
+
+function renderTermsPage(){
+  const sel = $('tmType'), cur = sel.value || 'bus';
+  sel.innerHTML = ['bus','tram','metro'].map(k => '<option value="' + k + '">' + esc(t('veh_' + k)) + '</option>').join('');
+  sel.value = cur;
+  const L = $('tmList');
+  if(!adminData){ L.innerHTML = ''; return; }
+  const today = iso(new Date());
+  let rows = adminData.terms.slice().sort((a, b) => (b.created || '').localeCompare(a.created || '')).map(m => {
+    const trips = adminData.txs.filter(x => x.type === 'trip' && x.terminalId === m.id), td = trips.filter(x => x.date === today);
+    const on = m.active !== false;
+    return '<tr><td dir="ltr"><b>' + esc(m.id) + '</b></td><td>' + esc(t('veh_' + m.type)) + '</td><td>' + esc(m.name || '—') + '</td>'
+      + '<td>' + td.length + '</td><td>' + trips.length + ' · ' + trips.reduce((n, x) => n + (x.amount || 0), 0) + ' ' + t('da') + '</td>'
+      + '<td><span class="badge ' + (on ? 'ok' : 'exp') + '">' + t(on ? 'active' : 'cardOff') + '</span></td>'
+      + '<td><button type="button" class="mini ' + (on ? 'del' : 'renew') + '" data-term="' + esc(m.id) + '" data-on="' + (on ? '0' : '1') + '">' + t(on ? 'btnOff' : 'btnOn') + '</button></td></tr>';
+  }).join('');
+  if(!rows) rows = '<tr><td colspan="7">' + t('noTerms') + '</td></tr>';
+  L.innerHTML = '<table class="table-agent"><thead><tr><th>' + t('thNumber') + '</th><th>' + t('thVehicle') + '</th><th>' + t('thName') + '</th><th>' + t('stTrips')
+    + '</th><th>' + t('thTripsAll') + '</th><th>' + t('thStatus') + '</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>';
+}
+
+async function creerTerminal(){
+  if(!adminOn) return;
+  const type = $('tmType').value, name = $('tmName').value.trim(), btn = $('tmCreate');
+  btn.disabled = true;
+  try{
+    const px = type === 'bus' ? 'B' : type === 'tram' ? 'T' : 'M';       // B = bus, T = tram, M = metro
+    let id, used = true;
+    while(used){ id = px + (10000 + Math.floor(Math.random() * 90000)); used = (await db.collection(COL_TERM).doc(id).get()).exists; }
+    await db.collection(COL_TERM).doc(id).set({id:id, type:type, name:name, adminId:adminOn.username, active:true, created:iso(new Date())});
+    $('tmName').value = '';
+    boxMsg('tmMsg', t('tmCreated',{id:id}), true);
+    await loadAdmin();
+  }catch(e){ console.error(e); boxMsg('tmMsg', t('errDb'), false); }
+  finally{ btn.disabled = false; }
+}
+
+$('btnViewTerms').addEventListener('click', () => { adminView = 'terms'; renderAdmin(); loadAdmin(); });
+$('tmBack').addEventListener('click', () => { adminView = null; renderAdmin(); });
+$('tmCreate').addEventListener('click', creerTerminal);
+$('tmList').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-term]'); if(!b) return;
+  try{ await db.collection(COL_TERM).doc(b.dataset.term).update({active: b.dataset.on === '1'}); await loadAdmin(); }
+  catch(err){ console.error(err); toast(t('errConn'), true); }
+});
+
+/* ---------- Init ---------- */
 $('annee').textContent = new Date().getFullYear();
+setRole('client');
 applyLang();
 route();
 </script>
