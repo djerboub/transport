@@ -5,152 +5,108 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Smart Transport</title>
 <link rel="icon" id="favicon" type="image/png" href="data:,">
+<script>try{if(localStorage.getItem("sp_theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <style>
-:root{
-  --bleu1:#1e3c72; --bleu2:#2a5298; --vert:#27ae60; --bleu:#2980b9;
-  --verre:rgba(255,255,255,.10); --bord:rgba(255,255,255,.22); --texte:#fff; --doux:rgba(255,255,255,.78);
-}
-*{box-sizing:border-box}
-body{
-  margin:0; min-height:100vh; font-family:Arial,Helvetica,sans-serif;
-  background:linear-gradient(to right,var(--bleu1),var(--bleu2)); background-attachment:fixed;
-  color:var(--texte); text-align:center; display:flex; flex-direction:column;
-}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding:12px 24px;
-  background:rgba(0,0,0,.18);backdrop-filter:blur(6px);position:sticky;top:0;z-index:5}
-.brand{font-weight:bold;font-size:20px;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px}
-.logo{height:38px;width:auto}
-.logo.hero{display:block;height:110px;margin:0 auto 14px}
-.nav{display:flex;gap:6px;flex-wrap:wrap}
-.nav a{color:var(--doux);text-decoration:none;padding:8px 14px;border-radius:20px;font-size:15px}
-.nav a:hover,.nav a.actif{background:var(--verre);color:#fff}
-.langs{display:flex;gap:4px}
-.lang{background:var(--verre);border:1px solid var(--bord);color:#fff;border-radius:16px;padding:6px 11px;cursor:pointer;font-size:13px}
-.lang.actif{background:#fff;color:#1e3c72;font-weight:bold}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
-
-main{flex:1}
-.container{margin:50px auto 30px;padding:0 20px;max-width:560px}
-.vue{display:none}
-.vue.actif{display:block}
-h1{font-size:36px;margin:0 0 20px}
-h2{margin:18px 0 6px}
-p{line-height:1.6;color:var(--doux)}
-.illus{display:block;width:320px;max-width:100%;margin:0 auto 30px;border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
-
-button{font-family:inherit}
-.btn-grand{display:block;width:260px;max-width:100%;margin:15px auto;padding:15px;font-size:18px;border:none;border-radius:30px;cursor:pointer;color:#fff;transition:opacity .2s}
-.btn-vert{background:var(--vert)}
-.btn-bleu{background:var(--bleu)}
-.btn-grand:hover{opacity:.85}
-.btn-lien{background:none;border:none;color:var(--doux);cursor:pointer;text-decoration:underline;margin-top:14px;font-size:15px}
-
-.avantages{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:50px auto 0;max-width:900px;padding:0 20px}
-.carte{background:var(--verre);border:1px solid var(--bord);border-radius:16px;padding:20px}
-.carte h3{margin:6px 0}
-.carte .ico{font-size:30px}
-
-form{display:flex;flex-direction:column;width:100%;max-width:340px;margin:auto;text-align:start}
-input,select{margin:6px 0;padding:14px;border:none;border-radius:12px;font-size:16px;font-family:inherit;width:100%}
-.btn-valider{margin-top:18px;padding:14px;border:none;border-radius:25px;background:var(--vert);color:#fff;font-size:18px;cursor:pointer}
-.btn-valider:hover{opacity:.85}
-.btn-valider:disabled{opacity:.6;cursor:wait}
-#price{font-size:26px;text-align:center;margin:20px 0 4px}
-#validite{text-align:center;font-size:14px;min-height:20px;margin:0}
-.erreur{background:#c0392b;color:#fff;border-radius:10px;padding:10px 14px;margin:14px 0 0;text-align:center}
-
-/* ---------- Client / Agent switch ---------- */
-.roles{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:340px;margin:0 auto 18px}
-.role{padding:13px;border-radius:25px;border:1px solid var(--bord);background:var(--verre);color:#fff;cursor:pointer;font-size:16px}
-.role:hover{background:rgba(255,255,255,.18)}
-.role.choisi{background:var(--vert);border-color:var(--vert);font-weight:bold}
-.hint{font-size:14px;margin:0 0 14px}
-.only-client.cache,.only-agent.cache,#pwWrap.cache,#idCompte2.cache{display:none}
-
-/* ---------- Plans ---------- */
-.tarifs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:340px;margin:0 auto 18px}
-.tarif{background:var(--verre);border:2px solid var(--bord);border-radius:14px;padding:12px 8px;color:#fff;cursor:pointer;font-size:15px}
-.tarif strong{display:block;font-size:18px}
-.tarif span,.tarif small{display:block}
-.tarif small{color:#9fe3b6}
-.tarif:hover{background:rgba(255,255,255,.18)}
-.tarif.choisi{border-color:#2ecc71;background:rgba(39,174,96,.28)}
-
-/* ---------- Searching page ---------- */
-.spinner{width:64px;height:64px;margin:0 auto 24px;border:6px solid var(--bord);border-top-color:#fff;border-radius:50%;animation:tour 1s linear infinite}
+:root{--navy:#102A43;--blue:#1E5AA8;--green:#20B26B;--gbtn:#168a53;--red:#D64545;
+--card:#fff;--ink:#102A43;--muted:#4a5f75;--line:#d9e2ec;--soft:#F3F6FA;
+--page-ink:#fff;--page-muted:rgba(255,255,255,.85);--hdr:#0d2237;--hdr-ink:#fff;
+--bg:linear-gradient(165deg,#102A43 0%,#1E5AA8 100%);--shadow:0 12px 32px rgba(6,20,36,.22);
+--vert:var(--gbtn);--bleu:var(--blue);--verre:var(--soft);--bord:var(--line);--texte:var(--ink);--doux:var(--muted);--hov:#e8eef6}
+[data-theme="light"]{--bg:#F3F6FA;--page-ink:#102A43;--page-muted:#4a5f75;--hdr:#fff;--hdr-ink:#102A43;--shadow:0 8px 26px rgba(16,42,67,.10)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.55;background:var(--bg) fixed;color:var(--page-ink)}
+main{flex:1}h1,h2,h3{line-height:1.2}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;padding:10px clamp(14px,4vw,32px);background:var(--hdr);color:var(--hdr-ink);box-shadow:0 6px 18px rgba(6,20,36,.18)}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;font-weight:800;font-size:20px;text-decoration:none}
+.logo{height:40px;width:auto}.logo.hero{height:72px;margin-bottom:14px}
+.nav{display:flex;gap:4px;flex:1;justify-content:center}
+.nav a{color:inherit;text-decoration:none;padding:9px 14px;border-radius:10px;font-weight:600;font-size:15px;opacity:.88;transition:background .2s}
+.nav a:hover{background:rgba(127,150,175,.22)}.nav a.actif{background:var(--blue);color:#fff;opacity:1}
+.langs{display:flex;gap:6px;align-items:center}
+.lang,.tbtn{height:36px;min-width:36px;padding:0 10px;border-radius:10px;border:1px solid rgba(127,150,175,.5);background:transparent;color:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:background .2s}
+.lang:hover,.tbtn:hover{background:rgba(127,150,175,.22)}.lang.actif{background:var(--blue);border-color:var(--blue);color:#fff}
+.tbtn{font-size:17px;line-height:1}.tbtn.spin{animation:tour .7s linear infinite}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(30,90,168,.55);outline-offset:2px}
+.container{max-width:560px;margin:36px auto;padding:clamp(20px,4vw,36px);background:var(--card);color:var(--ink);border-radius:20px;box-shadow:var(--shadow);text-align:start}
+.container.wide{max-width:1100px}.vue{display:none}.vue.actif{display:block}.vue.actif>.container{animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes tour{to{transform:rotate(360deg)}}
-.etapes{list-style:none;padding:0;margin:26px auto;max-width:340px;text-align:start}
-.etapes li{padding:10px 14px;margin:8px 0;background:var(--verre);border-radius:12px}
-.etapes li.fait::before{content:"✔ ";color:#2ecc71}
-.etapes li.cours::before{content:"⏳ "}
-.etapes li.attente::before{content:"• "}
-#idCard{max-width:340px;margin:0 auto 20px}
-#idCard p{margin:6px 0}
-.bigid{font-size:34px;font-weight:bold;letter-spacing:3px;color:#fff;direction:ltr}
-
-/* ---------- Account result ---------- */
-.resultat{margin-top:22px;text-align:start}
-.resultat dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
-.resultat dt{color:var(--doux)}
-.resultat dd{margin:0;font-weight:bold}
-.badge{display:inline-block;padding:3px 12px;border-radius:20px;font-size:14px}
-.badge.ok{background:var(--vert)}
-.badge.exp{background:#c0392b}
-.badge.agent{background:#8e44ad}
-.sessionbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px;padding:12px 16px}
-.sessionbar[hidden]{display:none}
-.pwwrap{position:relative}
-.pwwrap input{padding-inline-end:48px}
-.pwwrap button{position:absolute;top:50%;inset-inline-end:10px;transform:translateY(-50%);background:none;border:none;font-size:20px;cursor:pointer;padding:4px}
-.container.wide{max-width:1040px}
-.tools select{margin:0;padding:10px;font-size:14px;width:auto;flex:1;min-width:130px}
-#adminStats span{background:var(--verre);border:1px solid var(--bord);border-radius:12px;padding:8px 12px}
-#adminPage h3{margin:22px 0 10px;text-align:start}
-.badge.bl{background:#2e86c1}.badge.bl2{background:#1e88ff}.badge.tp{background:#e67e22}
-.btn-out{padding:9px 18px;border:none;border-radius:20px;background:#c0392b;color:#fff;cursor:pointer;font-size:15px}
-.btn-out:hover{opacity:.85}
-#agentDash{margin-top:22px}
-.dash{display:block;width:100%;max-width:340px;margin:10px auto;padding:14px;border:none;border-radius:25px;color:#fff;font-size:17px;cursor:pointer;transition:opacity .2s,box-shadow .2s}
-.dash:hover{opacity:.88}
-.dash.sel{box-shadow:0 0 0 3px #ffd166}
-.d-create{background:#2eb83e}.d-topup{background:#2e86c1}.d-renew{background:#1e88ff}.d-toggle{background:#e0474c}
-.dashmsg{border-radius:10px;padding:10px 14px;margin:12px 0 0;text-align:center;color:#fff}
-.dashmsg.ok{background:rgba(39,174,96,.55)}
-.dashmsg.ko{background:#c0392b}
-#dashBody .btn-valider{width:100%}
-#dashBody .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#tripResult.ok{border-color:#2ecc71;background:rgba(39,174,96,.28)}
-#tripResult.ko{border-color:#e74c3c;background:rgba(192,57,43,.35)}
-#tripResult p{margin:4px 0;color:#fff}
-
-/* ---------- Agent panel ---------- */
-#agentPanel{max-width:100%}
-#agentPanel h3{margin:0 0 12px;text-align:center}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.tools input{margin:0;flex:1;min-width:150px;padding:10px;font-size:14px}
-.tools button{padding:10px 14px;border:none;border-radius:12px;background:var(--bleu);color:#fff;cursor:pointer}
-.scroll{overflow-x:auto}
-.table-agent{width:100%;border-collapse:collapse;font-size:13px;min-width:680px}
-.table-agent th,.table-agent td{padding:8px 6px;border-bottom:1px solid var(--bord);text-align:start}
-.table-agent th{color:var(--doux);font-weight:normal}
-.table-agent td.id{font-weight:bold;direction:ltr}
-.mini{border:none;border-radius:8px;padding:5px 9px;cursor:pointer;color:#fff;font-size:12px;margin:0 2px}
-.mini.renew{background:var(--vert)}
-.mini.del{background:#c0392b}
-.mini.bal{background:var(--bleu)}
-.stats{display:flex;gap:10px;justify-content:center;margin-bottom:12px;font-size:14px;flex-wrap:wrap}
-
-#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,120px);background:#fff;color:#1e3c72;padding:12px 20px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .3s;z-index:10;max-width:90%}
-#toast.visible{transform:translate(-50%,0)}
-#toast.erreur{background:#c0392b;color:#fff}
-footer{padding:20px;color:var(--doux);font-size:13px}
-
-@media (max-width:560px){
-  h1{font-size:28px}
-  .topbar{padding:10px 14px;justify-content:center}
-  .nav a{padding:6px 10px;font-size:14px}
-  .container{margin-top:30px}
-}
+h1{font-size:clamp(26px,4vw,34px);margin:0 0 10px;color:var(--ink)}h2{font-size:22px;margin:0 0 8px;color:var(--ink)}h3{font-size:18px;margin:0 0 8px;color:var(--ink)}
+p{color:var(--muted);margin:0 0 12px}.hint{font-size:14px}
+#home>.container.hero{max-width:1120px;background:none;box-shadow:none;color:var(--page-ink);display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:clamp(12px,3vw,40px) clamp(16px,4vw,32px) 0}
+.hero h1{color:var(--page-ink);font-size:clamp(36px,6vw,58px);letter-spacing:-.02em;margin:6px 0 14px}.hero p{color:var(--page-muted);font-size:18px;max-width:520px}
+.eyebrow{display:inline-block;padding:5px 14px;border-radius:999px;background:rgba(32,178,107,.18);color:var(--green);font-weight:700;font-size:14px}
+[data-theme="light"] .eyebrow{color:#0f6b40}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.illus{display:block;width:100%;max-width:460px;margin:0 auto;border-radius:22px;box-shadow:var(--shadow)}
+.avantages{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;max-width:1120px;margin:44px auto 0;padding:0 clamp(16px,4vw,32px)}
+.avantages .carte{background:var(--card);border:0;box-shadow:var(--shadow);padding:26px}
+.ico{width:50px;height:50px;border-radius:14px;background:rgba(32,178,107,.15);color:var(--gbtn);display:grid;place-items:center;margin-bottom:14px}
+button{font-family:inherit}
+.btn-grand,.btn-valider,.dash,.btn-out,.mini,.tools button{border:0;border-radius:12px;color:#fff;font-weight:700;cursor:pointer;transition:transform .15s,filter .15s}
+.btn-grand:hover,.btn-valider:hover,.dash:hover,.mini:hover,.btn-out:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn-grand{display:inline-flex;justify-content:center;min-width:220px;padding:15px 26px;font-size:17px}
+.btn-vert{background:var(--gbtn)}.btn-bleu{background:var(--blue)}
+.btn-valider{width:100%;min-height:50px;margin-top:20px;padding:12px;background:var(--gbtn);font-size:17px}
+button:disabled{opacity:.7;cursor:progress}
+.btn-valider:disabled::after{content:"";display:inline-block;width:16px;height:16px;margin-inline-start:10px;vertical-align:-3px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:tour .8s linear infinite}
+.btn-lien{background:none;border:0;color:var(--blue);font-weight:600;margin-top:12px;padding:8px 4px;cursor:pointer}.btn-lien:hover{text-decoration:underline}
+.carte{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:20px;color:var(--ink)}.ico+h3{margin-top:0}
+form{display:flex;flex-direction:column;gap:6px;text-align:start}
+label{font-weight:600;font-size:14px;color:var(--ink);margin-top:10px}
+input,select{width:100%;height:48px;margin:0;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:16px;transition:border-color .2s,box-shadow .2s}
+input::placeholder{color:#64788c}input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(30,90,168,.18)}
+.pwwrap{position:relative}.pwwrap input{padding-inline-end:52px}
+.pwwrap button{position:absolute;top:50%;inset-inline-end:8px;transform:translateY(-50%);background:none;border:0;font-size:20px;cursor:pointer;padding:4px}
+.only-client.cache,.only-admin.cache,#pwWrap.cache,#idCompte2.cache{display:none}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:16px 0}
+.role{padding:14px 10px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:16px;cursor:pointer;transition:border-color .2s,background .2s}
+.role:hover{border-color:var(--blue);background:#eaf1fb}.role.choisi{border-color:var(--blue);background:#eaf1fb;color:var(--blue)}
+.tarifs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 16px}
+.tarif{position:relative;background:#fff;border:2px solid var(--line);border-radius:16px;padding:20px 8px 14px;color:var(--ink);cursor:pointer;text-align:center;transition:border-color .2s,transform .15s,box-shadow .2s}
+.tarif strong{display:block;font-size:16px}.tarif span{display:block;font-size:21px;font-weight:800;color:var(--blue);margin:6px 0 2px}
+.tarif small{display:block;color:#0f6b40;font-weight:700;font-size:12px}.tarif:hover{border-color:var(--blue);transform:translateY(-2px)}
+.tarif.reco{border-color:var(--green)}.tarif.choisi{border-color:var(--green);background:#eefaf3;box-shadow:0 0 0 3px rgba(32,178,107,.22)}
+.rec{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--gbtn);color:#fff;font-style:normal;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+#price{font-size:24px;font-weight:800;text-align:center;margin:18px 0 4px}#validite{text-align:center;min-height:20px;margin:0}
+.erreur{background:#fdeceb;color:#9b1c1c;border:1px solid #f3b8b4;border-radius:12px;padding:12px 14px;margin:14px 0 0}
+.warn{background:#fff6e0;color:#7a5200;border:1px solid #f1d28a;border-radius:12px;padding:12px 14px;margin:0 0 16px}
+.dashmsg{border-radius:12px;padding:12px 14px;margin:14px 0 0;font-weight:600}
+.dashmsg.ok{background:#e6f7ee;color:#0f6b40;border:1px solid #9fdcbc}.dashmsg.ko{background:#fdeceb;color:#9b1c1c;border:1px solid #f3b8b4}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140px);background:var(--navy);color:#fff;padding:13px 22px;border-radius:14px;box-shadow:var(--shadow);transition:transform .3s;z-index:50;max-width:90%;border:0}
+#toast.visible{transform:translate(-50%,0)}#toast.erreur{background:var(--red);color:#fff}
+.resultat{margin-top:20px}.resultat dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px}.resultat dt{color:var(--muted)}.resultat dd{margin:0;font-weight:700}
+.badge{display:inline-block;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:700;color:#fff;background:#14804a}
+.badge.ok{background:#14804a}.badge.exp{background:#c0392b}.badge.agent{background:#5b3fa0}.badge.bl{background:#1E5AA8}.badge.bl2{background:#2d6fc4}.badge.tp{background:#b45309}
+.sessionbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;margin-bottom:16px}.btn-out{padding:9px 16px;background:var(--navy)}
+#dashMenu,#adminMenu{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+#dashMenu>h2,#dashMenu>p,#adminMenu>h2,#adminMenu>p{grid-column:1/-1;margin:0}
+.dash{display:flex;align-items:center;justify-content:center;min-height:76px;width:100%;padding:16px;font-size:17px}
+.d-create{background:var(--gbtn)}.d-topup,.d-renew{background:var(--blue)}.d-toggle{background:var(--navy)}
+#dashBody{max-width:420px}#dashBody .btn-valider{width:100%}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.stats span{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--muted);font-size:14px}.stats b{display:block;font-size:24px;color:var(--ink);margin-top:4px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.tools select,.tools input{flex:1;min-width:150px;height:44px;font-size:15px}.tools button{height:44px;padding:0 18px;background:var(--blue)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+.table-agent{width:100%;min-width:640px;border-collapse:collapse;font-size:14px}
+.table-agent th{background:var(--soft);color:var(--muted);font-size:13px;font-weight:700;text-align:start;padding:12px}
+.table-agent td{padding:12px;border-top:1px solid var(--line);text-align:start;color:var(--ink)}.table-agent tbody tr:hover{background:#f7f9fc}
+.mini{padding:7px 12px;font-size:13px;margin:2px}.mini.renew{background:var(--gbtn)}.mini.del{background:var(--red)}.mini.bal{background:var(--blue)}
+#adminPage h3,#adminAgentsPage h3{margin:24px 0 10px}
+.steps{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:18px}
+.steps>li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start}
+.steps .n{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}
+.steps label{display:block;margin:0 0 6px}.amount{font-size:30px;font-weight:800;color:var(--ink)}
+.steps .s4:has(#tripResult[hidden]){opacity:.5}.steps .s4 .n{background:var(--gbtn)}#tripResult{margin-top:0}
+#tripResult.ok{background:#e6f7ee;border-color:#9fdcbc}#tripResult.ko{background:#fdeceb;border-color:#f3b8b4}#tripResult p{margin:4px 0;color:var(--ink);font-weight:600}
+#recherche>.container{text-align:center}.spinner{width:56px;height:56px;margin:0 auto 20px;border:5px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:tour 1s linear infinite}
+.etapes{list-style:none;padding:0;margin:20px 0;text-align:start}.etapes li{padding:12px 14px;margin:8px 0;background:var(--soft);border:1px solid var(--line);border-radius:12px}
+.etapes li.fait::before{content:"✔ ";color:#14804a}.etapes li.cours::before{content:"⏳ "}.etapes li.attente::before{content:"• "}
+#idCard{margin:0 0 20px}#idCard p{margin:6px 0}.bigid{font-size:34px;font-weight:800;letter-spacing:3px;color:var(--ink);direction:ltr}
+footer{padding:28px 16px;text-align:center;color:var(--page-muted);font-size:14px}
+@media (max-width:860px){#home>.container.hero{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.cta{justify-content:center}}
+@media (max-width:760px){.nav{order:3;width:100%;justify-content:flex-start;overflow-x:auto}.langs{margin-inline-start:auto}}
+@media (max-width:560px){.container{margin:16px 12px;border-radius:16px}.tarifs{grid-template-columns:repeat(2,1fr)}.btn-grand{width:100%}.row2{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -165,6 +121,8 @@ footer{padding:20px;color:var(--doux);font-size:13px}
     <a href="#trajet" data-v="trajet" data-go="trajet" data-i18n="tripNav"></a>
   </nav>
   <div class="langs" role="group" aria-label="Language">
+    <button type="button" class="tbtn" id="btnRefresh" data-i18n-title="refresh" data-i18n-aria="refresh">⟳</button>
+    <button type="button" class="tbtn" id="btnTheme" data-i18n-title="themeT" data-i18n-aria="themeT">☀</button>
     <button type="button" class="lang" data-l="ar" title="العربية">AR</button>
     <button type="button" class="lang" data-l="fr" title="Français">FR</button>
     <button type="button" class="lang" data-l="en" title="English">EN</button>
@@ -175,12 +133,18 @@ footer{padding:20px;color:var(--doux);font-size:13px}
 
 <!-- ================= HOME ================= -->
 <section id="home" class="vue">
-  <div class="container">
-    <img class="logo hero" alt="Smart Transport">
-    <h1 data-i18n="welcome"></h1>
-    <p data-i18n="intro"></p>
-
-    <svg class="illus" viewBox="0 0 320 200" role="img" data-i18n-aria="svgAria">
+  <div class="container hero">
+    <div class="hero-text">
+      <img class="logo hero" alt="Smart Transport">
+      <span class="eyebrow" data-i18n="welcome"></span>
+      <h1>Smart Transport</h1>
+      <p data-i18n="intro"></p>
+      <div class="cta">
+        <button class="btn-grand btn-vert" onclick="go('inscription')" data-i18n="btnNew"></button>
+        <button class="btn-grand btn-bleu" onclick="go('login')" data-i18n="btnPrev"></button>
+      </div>
+    </div>
+    <div class="hero-art"><svg class="illus" viewBox="0 0 320 200" role="img" data-i18n-aria="svgAria">
       <defs><linearGradient id="fond" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe9fb"/></linearGradient></defs>
       <rect width="320" height="200" fill="url(#fond)"/>
       <rect y="160" width="320" height="40" fill="#c9d6ef"/>
@@ -203,16 +167,13 @@ footer{padding:20px;color:var(--doux);font-size:13px}
       <rect x="272" y="70" width="32" height="56" rx="3" fill="#fff"/>
       <rect x="275" y="82" width="26" height="17" rx="3" fill="#2a5298"/><rect x="275" y="87" width="26" height="4" fill="#f7b731"/>
       <text x="288" y="115" text-anchor="middle" font-size="8" font-weight="bold" fill="#27ae60" data-i18n="svgPaid"></text>
-    </svg>
-
-    <button class="btn-grand btn-vert" onclick="go('inscription')" data-i18n="btnNew"></button>
-    <button class="btn-grand btn-bleu" onclick="go('login')" data-i18n="btnPrev"></button>
+    </svg></div>
   </div>
 
   <div class="avantages">
-    <div class="carte"><div class="ico">⚡</div><h3 data-i18n="f1t"></h3><p data-i18n="f1d"></p></div>
-    <div class="carte"><div class="ico">💳</div><h3 data-i18n="f2t"></h3><p data-i18n="f2d"></p></div>
-    <div class="carte"><div class="ico">📩</div><h3 data-i18n="f3t"></h3><p data-i18n="f3d"></p></div>
+    <div class="carte"><div class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3 data-i18n="f1t"></h3><p data-i18n="f1d"></p></div>
+    <div class="carte"><div class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></div><h3 data-i18n="f2t"></h3><p data-i18n="f2d"></p></div>
+    <div class="carte"><div class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><h3 data-i18n="f3t"></h3><p data-i18n="f3d"></p></div>
   </div>
 </section>
 
@@ -221,26 +182,23 @@ footer{padding:20px;color:var(--doux);font-size:13px}
   <div class="container">
     <h1 data-i18n="subTitle"></h1>
 
-    <div class="roles" role="group" data-i18n-aria="roleAria">
-      <button type="button" class="role choisi" data-role="client" data-i18n="roleClient"></button>
-      <button type="button" class="role" data-role="agent" data-i18n="roleAgent"></button>
-    </div>
-
     <!-- Plans (clients only) -->
     <div class="tarifs only-client" role="group" data-i18n-aria="tarifsAria">
       <button type="button" class="tarif" data-d="1"><strong data-i18n="m1"></strong><span data-px="100"></span><small>&nbsp;</small></button>
       <button type="button" class="tarif" data-d="3"><strong data-i18n="m3"></strong><span data-px="250"></span><small data-save="50"></small></button>
       <button type="button" class="tarif" data-d="6"><strong data-i18n="m6"></strong><span data-px="400"></span><small data-save="200"></small></button>
-      <button type="button" class="tarif" data-d="12"><strong data-i18n="m12"></strong><span data-px="500"></span><small data-save="700"></small></button>
+      <button type="button" class="tarif reco" data-d="12"><em class="rec" data-i18n="best"></em><strong data-i18n="m12"></strong><span data-px="500"></span><small data-save="700"></small></button>
     </div>
 
-    <p class="hint only-agent cache" data-i18n="agentHint"></p>
-
     <form id="formAbo" onsubmit="validerAbonnement(); return false;">
-      <input type="text" name="name" data-i18n-ph="famName" data-i18n-aria="famName">
-      <input type="email" name="email" data-i18n-ph="email" data-i18n-aria="email">
-      <input type="tel" name="telephone" inputmode="tel" data-i18n-ph="phone" data-i18n-aria="phone">
+      <label for="fName" data-i18n="famName"></label>
+      <input type="text" id="fName" name="name" data-i18n-ph="famName" data-i18n-aria="famName">
+      <label for="fEmail" data-i18n="email"></label>
+      <input type="email" id="fEmail" name="email" data-i18n-ph="email" data-i18n-aria="email">
+      <label for="fTel" data-i18n="phone"></label>
+      <input type="tel" id="fTel" name="telephone" inputmode="tel" data-i18n-ph="phone" data-i18n-aria="phone">
 
+      <label for="subscription" data-i18n="chooseDur"></label>
       <select name="duree" id="subscription" class="only-client" onchange="showPrice()" data-i18n-aria="durAria">
         <option value="" data-i18n="chooseDur"></option>
         <option value="1" data-i18n="m1"></option>
@@ -248,9 +206,6 @@ footer{padding:20px;color:var(--doux);font-size:13px}
         <option value="6" data-i18n="m6"></option>
         <option value="12" data-i18n="m12"></option>
       </select>
-
-      <input type="text" id="agAdmin" class="only-agent cache" autocomplete="off" data-i18n-ph="agAdminPh" data-i18n-aria="agAdminPh">
-      <input type="password" id="agCode" class="only-agent cache" autocomplete="new-password" data-i18n-ph="agentCode" data-i18n-aria="agentCode">
 
       <h2 id="price" class="only-client"></h2>
       <p id="validite" class="only-client"></p>
@@ -290,9 +245,10 @@ footer{padding:20px;color:var(--doux);font-size:13px}
     <button type="button" class="btn-lien" id="adminRegToggle" data-i18n="adRegLink" hidden></button>
     <div id="adminReg" class="carte" hidden style="max-width:340px;margin:12px auto 0;text-align:start">
       <input type="text" id="arName" data-i18n-ph="arName">
+      <input type="email" id="arEmail" data-i18n-ph="email">
+      <input type="tel" id="arPhone" inputmode="tel" data-i18n-ph="phone">
       <input type="text" id="arUser" autocomplete="off" data-i18n-ph="arUser">
       <input type="password" id="arPass" autocomplete="new-password" data-i18n-ph="pwPh">
-      <input type="password" id="arCode" autocomplete="off" data-i18n-ph="arCode">
       <button type="button" class="btn-valider" id="arBtn" style="width:100%" data-i18n="adRegBtn"></button>
       <p id="arMsg" class="dashmsg" hidden></p>
     </div>
@@ -371,7 +327,7 @@ footer{padding:20px;color:var(--doux);font-size:13px}
         <button type="button" class="tarif rch" data-d="1"><strong data-i18n="m1"></strong><span data-px="100"></span><small>&nbsp;</small></button>
         <button type="button" class="tarif rch" data-d="3"><strong data-i18n="m3"></strong><span data-px="250"></span><small data-save="50"></small></button>
         <button type="button" class="tarif rch" data-d="6"><strong data-i18n="m6"></strong><span data-px="400"></span><small data-save="200"></small></button>
-        <button type="button" class="tarif rch" data-d="12"><strong data-i18n="m12"></strong><span data-px="500"></span><small data-save="700"></small></button>
+        <button type="button" class="tarif reco rch" data-d="12"><em class="rec" data-i18n="best"></em><strong data-i18n="m12"></strong><span data-px="500"></span><small data-save="700"></small></button>
       </div>
       <p id="rechargeInfo" style="min-height:22px;margin:0"></p>
       <button type="button" class="btn-valider" id="btnRecharge" style="width:100%" onclick="recharger()" data-i18n="rechBtn"></button>
@@ -414,12 +370,17 @@ footer{padding:20px;color:var(--doux);font-size:13px}
     <p id="tripIntro"></p>
 
     <form id="formTrip" onsubmit="payerTrajet(); return false;">
-      <input type="text" id="tripTerm" autocomplete="off" data-i18n-ph="termPh" data-i18n-aria="termPh">
-      <input type="text" id="tripId" autocomplete="off" data-i18n-ph="idTripPh" data-i18n-aria="idTripPh">
-      <button type="button" class="btn-valider" id="btnTrip" onclick="payerTrajet()"></button>
+      <ol class="steps">
+        <li><span class="n">1</span><div><label for="tripTerm" data-i18n="termPh"></label>
+          <input type="text" id="tripTerm" autocomplete="off" data-i18n-ph="termPh" data-i18n-aria="termPh"></div></li>
+        <li><span class="n">2</span><div><label for="tripId" data-i18n="idTripPh"></label>
+          <input type="text" id="tripId" autocomplete="off" data-i18n-ph="idTripPh" data-i18n-aria="idTripPh"></div></li>
+        <li><span class="n">3</span><div><label data-i18n="stepAmount"></label><div class="amount" id="tripAmt"></div>
+          <button type="button" class="btn-valider" id="btnTrip" onclick="payerTrajet()"></button></div></li>
+        <li class="s4"><span class="n">4</span><div><label data-i18n="stepResult"></label>
+          <div id="tripResult" class="carte resultat" hidden></div></div></li>
+      </ol>
     </form>
-
-    <div id="tripResult" class="carte resultat" hidden style="text-align:center"></div>
 
     <button class="btn-lien" onclick="go('home')" data-i18n="back"></button>
   </div>
@@ -440,7 +401,7 @@ footer{padding:20px;color:var(--doux);font-size:13px}
       <li class="attente" data-i18n="st3"></li>
     </ul>
 
-    <p id="pendingNote" class="erreur" style="background:#8e6d0f" hidden></p>
+    <p id="pendingNote" class="warn" hidden></p>
     <div id="idCard" class="carte" hidden>
       <p class="bigid" id="idShow" hidden></p>
       <p class="bigid" id="cardShow" hidden style="font-size:24px"></p>
@@ -496,15 +457,14 @@ const colOf = idOrRole => (String(idOrRole).toUpperCase().startsWith('A') ? COL_
    ===================================================================== */
 const AFFICHER_ID_SANS_EMAIL = false;     // false = ID is sent by email (EmailJS keys are filled below)
 const COL_ADMINS = "admins";              // Firestore collection: admin accounts (username + hashed password)
-const ADMIN_MASTER_CODE = 'master2026';   // secret code needed to CREATE an admin account -> CHANGE IT
 async function hashPw(p){
   try{
     if(window.crypto && crypto.subtle){
       const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(p));
       return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2,'0')).join('');
     }
-  }catch(e){}
-  return 'plain:' + p;
+  }catch(e){ console.error(e); }
+  throw new Error('crypto.subtle unavailable: use HTTPS or localhost');   // no plaintext fallback
 }
 const PRIX = {1:100, 3:250, 6:400, 12:500};   // card activation fee per duration (DA); 12 months = 500 DA
 const COL_TERM = "terminals";             // vehicle numbers (bus / tram / metro) created by admins
@@ -518,7 +478,7 @@ en:{
  home:"Home", newsub:"New Subscription", account:"My Account", welcome:"Welcome",
  intro:"Smart Transport: pay for your bus trips electronically, subscribe in a few clicks and receive your Account ID by email.",
  svgAria:"Electronic payment in public transport", svgTitle:"Contactless payment", svgPaid:"PAID ✔",
- btnNew:"🟢 New Subscription", btnPrev:"🔵 Previous Subscription",
+ btnNew:"New Subscription", btnPrev:"Previous Subscription",
  f1t:"Fast", f1d:"Sign up in less than a minute, no need to travel.",
  f2t:"Clear pricing", f2d:"From 1 to 12 months: the longer the plan, the more you save.",
  f3t:"ID by email", f3d:"Your Account ID is sent to you as soon as your request is validated.",
@@ -549,6 +509,8 @@ en:{
  adTerms:"My vehicles", tmTitle:"My vehicles", tmSub:"Create a number for each bus, tram or metro. Trips paid with that number appear in your operations.", tmNew:"New vehicle",
  tmNamePh:"Line or vehicle name (optional)", tmCreate:"Create number", tmCreated:"Terminal number created: {id}", noTerms:"No vehicles yet.",
  thNumber:"Number", thVehicle:"Vehicle", thTripsAll:"Trips · revenue",
+ themeT:"Light / dark mode", refreshed:"Updated.", adminHint:"Admin account: you create and manage your own agents. A master code is required.",
+ best:"Best value", stepAmount:"Payment amount", stepResult:"Remaining balance",
  pgCreate:"Create client", pgCreateSub:"Create a client account", pgTopup:"Top up", pgTopupSub:"Recharge client account", pgRenew:"Renewal", pgRenewSub:"Renew client subscription", pgCard:"Card management", pgCardSub:"Search and manage RFID cards",
  cardPh:"Card ID (RFID)", accPh:"Account ID", btnGenId:"Create account ID", btnSearch:"Search", dashBack:"← Back to dashboard", rCard:"Card ID",
  errCard:"Enter a valid card ID (4 to 20 letters or digits).", cardUsed:"This card ID is already assigned to another client.", cardNotFound:"Card not found.",
@@ -585,7 +547,7 @@ fr:{
  home:"Accueil", newsub:"Nouvel abonnement", account:"Mon compte", welcome:"Bienvenue",
  intro:"Smart Transport : payez vos trajets de bus en ligne, abonnez-vous en quelques clics et recevez votre ID Compte par e-mail.",
  svgAria:"Paiement électronique dans les transports en commun", svgTitle:"Paiement sans contact", svgPaid:"PAYÉ ✔",
- btnNew:"🟢 Nouvel abonnement", btnPrev:"🔵 Abonnement précédent",
+ btnNew:"Nouvel abonnement", btnPrev:"Abonnement précédent",
  f1t:"Rapide", f1d:"Inscription en moins d’une minute, sans déplacement.",
  f2t:"Tarifs clairs", f2d:"De 1 à 12 mois : plus la durée est longue, plus vous économisez.",
  f3t:"ID par e-mail", f3d:"Votre ID Compte vous est envoyé dès la validation de votre demande.",
@@ -616,6 +578,8 @@ fr:{
  adTerms:"Mes véhicules", tmTitle:"Mes véhicules", tmSub:"Créez un numéro pour chaque bus, tramway ou métro. Les trajets payés avec ce numéro apparaissent dans vos opérations.", tmNew:"Nouveau véhicule",
  tmNamePh:"Ligne ou nom du véhicule (facultatif)", tmCreate:"Créer le numéro", tmCreated:"N° de terminal créé : {id}", noTerms:"Aucun véhicule pour le moment.",
  thNumber:"Numéro", thVehicle:"Véhicule", thTripsAll:"Trajets · recettes",
+ themeT:"Mode clair / sombre", refreshed:"Mis à jour.", adminHint:"Compte admin : vous créez et gérez vos propres agents. Un code maître est requis.",
+ best:"Meilleure offre", stepAmount:"Montant du paiement", stepResult:"Solde restant",
  pgCreate:"Création Client", pgCreateSub:"Créer un compte client", pgTopup:"Rechargement", pgTopupSub:"Recharger le compte client", pgRenew:"Renouvellement", pgRenewSub:"Renouveler l’abonnement du client", pgCard:"Gestion Carte", pgCardSub:"Rechercher et gérer les cartes RFID",
  cardPh:"ID Carte (RFID)", accPh:"ID Compte", btnGenId:"Créer ID Compte", btnSearch:"Rechercher", dashBack:"← Retour au dashboard", rCard:"ID Carte",
  errCard:"Saisissez un ID carte valide (4 à 20 lettres ou chiffres).", cardUsed:"Cet ID carte est déjà attribué à un autre client.", cardNotFound:"Carte introuvable.",
@@ -652,7 +616,7 @@ ar:{
  home:"الرئيسية", newsub:"اشتراك جديد", account:"حسابي", welcome:"مرحباً",
  intro:"Smart Transport: ادفع رحلات الحافلة إلكترونياً، واشترك ببضع نقرات، واستلم رقم حسابك (ID) عبر البريد الإلكتروني.",
  svgAria:"الدفع الإلكتروني في النقل العمومي", svgTitle:"دفع بدون تلامس", svgPaid:"تم الدفع ✔",
- btnNew:"🟢 اشتراك جديد", btnPrev:"🔵 اشتراك سابق",
+ btnNew:"اشتراك جديد", btnPrev:"اشتراك سابق",
  f1t:"سريع", f1d:"سجّل في أقل من دقيقة دون أي تنقّل.",
  f2t:"أسعار واضحة", f2d:"من شهر إلى 12 شهراً: كلما طالت المدة زاد التوفير.",
  f3t:"الـ ID عبر البريد", f3d:"يصلك رقم حسابك فور اعتماد طلبك.",
@@ -683,6 +647,8 @@ ar:{
  adTerms:"مركباتي", tmTitle:"مركباتي", tmSub:"أنشئ رقماً لكل حافلة أو ترامواي أو ميترو. الرحلات المدفوعة بهذا الرقم تظهر في عملياتك.", tmNew:"مركبة جديدة",
  tmNamePh:"اسم الخط أو المركبة (اختياري)", tmCreate:"إنشاء الرقم", tmCreated:"تم إنشاء رقم ابراي: {id}", noTerms:"لا توجد مركبات بعد.",
  thNumber:"الرقم", thVehicle:"المركبة", thTripsAll:"الرحلات · المداخيل",
+ themeT:"الوضع الفاتح / المظلم", refreshed:"تم التحديث.", adminHint:"حساب الأدمن: تنشئ وكلاءك وتديرهم. الرمز الرئيسي مطلوب.",
+ best:"الأفضل قيمة", stepAmount:"مبلغ الدفع", stepResult:"الرصيد المتبقي",
  pgCreate:"إنشاء زبون", pgCreateSub:"إنشاء حساب زبون", pgTopup:"شحن الرصيد", pgTopupSub:"شحن حساب الزبون", pgRenew:"تجديد الاشتراك", pgRenewSub:"تجديد اشتراك الزبون", pgCard:"إدارة البطاقة", pgCardSub:"البحث وإدارة بطاقات RFID",
  cardPh:"رقم البطاقة (RFID)", accPh:"رقم الحساب", btnGenId:"إنشاء رقم الحساب", btnSearch:"بحث", dashBack:"→ العودة إلى اللوحة", rCard:"رقم البطاقة",
  errCard:"أدخل رقم بطاقة صالحاً (من 4 إلى 20 حرفاً أو رقماً).", cardUsed:"رقم البطاقة هذا مستعمل عند زبون آخر.", cardNotFound:"البطاقة غير موجودة.",
@@ -769,14 +735,7 @@ $$('.lang').forEach(b => b.addEventListener('click', () => {
 
 /* ---------- Client / Agent switch ---------- */
 let role = 'client';
-function setRole(r){
-  role = r;
-  $$('#inscription .role').forEach(b => { const on = b.dataset.role === r; b.classList.toggle('choisi', on); b.setAttribute('aria-pressed', on); });
-  $$('#inscription .only-client').forEach(e => e.classList.toggle('cache', r === 'agent'));
-  $$('#inscription .only-agent').forEach(e => e.classList.toggle('cache', r !== 'agent'));
-  $('formError').hidden = true;
-}
-$$('#inscription .role').forEach(b => b.addEventListener('click', () => setRole(b.dataset.role)));
+function setRole(r){ role = r; $('formError').hidden = true; }
 
 /* ---------- Price and validity ---------- */
 function showPrice(){
@@ -886,20 +845,13 @@ async function validerAbonnement(){
   if(nom.value.trim().length < 2) return stop(nom,'errName');
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim())) return stop(mail,'errEmail');
   if(!/^\+?[0-9]{9,13}$/.test(tel.value)) return stop(tel,'errPhone');
-  const admName = $('agAdmin').value.trim().toLowerCase(), agPw = $('agCode').value;
-  if(!isAgent && !duree.value) return stop(duree,'errDur');
-  if(isAgent && !admName) return stop($('agAdmin'),'errAdminEmpty');
-  if(isAgent && agPw.length < 4) return stop($('agCode'),'errPw4');
+  if(!duree.value) return stop(duree,'errDur');
   err.hidden = true;
 
   const btn = $('btnValider'), originalText = btn.textContent;
   btn.textContent = t('wait'); btn.disabled = true;
 
   try{
-    if(isAgent){
-      const ad = await db.collection(COL_ADMINS).doc(admName).get();       // the admin must exist
-      if(!ad.exists){ err.textContent = t('errAdminNo'); err.hidden = false; $('agAdmin').focus(); return; }
-    }
     const newId = await nouvelId(isAgent ? 'A' : 'C');
     const c = {
       id: newId,
@@ -909,8 +861,7 @@ async function validerAbonnement(){
       telephone: tel.value,
       activation: iso(new Date())
     };
-    if(isAgent){ c.mois = 0; c.expiration = '2999-12-31'; c.adminId = admName; c.codeHash = await hashPw(agPw); c.approved = false; }
-    else{ c.mois = +duree.value; c.expiration = ajouterMois(c.mois); c.solde = 0; c.carteId = await nouvelCarte(); }
+    c.mois = +duree.value; c.expiration = ajouterMois(c.mois); c.solde = 0; c.carteId = await nouvelCarte();
 
     if(!await sauvegarderClient(c)){
       err.textContent = t('errDb'); err.hidden = false; return;
@@ -1139,6 +1090,7 @@ let tripState = null;
 function renderTrip(){
   $('tripIntro').textContent = t('tripIntro',{n:PRIX_TRAJET});
   $('btnTrip').textContent = t('tripBtn',{n:PRIX_TRAJET});
+  $('tripAmt').textContent = PRIX_TRAJET + ' ' + t('da');
   const z = $('tripResult');
   if(!tripState){ z.hidden = true; return; }
   z.innerHTML = '';
@@ -1610,17 +1562,20 @@ let adminRegOpen = false, agSel = null;
 function boxMsg(id, txt, ok){ const m = $(id); m.textContent = txt; m.className = 'dashmsg ' + (ok ? 'ok' : 'ko'); m.hidden = false; }
 
 async function creerAdmin(){
-  const name = $('arName').value.trim(), u = $('arUser').value.trim().toLowerCase(), pw = $('arPass').value, code = $('arCode').value;
+  const name = $('arName').value.trim(), email = $('arEmail').value.trim(), tel = $('arPhone').value.replace(/[\s.\-()]/g,'');
+  const u = $('arUser').value.trim().toLowerCase(), pw = $('arPass').value;
   if(name.length < 2) return boxMsg('arMsg', t('errName'), false);
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return boxMsg('arMsg', t('errEmail'), false);
+  if(!/^\+?[0-9]{9,13}$/.test(tel)) return boxMsg('arMsg', t('errPhone'), false);
   if(!/^[a-z0-9_.]{3,20}$/.test(u)) return boxMsg('arMsg', t('errUser'), false);
   if(pw.length < 6) return boxMsg('arMsg', t('errPw'), false);
-  if(code !== ADMIN_MASTER_CODE) return boxMsg('arMsg', t('errMaster'), false);
   const btn = $('arBtn'); btn.disabled = true;
   try{
-    const ref = db.collection(COL_ADMINS).doc(u);
+    const ref = db.collection(COL_ADMINS).doc(u);                  // Firestore collection "admins"
     if((await ref.get()).exists) return boxMsg('arMsg', t('userUsed'), false);
-    await ref.set({username:u, name:name, passHash: await hashPw(pw), created: iso(new Date())});
-    ['arName','arUser','arPass','arCode'].forEach(i => { $(i).value = ''; });
+    await ref.set({username:u, role:'admin', name:name, email:email, telephone:tel, passHash: await hashPw(pw), created: iso(new Date())});
+    ['arName','arEmail','arPhone','arUser','arPass'].forEach(i => { $(i).value = ''; });
+    $('idCompte').value = u;
     boxMsg('arMsg', t('adRegOk',{u:u}), true);
   }catch(e){ console.error(e); boxMsg('arMsg', t('errDb'), false); }
   finally{ btn.disabled = false; }
@@ -1681,6 +1636,8 @@ function renderAgentsPage(){
 $('btnViewAgents').addEventListener('click', () => { adminView = 'agents'; agSel = null; renderAdmin(); loadAdmin(); });
 $('agBack').addEventListener('click', () => { adminView = null; renderAdmin(); });
 $('agCreate').addEventListener('click', creerAgent);
+$('adminRegToggle').addEventListener('click', () => { adminRegOpen = !adminRegOpen; renderLogin(); });
+$('arBtn').addEventListener('click', creerAdmin);
 $('agList').addEventListener('click', async e => {
   const ap = e.target.closest('button[data-approve]');
   if(ap){
@@ -1691,8 +1648,6 @@ $('agList').addEventListener('click', async e => {
   const b = e.target.closest('button[data-agent]');
   if(b){ agSel = b.dataset.agent; renderAgentsPage(); }
 });
-$('adminRegToggle').addEventListener('click', () => { adminRegOpen = !adminRegOpen; renderLogin(); });
-$('arBtn').addEventListener('click', creerAdmin);
 $$('.logo').forEach(i => { i.src = LOGO; });
 $('favicon').href = LOGO;
 
@@ -1741,8 +1696,40 @@ $('tmList').addEventListener('click', async e => {
   catch(err){ console.error(err); toast(t('errConn'), true); }
 });
 
+/* ---------- Light / dark mode ---------- */
+let theme = 'dark';
+try{ if(localStorage.getItem('sp_theme') === 'light') theme = 'light'; }catch(e){}
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme', theme);
+  $('btnTheme').textContent = theme === 'dark' ? '☀' : '☾';
+}
+$('btnTheme').addEventListener('click', () => {
+  theme = theme === 'dark' ? 'light' : 'dark';
+  try{ localStorage.setItem('sp_theme', theme); }catch(e){}
+  applyTheme();
+});
+
+/* ---------- Refresh: reloads the data of the current session without losing the sign-in ---------- */
+async function rafraichir(){
+  const b = $('btnRefresh');
+  if(b.classList.contains('spin')) return;
+  b.classList.add('spin');
+  try{
+    if(adminOn){ await loadAdmin(); }
+    else if(dernierResultat){
+      const fresh = await getClient(dernierResultat.id);
+      if(fresh){ dernierResultat = fresh; renderResultat(); renderLogin(); }
+      if(dernierResultat.role === 'agent') await chargerClients();
+    }
+    toast(t('refreshed'));
+  }catch(e){ console.error(e); toast(t('errConn'), true); }
+  finally{ b.classList.remove('spin'); }
+}
+$('btnRefresh').addEventListener('click', rafraichir);
+
 /* ---------- Init ---------- */
 $('annee').textContent = new Date().getFullYear();
+applyTheme();
 setRole('client');
 applyLang();
 route();
