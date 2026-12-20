@@ -966,6 +966,8 @@ footer{border-top:1px solid rgba(255,255,255,.08);margin-top:28px}
 .agroot .aglink{all:unset;cursor:pointer;color:var(--blue);font-weight:700;font-size:14px}.agroot .aglink:hover{text-decoration:underline}
 .agroot .agb{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;color:#fff;white-space:nowrap}
 .agroot .agb.s-active{background:#14804a}.agroot .agb.s-off{background:#c0392b}.agroot .agb.s-expired{background:#b4531e}.agroot .agb.s-pending{background:#b8860b}
+.agroot .agb.s-low{background:#5b3fa0}.agroot .agtag{display:inline-block;margin-top:3px;padding:1px 9px;border-radius:999px;background:#eef3f9;color:#3c5169;font-size:11.5px;font-weight:700}
+.agroot .agscope{margin:0 0 8px;color:var(--muted);font-size:13px;font-weight:600}
 .agroot .agpager{display:flex;justify-content:center;align-items:center;gap:12px;margin:12px 0 0;font-size:13px;color:var(--muted)}
 .agroot .agcount{margin:8px 0 0;font-size:12px;color:var(--muted);text-align:center}
 .agroot p.agempty{text-align:center;color:var(--muted);padding:22px}
@@ -1267,7 +1269,6 @@ body.sb-on .vue.actif>.container,body.sb-on .vue.actif>div{animation:sbfade .28s
         <button type="button" class="dash d-topup" id="btnViewTx" data-i18n="adView"></button>
         <button type="button" class="dash d-renew" id="btnViewAgents" data-i18n="adAgents"></button>
         <button type="button" class="dash d-topup" id="btnViewTerms" data-i18n="adTerms"></button>
-        <button type="button" class="dash d-create" id="btnViewVouchers"><span class="vc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8z"/><path d="M12.5 8 9.5 12.5h3L11.5 16 15 11h-3z"/></svg></span><span data-i18n="vcaMenu"></span></button>
         <button type="button" class="dash d-toggle" id="btnAdminOut" data-i18n="logout"></button>
         </div>
       </div>
@@ -1277,6 +1278,7 @@ body.sb-on .vue.actif>.container,body.sb-on .vue.actif>div{animation:sbfade .28s
         <div id="adminStats" class="stats"></div>
         <div class="tools">
           <select id="fType"></select>
+          <select id="fStatus"></select>
           <select id="fAgent"></select>
           <select id="fPer"></select>
           <input type="search" id="fQ" data-i18n-ph="fSearch">
@@ -1318,37 +1320,6 @@ body.sb-on .vue.actif>.container,body.sb-on .vue.actif>div{animation:sbfade .28s
         </div>
         <div class="scroll" id="tmList"></div>
         <button type="button" class="btn-lien" id="tmBack" data-i18n="dashBack"></button>
-      </div>
-      <div id="adminVoucherPage" hidden>
-        <h2 data-i18n="vcaTitle" style="margin-top:0"></h2>
-        <p data-i18n="vcaSub"></p>
-        <div id="vcaStats" class="stats"></div>
-        <div class="carte vca-gen">
-          <h3 data-i18n="vcaGenTitle" style="margin-top:0"></h3>
-          <label data-i18n="vcaDenom"></label>
-          <div class="vca-picks" id="vcaPicks"></div>
-          <div class="vca-row">
-            <div><label for="vcaCount" data-i18n="vcaCount"></label><input type="number" id="vcaCount" min="1" max="100" value="10" inputmode="numeric"></div>
-            <div><label for="vcaValid" data-i18n="vcaValid"></label><select id="vcaValid"></select></div>
-            <div><label for="vcaLabel" data-i18n="vcaLabel"></label><input type="text" id="vcaLabel" maxlength="60" autocomplete="off"></div>
-          </div>
-          <button type="button" class="btn-valider" id="vcaGen" data-i18n="vcaGen"></button>
-          <p id="vcaMsg" class="dashmsg" role="alert" hidden></p>
-          <div id="vcaOut" class="vca-out" hidden></div>
-        </div>
-        <h3 data-i18n="vcaList" style="margin:22px 0 6px;text-align:start"></h3>
-        <div class="tools">
-          <select id="vcaFSt"></select>
-          <select id="vcaFAmt"></select>
-          <input type="search" id="vcaFQ" data-i18n-ph="vcaSearch" autocomplete="off">
-          <button type="button" id="vcaRefresh" data-i18n="refresh"></button>
-          <button type="button" id="vcaExport" data-i18n="vcaExport"></button>
-        </div>
-        <p id="vcaTrunc" class="vc-hint" hidden></p>
-        <div class="scroll" id="vcaTable"></div>
-        <h3 data-i18n="vcaLog" style="margin:22px 0 6px;text-align:start"></h3>
-        <div class="scroll" id="vcaLogTable"></div>
-        <button type="button" class="btn-lien" id="vcaBack" data-i18n="dashBack"></button>
       </div>
       <div id="adminCardsPage" hidden>
         <h2 data-i18n="cdTitle" style="margin-top:0"></h2>
@@ -1976,6 +1947,14 @@ Object.assign(TXT.ar, {"opCardReq": "طلب بطاقة لزبون", "pgCardReq":
 Object.assign(TXT.en, {"agQuick": "Quick actions", "agTabLog": "Agent activity log", "agTabNotif": "Notifications", "agCards": "Total transport cards", "agActiveC": "Active cards", "agDisabledC": "Disabled cards", "agExpiredS": "Expired subscriptions", "agBalTotal": "Total card balances", "agSearchPh": "Search name, phone, card number or ID", "agAllStatus": "All card statuses", "agAllSub": "All subscriptions", "agSubValid": "Valid", "agSubSoon": "Expiring soon", "agSortNew": "Newest first", "agSortBalD": "Balance: high to low", "agSortBalA": "Balance: low to high", "agSortExpA": "Expiry: soonest first", "agSortExpD": "Expiry: latest first", "agView": "View customer details", "agRecharge": "Recharge transport card", "agRenew": "Renew subscription", "agOn": "Activate card", "agOff": "Deactivate card", "agHistory": "Transaction history", "agDelete": "Delete customer", "agConfirmTitle": "Please confirm", "agConfirm": "Confirm", "agCancel": "Cancel", "agConfOff": "Deactivate the card of {name}?", "agConfTop": "Add {n} DA to the balance of {name}?", "agConfDel": "Permanently delete the customer {name}? This cannot be undone.", "agPrev": "Previous", "agNext": "Next", "agPage": "Page {p} / {n}", "agNoMatch": "No matching customers.", "agBackList": "← Back to the list", "agSubStatus": "Subscription status", "agCardStatus": "Card activation status", "agStart": "Subscription start", "agRecent": "Recent transactions", "agNoTx": "No transactions.", "agLogSub": "Your operations recorded in the database (read only).", "agThResult": "Result", "agResultOk": "Success", "agThAmount": "Amount", "agThAgent": "Agent", "agNotifNone": "No notifications right now.", "agNotifSoon": "{name}: subscription expires on {d}", "agNotifExp": "{name}: subscription expired on {d}", "agNotifReq": "{name}: card request pending", "agNotifOff": "{name}: card is disabled", "agNotifFail": "Failed operation: {op} {name}", "agFailNote": "Failed operations are listed for the current session only.", "agOpOther": "Operation"});
 Object.assign(TXT.fr, {"agQuick": "Actions rapides", "agTabLog": "Journal des opérations de l’agent", "agTabNotif": "Notifications", "agCards": "Total des cartes de transport", "agActiveC": "Cartes actives", "agDisabledC": "Cartes désactivées", "agExpiredS": "Abonnements expirés", "agBalTotal": "Total des soldes des cartes", "agSearchPh": "Rechercher nom, téléphone, n° de carte ou ID", "agAllStatus": "Tous les statuts de carte", "agAllSub": "Tous les abonnements", "agSubValid": "Valide", "agSubSoon": "Expire bientôt", "agSortNew": "Plus récents d’abord", "agSortBalD": "Solde : du plus élevé", "agSortBalA": "Solde : du plus bas", "agSortExpA": "Expiration : la plus proche", "agSortExpD": "Expiration : la plus lointaine", "agView": "Voir les détails du client", "agRecharge": "Recharger la carte de transport", "agRenew": "Renouveler l’abonnement", "agOn": "Activer la carte", "agOff": "Désactiver la carte", "agHistory": "Historique des transactions", "agDelete": "Supprimer le client", "agConfirmTitle": "Veuillez confirmer", "agConfirm": "Confirmer", "agCancel": "Annuler", "agConfOff": "Désactiver la carte de {name} ?", "agConfTop": "Ajouter {n} DA au solde de {name} ?", "agConfDel": "Supprimer définitivement le client {name} ? Cette action est irréversible.", "agPrev": "Précédent", "agNext": "Suivant", "agPage": "Page {p} / {n}", "agNoMatch": "Aucun client correspondant.", "agBackList": "← Retour à la liste", "agSubStatus": "Statut de l’abonnement", "agCardStatus": "Statut d’activation de la carte", "agStart": "Début de l’abonnement", "agRecent": "Transactions récentes", "agNoTx": "Aucune transaction.", "agLogSub": "Vos opérations enregistrées dans la base de données (lecture seule).", "agThResult": "Résultat", "agResultOk": "Réussie", "agThAmount": "Montant", "agThAgent": "Agent", "agNotifNone": "Aucune notification pour le moment.", "agNotifSoon": "{name} : l’abonnement expire le {d}", "agNotifExp": "{name} : abonnement expiré le {d}", "agNotifReq": "{name} : demande de carte en attente", "agNotifOff": "{name} : carte désactivée", "agNotifFail": "Opération échouée : {op} {name}", "agFailNote": "Les opérations échouées ne sont listées que pour la session en cours.", "agOpOther": "Opération"});
 Object.assign(TXT.ar, {"agQuick": "إجراءات سريعة", "agTabLog": "سجل عمليات الوكيل", "agTabNotif": "الإشعارات", "agCards": "إجمالي بطاقات النقل", "agActiveC": "البطاقات النشطة", "agDisabledC": "البطاقات المعطّلة", "agExpiredS": "الاشتراكات المنتهية", "agBalTotal": "مجموع أرصدة البطاقات", "agSearchPh": "ابحث بالاسم أو الهاتف أو رقم البطاقة أو المعرّف", "agAllStatus": "كل حالات البطاقة", "agAllSub": "كل حالات الاشتراك", "agSubValid": "ساري", "agSubSoon": "ينتهي قريباً", "agSortNew": "الأحدث أولاً", "agSortBalD": "الرصيد: الأعلى أولاً", "agSortBalA": "الرصيد: الأدنى أولاً", "agSortExpA": "الانتهاء: الأقرب أولاً", "agSortExpD": "الانتهاء: الأبعد أولاً", "agView": "عرض تفاصيل الزبون", "agRecharge": "شحن بطاقة النقل", "agRenew": "تجديد الاشتراك", "agOn": "تفعيل البطاقة", "agOff": "إلغاء تفعيل البطاقة", "agHistory": "سجل المعاملات", "agDelete": "حذف الزبون", "agConfirmTitle": "تأكيد العملية", "agConfirm": "تأكيد", "agCancel": "إلغاء", "agConfOff": "هل تريد فعلاً إلغاء تفعيل بطاقة {name}؟", "agConfTop": "إضافة {n} دج إلى رصيد {name}؟", "agConfDel": "حذف الزبون {name} نهائياً؟ لا يمكن التراجع عن ذلك.", "agPrev": "السابق", "agNext": "التالي", "agPage": "صفحة {p} / {n}", "agNoMatch": "لا يوجد زبائن مطابقون.", "agBackList": "→ العودة إلى القائمة", "agSubStatus": "حالة الاشتراك", "agCardStatus": "حالة تفعيل البطاقة", "agStart": "بداية الاشتراك", "agRecent": "آخر المعاملات", "agNoTx": "لا توجد معاملات.", "agLogSub": "عملياتك المسجّلة في قاعدة البيانات (للقراءة فقط).", "agThResult": "النتيجة", "agResultOk": "تمت بنجاح", "agThAmount": "المبلغ", "agThAgent": "الوكيل", "agNotifNone": "لا توجد إشعارات حالياً.", "agNotifSoon": "{name}: ينتهي الاشتراك في {d}", "agNotifExp": "{name}: انتهى الاشتراك في {d}", "agNotifReq": "{name}: طلب بطاقة قيد المعالجة", "agNotifOff": "{name}: البطاقة معطّلة", "agNotifFail": "عملية فاشلة: {op} {name}", "agFailNote": "العمليات الفاشلة تُعرض خلال الجلسة الحالية فقط.", "agOpOther": "عملية"});
+/* ---- Failed payment attempts (terminal): labels shown in the admin operations page ---- */
+Object.assign(TXT.ar, {"tx_trip_failed":"رحلة مرفوضة","fStAll":"الحالة: الكل","fStOk":"الحالة: ناجحة","fStFail":"الحالة: فاشلة","txStOk":"تمت بنجاح","txStFail":"فشلت العملية","stFailed":"محاولات فاشلة","unkCard":"بطاقة غير معروفة","detFail":"السبب: {r}","noCharge":"لم يُخصم أي مبلغ","fc_disabled":"البطاقة معطّلة","fc_unknown":"البطاقة غير موجودة في قاعدة البيانات","fc_nofunds":"الرصيد غير كافٍ","fc_expired":"الاشتراك منتهي الصلاحية","fc_pending":"البطاقة غير مفعّلة (اشتراك قيد الانتظار)","fc_terminal_off":"جهاز الحافلة غير مفعّل","fc_time":"تعذّرت مزامنة الوقت في الجهاز","fc_network":"خطأ في الاتصال بـ Firebase أو أثناء تنفيذ العملية","fc_other":"سبب غير محدد"});
+/* ---- Agent: global customer search + separate card / balance status ---- */
+Object.assign(TXT.ar, {"agSearchPh":"ابحث في كل الزبائن: الاسم، الهاتف، رقم البطاقة، المعرّف أو RFID","agCardStatus":"حالة البطاقة","agColCard":"حالة البطاقة","agColBal":"حالة الرصيد","agcs_valid":"بطاقة صالحة","agcs_off":"بطاقة معطلة","agcs_expired":"اشتراك منتهي","agcs_pending":"اشتراك قيد الانتظار","agBalOk":"رصيد كافٍ","agBalLow":"رصيد غير كافٍ","agBalState":"حالة الرصيد","agPayAll":"جميع البطاقات","agPayValid":"البطاقات الصالحة","agPayOff":"البطاقات المعطلة","agPayExpired":"الاشتراكات المنتهية","agPayLow":"الرصيد غير الكافي","agOtherAgent":"وكيل آخر · {a}","agSelfReg":"تسجيل ذاتي","agRegBy":"مسجَّل بواسطة","agRfid":"رقم RFID","agDuration":"مدة الاشتراك","agCanPay":"الدفع بالبطاقة حالياً","agCanPayYes":"نعم، تستطيع الدفع","agCanPayNo":"لا، لا تستطيع الدفع","agWhy":"سبب الرفض","agWhy_norfid":"لم يُسجَّل رقم RFID لهذه البطاقة بعد، فلن يتعرف عليها الجهاز","agWhy_off":"البطاقة معطلة","agWhy_pending":"الاشتراك قيد الانتظار (البطاقة غير مفعّلة بعد)","agWhy_expired":"الاشتراك منتهي الصلاحية","agWhy_low":"الرصيد غير كافٍ: {b} دج، وسعر الرحلة {p} دج","agScopeAll":"البحث يشمل كل الزبائن المسجلين في النظام.","agSearching":"جارٍ البحث في كل الزبائن…","agSearchErr":"تعذّر البحث في كل الزبائن؛ تُعرض نتائج زبائنك فقط. اضغط «تحديث» للمحاولة من جديد.","agReadOnly":"هذا الزبون مسجَّل عند وكيل آخر أو بتسجيل ذاتي: للاطلاع فقط، ولا يمكنك تعديل بياناته أو رصيده أو بطاقته."});
+Object.assign(TXT.fr, {"agSearchPh":"Rechercher dans tous les clients : nom, téléphone, n° de carte, ID ou RFID","agCardStatus":"Statut de la carte","agColCard":"Statut de la carte","agColBal":"Statut du solde","agcs_valid":"Carte valide","agcs_off":"Carte désactivée","agcs_expired":"Abonnement expiré","agcs_pending":"Abonnement en attente","agBalOk":"Solde suffisant","agBalLow":"Solde insuffisant","agBalState":"Statut du solde","agPayAll":"Toutes les cartes","agPayValid":"Cartes valides","agPayOff":"Cartes désactivées","agPayExpired":"Abonnements expirés","agPayLow":"Solde insuffisant","agOtherAgent":"Autre agent · {a}","agSelfReg":"Inscription autonome","agRegBy":"Enregistré par","agRfid":"N° RFID","agDuration":"Durée de l’abonnement","agCanPay":"Paiement par carte possible","agCanPayYes":"Oui, la carte peut payer","agCanPayNo":"Non, la carte sera refusée","agWhy":"Motif du refus","agWhy_norfid":"Aucun n° RFID n’est enregistré pour cette carte : le terminal ne la reconnaîtra pas","agWhy_off":"Carte désactivée","agWhy_pending":"Abonnement en attente (carte pas encore activée)","agWhy_expired":"Abonnement expiré","agWhy_low":"Solde insuffisant : {b} DA, le trajet coûte {p} DA","agScopeAll":"La recherche porte sur tous les clients enregistrés.","agSearching":"Recherche dans tous les clients…","agSearchErr":"Recherche globale impossible : seuls vos clients sont affichés. Cliquez sur « Actualiser » pour réessayer.","agReadOnly":"Ce client est enregistré par un autre agent ou s’est inscrit lui-même : consultation seule, vous ne pouvez modifier ni ses données, ni son solde, ni sa carte."});
+Object.assign(TXT.en, {"agSearchPh":"Search all customers: name, phone, card number, ID or RFID","agCardStatus":"Card status","agColCard":"Card status","agColBal":"Balance status","agcs_valid":"Valid card","agcs_off":"Disabled card","agcs_expired":"Subscription expired","agcs_pending":"Subscription pending","agBalOk":"Sufficient balance","agBalLow":"Insufficient balance","agBalState":"Balance status","agPayAll":"All cards","agPayValid":"Valid cards","agPayOff":"Disabled cards","agPayExpired":"Expired subscriptions","agPayLow":"Insufficient balance","agOtherAgent":"Other agent · {a}","agSelfReg":"Self-registered","agRegBy":"Registered by","agRfid":"RFID number","agDuration":"Subscription length","agCanPay":"Can pay with the card now","agCanPayYes":"Yes, the card can pay","agCanPayNo":"No, the card would be refused","agWhy":"Refusal reason","agWhy_norfid":"No RFID number is registered for this card, so the terminal will not recognise it","agWhy_off":"Card is disabled","agWhy_pending":"Subscription pending (card not activated yet)","agWhy_expired":"Subscription expired","agWhy_low":"Insufficient balance: {b} DA, the trip costs {p} DA","agScopeAll":"The search covers every customer registered in the system.","agSearching":"Searching all customers…","agSearchErr":"Global search failed: only your own customers are shown. Press Refresh to try again.","agReadOnly":"This customer was registered by another agent or signed up alone: view only, you cannot change their data, balance or card."});
+Object.assign(TXT.fr, {"tx_trip_failed":"Trajet refusé","fStAll":"Statut : tous","fStOk":"Statut : réussies","fStFail":"Statut : échouées","txStOk":"Réussie","txStFail":"Échec de l’opération","stFailed":"Tentatives échouées","unkCard":"Carte inconnue","detFail":"Motif : {r}","noCharge":"Aucun montant débité","fc_disabled":"Carte désactivée","fc_unknown":"Carte introuvable dans la base","fc_nofunds":"Solde insuffisant","fc_expired":"Abonnement expiré","fc_pending":"Carte non activée (abonnement en attente)","fc_terminal_off":"Terminal désactivé","fc_time":"Heure du terminal non synchronisée","fc_network":"Erreur de connexion à Firebase ou d’exécution","fc_other":"Motif non précisé"});
+Object.assign(TXT.en, {"tx_trip_failed":"Trip declined","fStAll":"Status: all","fStOk":"Status: successful","fStFail":"Status: failed","txStOk":"Successful","txStFail":"Operation failed","stFailed":"Failed attempts","unkCard":"Unknown card","detFail":"Reason: {r}","noCharge":"No amount was charged","fc_disabled":"Card is disabled","fc_unknown":"Card not found in the database","fc_nofunds":"Insufficient balance","fc_expired":"Subscription expired","fc_pending":"Card not activated (subscription pending)","fc_terminal_off":"Bus terminal is disabled","fc_time":"Terminal clock is not synchronised","fc_network":"Firebase connection or processing error","fc_other":"Unspecified reason"});
 
 const LOCALE = {en:'en-GB', fr:'fr-FR', ar:'ar-u-nu-latn'};
 let lang = 'en';
@@ -2753,7 +2732,8 @@ $('agentDash').addEventListener('click', e => {
    (All writes still go through the original functions: dashRun / dashToggle / logTx)
    ===================================================================== */
 let agentData = null, agentFilter = '', agentTx = null, agFails = [];
-const AG = {tab:'clients', st:'', sub:'', sort:'new', page:1, per:10, sel:null, full:false, tType:'', tPer:'all', tDate:'', lpage:1, owner:'', wide:false};
+let agPool = null, agPoolBusy = false, agPoolErr = false;     // READ-ONLY copy of every client, loaded only to search (never written back)
+const AG = {tab:'clients', st:'', sub:'', pay:'', sort:'new', page:1, per:10, sel:null, full:false, tType:'', tPer:'all', tDate:'', lpage:1, owner:'', wide:false};
 const AG_SOON = 7;                       // "approaching expiry" = within 7 days
 const AG_LOG_TYPES = ['create','topup','renew','on','off','delete'];
 const AGI = {
@@ -2792,6 +2772,55 @@ function agSubState(c, today){
 function agStLabel(s){ return t({active:'active', off:'cardOff', expired:'expired', pending:'pending'}[s]); }
 function agSubLabel(s){ return t({valid:'agSubValid', soon:'agSubSoon', expired:'expired', pending:'pending'}[s]); }
 const agBadge = s => '<span class="agb s-' + s + '">' + esc(agStLabel(s)) + '</span>';
+
+/* ----- card state and balance state are computed SEPARATELY (same rules, same order as the bus terminal) ----- */
+function agCardState(c, today){                       // 'off' | 'pending' | 'expired' | 'valid'
+  today = today || iso(new Date());
+  if(c.desactive) return 'off';
+  if(c.pendingSubscription && c.pendingSubscription.status === 'pending') return 'pending';
+  return c.expiration >= today ? 'valid' : 'expired';
+}
+const agBalOk = c => Number(c.solde || 0) >= PRIX_TRAJET;
+function agPayCheck(c, today){                        // '' = can pay now, otherwise the reason the terminal would refuse
+  if(!c.rfidUid) return 'norfid';
+  const s = agCardState(c, today);
+  if(s !== 'valid') return s;
+  return agBalOk(c) ? '' : 'low';
+}
+const agCardBadge = s => '<span class="agb s-' + ({valid:'active', off:'off', expired:'expired', pending:'pending'}[s]) + '">' + esc(t('agcs_' + s)) + '</span>';
+const agBalBadge = c => '<span class="agb s-' + (agBalOk(c) ? 'active' : 'low') + '">' + esc(t(agBalOk(c) ? 'agBalOk' : 'agBalLow')) + '</span>';
+
+/* ----- search over ALL clients (collection "clients"), read only ----- */
+const agSearchOn = () => agentFilter.trim().length >= 2;
+const agNorm = v => String(v == null ? '' : v).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+async function agLoadPool(force){
+  if(agPoolBusy || (agPool && !force)) return;
+  agPoolBusy = true; agPoolErr = false; agRenderList();
+  try{
+    const snap = await db.collection(COL).get();
+    const list = [];
+    snap.forEach(d => {
+      const x = d.data(); if(!x || x.role === 'agent') return;
+      const w = x.pendingSubscription;                // only the fields needed to display / evaluate a card (no codes or hashes are kept)
+      list.push({id:x.id || d.id, name:x.name, telephone:x.telephone, carteId:x.carteId, rfidUid:x.rfidUid, solde:x.solde,
+                 desactive:x.desactive, expiration:x.expiration, activation:x.activation, mois:x.mois, agentId:x.agentId,
+                 pendingSubscription: w ? {status:w.status, amount:w.amount} : null});
+    });
+    agPool = list;
+  }catch(e){ console.error(e); agPool = null; agPoolErr = true; toast(t('errConn'), true); }
+  agPoolBusy = false; agRenderList();
+}
+function agSource(){                                  // my clients (full data) + everybody else found in the pool
+  const own = agentData || [];
+  if(!agSearchOn() || !agPool) return own;
+  const mine = new Set(own.map(c => c.id));
+  return own.concat(agPool.filter(c => !mine.has(c.id)).map(c => Object.assign({}, c, {_other:true})));
+}
+function agFind(id){
+  const c = (agentData || []).find(x => x.id === id); if(c) return c;
+  const p = (agPool || []).find(x => x.id === id);
+  return p ? Object.assign({}, p, {_other:true}) : null;
+}
 const agDate = d => d ? fmtDate(d) : '—';
 function agFail(kind, name){
   agFails.unshift({kind:kind, name:name || '', ts:Date.now()});
@@ -2820,7 +2849,7 @@ async function chargerClients(){
   try{
     if(!dernierResultat || dernierResultat.role !== 'agent') return;
     const me = dernierResultat.id;
-    if(AG.owner !== me){ AG.owner = me; agFails = []; AG.sel = null; AG.tab = 'clients'; AG.page = 1; }
+    if(AG.owner !== me){ AG.owner = me; agFails = []; AG.sel = null; AG.tab = 'clients'; AG.page = 1; agPool = null; agPoolErr = false; }
     const snap = await db.collection(COL).where('agentId','==',me).get();   // only MY clients
     agentData = [];
     snap.forEach(d => { const x = d.data(); if(x.role !== 'agent') agentData.push(x); });
@@ -2829,6 +2858,8 @@ async function chargerClients(){
       const ts = await db.collection(COL_TX).where('agentId','==',me).limit(1000).get();
       agentTx = ts.docs.map(d => d.data()).sort((a,b) => (b.ts||0) - (a.ts||0));
     }catch(e){ console.error(e); agentTx = null; }
+    agPool = null; agPoolErr = false;                                       // refresh = read everything again from Firestore
+    if(agSearchOn()) await agLoadPool(true);
   }catch(e){
     console.error(e); agentData = null; toast(t('errConn'), true);
   }
@@ -2858,16 +2889,21 @@ function agNotifs(){
 
 /* ----- filtering / sorting ----- */
 function agFiltered(){
-  const today = iso(new Date()), q = agentFilter.trim().toLowerCase();
-  const L = (agentData || []).filter(c => {
+  const today = iso(new Date()), q = agNorm(agentFilter.trim());
+  const L = agSource().filter(c => {
     if(q){
       const dg = v => String(v || '').replace(/\D/g, ''), qd = dg(q), core = qd.replace(/^(00213|213|0)/, '');
-      const hit = [c.id, c.carteId, c.name, c.telephone].join(' ').toLowerCase().includes(q)
-        || (core.length >= 3 && dg(c.telephone).replace(/^(00213|213|0)/, '').includes(core));      // 0657… also finds +213657…
+      const phoneLike = /^[+\d\s().\-]+$/.test(q);                  // digits-only formatting differences apply to phone numbers only (never to RFID / names)
+      const hit = [c.id, c.carteId, c.name, c.telephone, c.rfidUid].map(agNorm).join(' ').includes(q)
+        || (phoneLike && core.length >= 3 && dg(c.telephone).replace(/^(00213|213|0)/, '').includes(core));      // 0657… also finds +213657…
       if(!hit) return false;
     }
     if(AG.st && agStatus(c, today) !== AG.st) return false;
     if(AG.sub && agSubState(c, today) !== AG.sub) return false;
+    if(AG.pay){
+      if(AG.pay === 'low'){ if(agBalOk(c)) return false; }
+      else if(agCardState(c, today) !== AG.pay) return false;
+    }
     return true;
   });
   const by = {
@@ -2905,21 +2941,24 @@ function agRenderList(){
   const L = agFiltered(), n = L.length, pages = Math.max(1, Math.ceil(n / AG.per)), today = iso(new Date());
   AG.page = Math.min(Math.max(1, AG.page), pages);
   const rows = L.slice((AG.page - 1) * AG.per, AG.page * AG.per).map(c => {
-    const id = esc(c.id);
+    const id = esc(c.id), other = !!c._other;
+    const tag = other ? '<br><span class="agtag">' + esc(c.agentId ? t('agOtherAgent', {a:c.agentId}) : t('agSelfReg')) + '</span>' : '';
     return '<tr>'
       + '<td data-label="' + esc(t('thId')) + '" dir="ltr">' + id + '</td>'
-      + '<td data-label="' + esc(t('thName')) + '"><button type="button" class="aglink" data-ag="view" data-id="' + id + '">' + esc(c.name) + '</button></td>'
+      + '<td data-label="' + esc(t('thName')) + '"><button type="button" class="aglink" data-ag="view" data-id="' + id + '">' + esc(c.name) + '</button>' + tag + '</td>'
       + '<td data-label="' + esc(t('rCard')) + '" dir="ltr">' + esc(c.carteId || '—') + '</td>'
       + '<td data-label="' + esc(t('thPhone')) + '" dir="ltr">' + esc(c.telephone || '—') + '</td>'
       + '<td data-label="' + esc(t('thBal')) + '" dir="ltr"><b>' + esc(c.solde || 0) + '</b> ' + esc(t('da')) + '</td>'
       + '<td data-label="' + esc(t('thExp')) + '" dir="ltr">' + esc(c.expiration || '—') + '</td>'
-      + '<td data-label="' + esc(t('thStatus')) + '">' + agBadge(agStatus(c, today)) + '</td>'
+      + '<td data-label="' + esc(t('agColCard')) + '">' + agCardBadge(agCardState(c, today)) + '</td>'
+      + '<td data-label="' + esc(t('agColBal')) + '">' + agBalBadge(c) + '</td>'
       + '<td data-label="' + esc(t('thAct')) + '" class="agact"><button type="button" class="agx sm ic" data-ag="view" data-id="' + id + '" title="' + esc(t('agView')) + '" aria-label="' + esc(t('agView')) + '">' + agIco('eye') + '</button>'
-      + '<button type="button" class="agx sm ic" data-ag="menu" data-id="' + id + '" aria-haspopup="menu" aria-label="' + esc(t('thAct')) + '">' + agIco('dots') + '</button></td></tr>';
+      + (other ? '' : '<button type="button" class="agx sm ic" data-ag="menu" data-id="' + id + '" aria-haspopup="menu" aria-label="' + esc(t('thAct')) + '">' + agIco('dots') + '</button>') + '</td></tr>';
   }).join('');
-  z.innerHTML = '<div class="agtable"><table class="agt"><thead><tr><th>' + t('thId') + '</th><th>' + t('thName') + '</th><th>' + t('rCard') + '</th><th>' + t('thPhone') + '</th><th>' + t('thBal') + '</th><th>' + t('thExp') + '</th><th>' + t('thStatus') + '</th><th>' + t('thAct') + '</th></tr></thead><tbody>'
-    + (rows || '<tr class="agempty"><td colspan="8">' + esc(t(agentData.length ? 'agNoMatch' : 'noClients')) + '</td></tr>') + '</tbody></table></div>'
-    + agPager(n, AG.page, AG.per, 'c') + '<p class="agcount">' + n + ' / ' + agentData.length + '</p>';
+  const note = agSearchOn() ? '<p class="agscope">' + esc(agPoolBusy ? t('agSearching') : agPoolErr ? t('agSearchErr') : t('agScopeAll')) + '</p>' : '';
+  z.innerHTML = note + '<div class="agtable"><table class="agt"><thead><tr><th>' + t('thId') + '</th><th>' + t('thName') + '</th><th>' + t('rCard') + '</th><th>' + t('thPhone') + '</th><th>' + t('thBal') + '</th><th>' + t('thExp') + '</th><th>' + t('agColCard') + '</th><th>' + t('agColBal') + '</th><th>' + t('thAct') + '</th></tr></thead><tbody>'
+    + (rows || '<tr class="agempty"><td colspan="9">' + esc(t((agentData.length || agSearchOn()) ? 'agNoMatch' : 'noClients')) + '</td></tr>') + '</tbody></table></div>'
+    + agPager(n, AG.page, AG.per, 'c') + '<p class="agcount">' + n + ' / ' + agSource().length + '</p>';
 }
 
 /* ----- activity log (operations done by THIS agent, read only) ----- */
@@ -2964,22 +3003,32 @@ function agNotifHTML(list){
 
 /* ----- customer details ----- */
 function agDetailHTML(){
-  const c = (agentData || []).find(x => x.id === AG.sel); if(!c){ AG.sel = null; return null; }
-  const today = iso(new Date()), st = agStatus(c, today), sub = agSubState(c, today);
+  const c = agFind(AG.sel); if(!c){ AG.sel = null; return null; }
+  const other = !!c._other;
+  const today = iso(new Date()), cs = agCardState(c, today), sub = agSubState(c, today), why = agPayCheck(c, today);
   const f = (k, v, ltr) => '<div class="agf"><small>' + esc(t(k)) + '</small><b' + (ltr ? ' dir="ltr"' : '') + '>' + v + '</b></div>';
-  const txs = (agentTx || []).filter(x => x.clientId === c.id).slice(0, AG.full ? 50 : 8);
-  return '<div class="agdet"><div class="agdet-h"><button type="button" class="agx sm" data-ag="back">' + esc(t('agBackList')) + '</button><h3>' + esc(c.name) + '</h3>' + agBadge(st) + '</div>'
+  const mine = other ? [] : (agentTx || []).filter(x => x.clientId === c.id);
+  const txs = mine.slice(0, AG.full ? 50 : 8);
+  return '<div class="agdet"><div class="agdet-h"><button type="button" class="agx sm" data-ag="back">' + esc(t('agBackList')) + '</button><h3>' + esc(c.name) + '</h3>' + agCardBadge(cs) + '</div>'
     + '<div class="agfg">' + f('rName', esc(c.name)) + f('rId', esc(c.id), 1) + f('thPhone', esc(c.telephone || '—'), 1) + f('rCard', esc(c.carteId || '—'), 1)
+    + f('agRfid', esc(c.rfidUid || '—'), 1)
     + f('rBal', esc(c.solde || 0) + ' ' + esc(t('da')), 1)
+    + f('agBalState', agBalBadge(c))
+    + f('agCardStatus', agCardBadge(cs))
     + f('agSubStatus', '<span class="agb s-' + (sub === 'valid' ? 'active' : sub === 'soon' ? 'pending' : sub) + '">' + esc(agSubLabel(sub)) + '</span>')
     + f('agStart', esc(agDate(c.activation))) + f('rExp', esc(agDate(c.expiration)))
-    + f('agCardStatus', '<span class="agb s-' + (c.desactive ? 'off' : 'active') + '">' + esc(c.desactive ? t('cardOff') : t('active')) + '</span>') + '</div>'
-    + '<div class="agdet-a"><button type="button" class="agx sm pri" data-ag="topup" data-id="' + esc(c.id) + '">' + agIco('wallet') + esc(t('agRecharge')) + '</button>'
-    + '<button type="button" class="agx sm" data-ag="renew" data-id="' + esc(c.id) + '">' + agIco('renew') + esc(t('agRenew')) + '</button>'
-    + (c.desactive ? '<button type="button" class="agx sm ok" data-ag="on" data-id="' + esc(c.id) + '">' + agIco('ok') + esc(t('agOn')) + '</button>'
-                   : '<button type="button" class="agx sm dng" data-ag="off" data-id="' + esc(c.id) + '">' + agIco('off') + esc(t('agOff')) + '</button>') + '</div>'
-    + '<h4>' + esc(t(AG.full ? 'agHistory' : 'agRecent')) + '</h4>' + agTxTable(txs)
-    + (!AG.full && agentTx && agentTx.filter(x => x.clientId === c.id).length > 8 ? '<button type="button" class="agx sm" data-ag="hist" data-id="' + esc(c.id) + '">' + agIco('hist') + esc(t('agHistory')) + '</button>' : '') + '</div>';
+    + (Number(c.mois) > 0 ? f('agDuration', esc(durLabel(c.mois))) : '')
+    + f('agCanPay', '<span class="agb s-' + (why ? 'off' : 'active') + '">' + esc(t(why ? 'agCanPayNo' : 'agCanPayYes')) + '</span>')
+    + (why ? f('agWhy', esc(t('agWhy_' + why, {b:Number(c.solde || 0), p:PRIX_TRAJET}))) : '')
+    + (other ? f('agRegBy', esc(c.agentId ? t('agOtherAgent', {a:c.agentId}) : t('agSelfReg'))) : '') + '</div>'
+    + (other
+      ? '<p class="agsub">' + esc(t('agReadOnly')) + '</p>'
+      : '<div class="agdet-a"><button type="button" class="agx sm pri" data-ag="topup" data-id="' + esc(c.id) + '">' + agIco('wallet') + esc(t('agRecharge')) + '</button>'
+        + '<button type="button" class="agx sm" data-ag="renew" data-id="' + esc(c.id) + '">' + agIco('renew') + esc(t('agRenew')) + '</button>'
+        + (c.desactive ? '<button type="button" class="agx sm ok" data-ag="on" data-id="' + esc(c.id) + '">' + agIco('ok') + esc(t('agOn')) + '</button>'
+                       : '<button type="button" class="agx sm dng" data-ag="off" data-id="' + esc(c.id) + '">' + agIco('off') + esc(t('agOff')) + '</button>') + '</div>'
+        + '<h4>' + esc(t(AG.full ? 'agHistory' : 'agRecent')) + '</h4>' + agTxTable(txs)
+        + (!AG.full && mine.length > 8 ? '<button type="button" class="agx sm" data-ag="hist" data-id="' + esc(c.id) + '">' + agIco('hist') + esc(t('agHistory')) + '</button>' : '')) + '</div>';
 }
 
 /* ----- main render ----- */
@@ -2989,7 +3038,7 @@ function renderAgentPanel(){
   $('agentDash').hidden = !isAg;
   if(isAg){ $('loginBox').classList.add('wide'); AG.wide = true; }
   else if(AG.wide && !adminOn){ $('loginBox').classList.remove('wide'); AG.wide = false; }
-  if(!isAg){ dashOp = null; renderDash(); }
+  if(!isAg){ dashOp = null; renderDash(); agPool = null; agPoolErr = false; }
   $$('#agentDash [data-ico]').forEach(e => { e.innerHTML = agIco(e.dataset.ico); });
   if(!isAg){ zone.hidden = true; return; }
   const nots = agNotifs();
@@ -3009,6 +3058,7 @@ function renderAgentPanel(){
       h += '<div class="agtools"><div class="agsearch">' + agIco('search') + '<input type="search" id="agSearch" value="' + esc(agentFilter) + '" placeholder="' + esc(t('agSearchPh')) + '" aria-label="' + esc(t('agSearchPh')) + '"></div>'
         + '<select data-f="st" aria-label="' + esc(t('agAllStatus')) + '">' + agOpts([['', t('agAllStatus')], ['active', t('active')], ['off', t('cardOff')], ['expired', t('expired')], ['pending', t('pending')]], AG.st) + '</select>'
         + '<select data-f="sub" aria-label="' + esc(t('agAllSub')) + '">' + agOpts([['', t('agAllSub')], ['valid', t('agSubValid')], ['soon', t('agSubSoon')], ['expired', t('expired')], ['pending', t('pending')]], AG.sub) + '</select>'
+        + '<select data-f="pay" aria-label="' + esc(t('agPayAll')) + '">' + agOpts([['', t('agPayAll')], ['valid', t('agPayValid')], ['off', t('agPayOff')], ['expired', t('agPayExpired')], ['low', t('agPayLow')]], AG.pay) + '</select>'
         + '<select data-f="sort" aria-label="' + esc(t('agSortNew')) + '">' + agOpts([['new', t('agSortNew')], ['balD', t('agSortBalD')], ['balA', t('agSortBalA')], ['expA', t('agSortExpA')], ['expD', t('agSortExpD')]], AG.sort) + '</select></div><div id="agClientList"></div>';
     }else if(AG.tab === 'log'){
       h += '<h3 class="agh">' + esc(t('agTabLog')) + '</h3><p class="agsub">' + esc(t('agLogSub')) + '</p>'
@@ -3026,8 +3076,9 @@ function renderAgentPanel(){
 
 /* ----- row actions (reuse the original flows: dashRun / dashToggle / logTx) ----- */
 async function agDo(act, id){
-  const c = (agentData || []).find(x => x.id === id); if(!c) return;
+  const c = agFind(id); if(!c) return;
   if(act === 'view' || act === 'hist'){ AG.sel = id; AG.full = act === 'hist'; renderAgentPanel(); $('agentPanel').scrollIntoView({behavior:'smooth', block:'start'}); return; }
+  if(c._other) return;                    // customers of another agent / self-registered: look-up only, never modified from here
   if(act === 'topup' || act === 'renew'){
     openDash(act);
     const i = $('dCard'); if(i) i.value = c.carteId || c.id;
@@ -3081,13 +3132,13 @@ $('agentPanel').addEventListener('click', e => {
   else agDo(a, b.dataset.id);
 });
 $('agentPanel').addEventListener('input', e => {
-  if(e.target.id === 'agSearch'){ agentFilter = e.target.value; AG.page = 1; agRenderList(); }
+  if(e.target.id === 'agSearch'){ agentFilter = e.target.value; AG.page = 1; if(agSearchOn() && !agPool && !agPoolBusy && !agPoolErr) agLoadPool(); else agRenderList(); }
   else if(e.target.dataset && e.target.dataset.f === 'tDate'){ AG.tDate = e.target.value; AG.lpage = 1; agRenderLog(); }
 });
 $('agentPanel').addEventListener('change', e => {
   const f = e.target.dataset && e.target.dataset.f; if(!f || f === 'tDate') return;
   AG[f] = e.target.value; AG.page = 1; AG.lpage = 1;
-  if(f === 'st' || f === 'sub' || f === 'sort') agRenderList(); else agRenderLog();
+  if(f === 'st' || f === 'sub' || f === 'sort' || f === 'pay') agRenderList(); else agRenderLog();
 });
 $('agBell').addEventListener('click', () => { AG.tab = 'notif'; AG.sel = null; renderAgentPanel(); $('agentPanel').scrollIntoView({behavior:'smooth', block:'start'}); });
 
@@ -3096,9 +3147,37 @@ $('agBell').addEventListener('click', () => { AG.tab = 'notif'; AG.sel = null; r
 /* =====================================================================
    ADMIN: all operations of agents / clients / terminals, agents and today's riders
    ===================================================================== */
-const adminF = {type:'', agent:'', per:'today', q:''};
+const adminF = {type:'', status:'', agent:'', per:'today', q:''};
 const TX_TYPES = ['create','topup','renew','on','off','trip','delete'];
-const TX_BADGE = {create:'ok', topup:'bl', renew:'bl2', on:'ok', off:'exp', trip:'tp', delete:'exp'};
+const TX_BADGE = {create:'ok', topup:'bl', renew:'bl2', on:'ok', off:'exp', trip:'tp', trip_failed:'tp', delete:'exp'};
+
+/* ---- failed payment attempts ----
+   The terminal logs a refused card in the SAME collection ("transactions") with type:'trip_failed' + status:'failed'.
+   A distinct type keeps them OUT of every revenue / trip counter (those only count type === 'trip').
+   Old documents have no "status" field: they are treated as successful. */
+const TX_FAILS = ['failed','fail','error','échec','echec'];
+function txIsFail(x){ return !!x && (x.type === 'trip_failed' || TX_FAILS.indexOf(String(x.status || '').toLowerCase()) >= 0); }
+function txBaseType(x){ return x.type === 'trip_failed' ? 'trip' : x.type; }
+function failReason(x){
+  const k = 'fc_' + (x.failureCode || '');
+  if(x.failureCode && (TXT[lang][k] !== undefined || TXT.en[k] !== undefined)) return t(k);
+  return x.failureReason || t('fc_other');
+}
+
+/* live feed: while the operations page is open, new documents (e.g. a refused card) appear without pressing Refresh */
+let txUnsub = null;
+function stopTxLive(){ if(txUnsub){ try{ txUnsub(); }catch(e){} txUnsub = null; } }
+function startTxLive(){
+  if(txUnsub || !adminOn || typeof db.collection(COL_TX).onSnapshot !== 'function') return;
+  const me = adminOn.username;
+  try{
+    txUnsub = db.collection(COL_TX).where('adminId','==',me).limit(1000).onSnapshot(snap => {
+      if(!adminData || !adminOn || adminOn.username !== me) return;
+      adminData.txs = snap.docs.map(d => d.data()).sort((x, y) => (y.ts || 0) - (x.ts || 0));
+      if(adminView === 'tx') renderAdminTables();
+    }, e => { console.error('tx live:', e); stopTxLive(); });
+  }catch(e){ console.error(e); txUnsub = null; }
+}
 
 async function loadAdmin(){
   if(adminBusy) return;
@@ -3130,6 +3209,7 @@ function renderAdmin(){
   if(tm) renderTermsPage();
   if(cd) renderCardsPage();
   $('btnViewCards').textContent = t('adCards') + (cardReqs && cardReqs.pending.length ? ' (' + cardReqs.pending.length + ')' : '');
+  if(tx) startTxLive(); else stopTxLive();
   if(!tx) return;
   const setOpts = (id, opts, val) => {
     const el = $(id);
@@ -3137,6 +3217,7 @@ function renderAdmin(){
     el.value = val;
   };
   setOpts('fType', [['', t('fAllTypes')]].concat(TX_TYPES.map(k => [k, t('tx_'+k)])), adminF.type);
+  setOpts('fStatus', [['', t('fStAll')], ['ok', t('fStOk')], ['failed', t('fStFail')]], adminF.status);
   const ags = (adminData ? adminData.agents : []).map(a => ['agent:' + a.id, a.name + ' (' + a.id + ')']);
   setOpts('fAgent', [['', t('fAllAgents')], ['self', t('fSelfSrv')]].concat(ags), adminF.agent);
   setOpts('fPer', [['today', t('perToday')], ['week', t('perWeek')], ['all', t('perAll')]], adminF.per);
@@ -3149,6 +3230,7 @@ function txBy(x){
   return t(x.byRole === 'client' ? 'byClient' : 'bySelf');
 }
 function txDetail(x){
+  if(txIsFail(x)) return t('detFail',{r:failReason(x)}) + ' · ' + t('noCharge') + (x.vehicleName ? ' · ' + x.vehicleName : '');
   if(x.type === 'topup') return t('detTopup',{n:x.amount || 0});
   if(x.type === 'trip') return t('detTrip',{n:x.amount || 0}) + (x.vehicleName ? ' · ' + x.vehicleName : '');
   if(x.type === 'renew') return t('detRenew',{m:x.months || 0, d:x.expiration ? fmtDate(x.expiration) : ''});
@@ -3166,28 +3248,37 @@ function renderAdminTables(){
     + '<span>' + t('stClients') + ': <b>' + adminData.clients.length + '</b></span>'
     + '<span>' + t('stTrips') + ': <b>' + nTrips + '</b></span>'
     + '<span>' + t('stRech') + ': <b>' + sumRech + ' ' + t('da') + '</b></span>'
-    + '<span>' + t('stOps') + ': <b>' + td.length + '</b></span>';
+    + '<span>' + t('stOps') + ': <b>' + td.filter(x => !txIsFail(x)).length + '</b></span>'
+    + '<span>' + t('stFailed') + ': <b>' + td.filter(txIsFail).length + '</b></span>';
 
   // 1) operations (filtered)
   const weekAgo = Date.now() - 7 * 86400000, q = adminF.q.trim().toLowerCase();
   const list = txs.filter(x => {
-    if(adminF.type && x.type !== adminF.type) return false;
+    if(adminF.type && txBaseType(x) !== adminF.type) return false;
+    if(adminF.status === 'ok' && txIsFail(x)) return false;
+    if(adminF.status === 'failed' && !txIsFail(x)) return false;
     if(adminF.agent === 'self' && x.byRole === 'agent') return false;
     if(adminF.agent.indexOf('agent:') === 0 && !(x.byRole === 'agent' && x.byId === adminF.agent.slice(6))) return false;
     if(adminF.per === 'today' && x.date !== today) return false;
     if(adminF.per === 'week' && x.ts < weekAgo) return false;
-    if(q && [x.clientName, x.clientId, x.clientCard, x.byName, x.byId].join(' ').toLowerCase().indexOf(q) < 0) return false;
+    if(q && [x.clientName, x.clientId, x.clientCard, x.byName, x.byId, x.rfidUid, x.failureReason].join(' ').toLowerCase().indexOf(q) < 0) return false;
     return true;
   });
-  let rows = list.slice(0, 300).map(x =>
-    '<tr><td dir="ltr">' + esc(x.date) + '</td><td dir="ltr">' + esc(x.time) + '</td>'
-    + '<td><span class="badge ' + (TX_BADGE[x.type] || 'bl') + '">' + esc(t('tx_' + x.type)) + '</span></td>'
-    + '<td>' + esc(txBy(x)) + '</td>'
-    + '<td>' + esc(x.clientName) + '<br><small dir="ltr">' + esc(x.clientCard || x.clientId) + '</small></td>'
-    + '<td>' + esc(txDetail(x)) + '</td></tr>').join('');
-  if(!rows) rows = '<tr><td colspan="6">' + t('txNone') + '</td></tr>';
+  let rows = list.slice(0, 300).map(x => {
+    const f = txIsFail(x), bt = txBaseType(x);
+    const who = x.clientName
+      ? esc(x.clientName) + '<br><small dir="ltr">' + esc(x.clientCard || x.clientId) + '</small>'
+      : (x.rfidUid ? '<i>' + esc(t('unkCard')) + '</i><br><small dir="ltr">' + esc(x.rfidUid) + '</small>' : esc(x.clientName));
+    return '<tr><td dir="ltr">' + esc(x.date) + '</td><td dir="ltr">' + esc(x.time) + '</td>'
+      + '<td><span class="badge ' + (TX_BADGE[bt] || 'bl') + '">' + esc(t('tx_' + bt)) + '</span></td>'
+      + '<td><span class="badge ' + (f ? 'exp' : 'ok') + '">' + esc(t(f ? 'txStFail' : 'txStOk')) + '</span></td>'
+      + '<td>' + esc(txBy(x)) + '</td>'
+      + '<td>' + who + '</td>'
+      + '<td>' + esc(txDetail(x)) + '</td></tr>';
+  }).join('');
+  if(!rows) rows = '<tr><td colspan="7">' + t('txNone') + '</td></tr>';
   A.innerHTML = '<table class="table-agent"><thead><tr><th>' + t('thDate') + '</th><th>' + t('thTime') + '</th><th>' + t('thType')
-    + '</th><th>' + t('thBy') + '</th><th>' + t('thClient') + '</th><th>' + t('thDetails') + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    + '</th><th>' + t('thStatus') + '</th><th>' + t('thBy') + '</th><th>' + t('thClient') + '</th><th>' + t('thDetails') + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
 
   // 3) clients who rode today
   const riders = {};
@@ -3208,6 +3299,7 @@ $('btnAdminOut').addEventListener('click', deconnecter);
 $('adminBack').addEventListener('click', () => { adminView = null; renderAdmin(); });
 $('fRefresh').addEventListener('click', loadAdmin);
 $('fType').addEventListener('change', e => { adminF.type = e.target.value; renderAdminTables(); });
+$('fStatus').addEventListener('change', e => { adminF.status = e.target.value; renderAdminTables(); });
 $('fAgent').addEventListener('change', e => { adminF.agent = e.target.value; renderAdminTables(); });
 $('fPer').addEventListener('change', e => { adminF.per = e.target.value; renderAdminTables(); });
 $('fQ').addEventListener('input', e => { adminF.q = e.target.value; renderAdminTables(); });
@@ -3952,7 +4044,7 @@ const randHex=n=>Array.from(crypto.getRandomValues(new Uint8Array(n))).map(x=>x.
 const hashPin=(pin,salt)=>hashPw(salt+':'+pin);                 // SHA-256 مملّح – السر لا يُخزَّن كنص واضح
 const digs=v=>String(v==null?'':v).replace(/\D/g,'');
 const maskCode=c=>c?'********'+String(c).slice(-4):'';
-const nowParts=()=>{ const d=new Date(); return {ts:d.getTime(),date:iso(d),time:d.toTimeString().slice(0,5)}; };
+const nowParts=()=>{ const d=new Date(); return {ts:d.getTime(),createdAt:d.getTime(),date:iso(d),time:d.toTimeString().slice(0,5)}; };
 const logRtx=e=>db.collection(COL_RTX).add(Object.assign(nowParts(),e)).catch(err=>console.error('log',err));
 function pubCard(c){
   let state=c.status; if(state==='active'&&c.expiresAt&&c.expiresAt<Date.now()) state='expired';
@@ -4009,10 +4101,10 @@ async function apiRedeem(d){
       }
       tx.update(cref,patch);
       tx.update(cardRef,{status:'used',usedAt:P.ts,usedBy:id,usedByName:cl.name||'',usedByCard:cl.carteId||'',transactionId:txRef.id,failedPin:0,lockedUntil:null});
-      tx.set(txRef,Object.assign({type:'redeem',status:'success',code,serial:c.serial,amount,balanceBefore:before,balanceAfter:bal,activated},who,P));
+      tx.set(txRef,Object.assign({type:'redeem',status:'success',code,serial:c.serial,amount,balanceBefore:before,balanceAfter:bal,activated,rechargeCardId:code},who,P));
       tx.set(cref.collection('rechargeHistory').doc(txRef.id),{id:txRef.id,status:'success',serial:c.serial,amount,balanceAfter:bal,ts:P.ts,date:P.date,time:P.time});
       tx.set(db.collection(COL_TX).doc(),Object.assign({type:'voucher',clientId:id,clientName:cl.name||'',clientCard:cl.carteId||'',adminId:cl.adminId||'',agentId:cl.agentId||'',
-        byRole:'client',byId:id,byName:cl.name||'',amount,balance:bal,serial:c.serial,paymentMethod:'voucher'},P));
+        byRole:'client',byId:id,byName:cl.name||'',amount,balance:bal,serial:c.serial,paymentMethod:'voucher',status:'success',rechargeCardId:code,rechargeTxId:txRef.id,balanceBefore:before,balanceAfter:bal},P));
       if(sub) tx.set(db.collection('subscriptions').doc(),sub);
       return {amount,before,after:bal,serial:c.serial,patch,activated,P};
     });
@@ -4027,61 +4119,7 @@ async function apiHistory(d){
   const q=await db.collection(COL).doc(String(d.clientId)).collection('rechargeHistory').orderBy('ts','desc').limit(100).get();
   return {items:q.docs.map(x=>x.data())};
 }
-function needAdmin(){ if(!adminOn) throw rf('noauth'); }
-async function apiGenerate(d){
-  needAdmin();
-  const amount=Number(d.amount), count=Math.floor(Number(d.count)), months=Number(d.validityMonths||12), label=String(d.label||'').slice(0,60);
-  if(!DENOMS.includes(amount)) throw rf('bad_amount');
-  if(!(count>=1&&count<=100)) throw rf('bad_count');
-  if(!VALID.includes(months)) throw rf('bad_validity');
-  const meta=db.collection(COL_META).doc('serial');
-  const start=await db.runTransaction(async tx=>{ const s=await tx.get(meta), last=s.exists?Number(s.data().last||0):0; tx.set(meta,{last:last+count},{merge:true}); return last+1; });
-  const now=Date.now(), ex=new Date(now); ex.setMonth(ex.getMonth()+months);
-  const batchRef=db.collection(COL_BATCH).doc();
-  const secrets=[]; for(let i=0;i<count;i++){ const pin=randDigits(12), salt=randHex(16); secrets.push({pin,salt,hash:await hashPin(pin,salt)}); }
-  let codes=[]; const used=new Set();
-  while(codes.length<count){                                      // أكواد فريدة: لا تتكرر ولا توجد في قاعدة البيانات
-    const cand=[]; while(cand.length<count-codes.length){ const c=randDigits(12); if(!used.has(c)){ used.add(c); cand.push(c); } }
-    const ex2=await Promise.all(cand.map(c=>db.collection(COL_CARDS).doc(c).get()));
-    ex2.forEach((s,i)=>{ if(!s.exists) codes.push(cand[i]); });
-  }
-  const batch=db.batch(), cards=[];
-  codes.forEach((code,i)=>{
-    const serial='ST-'+String(start+i).padStart(8,'0');
-    batch.set(db.collection(COL_CARDS).doc(code),{code,serial,amount,status:'active',pinHash:secrets[i].hash,pinSalt:secrets[i].salt,failedPin:0,lockedUntil:null,
-      batchId:batchRef.id,batchLabel:label,createdBy:adminOn.username,createdAt:now,expiresAt:ex.getTime(),usedAt:null,usedBy:null,usedByName:null,usedByCard:null,transactionId:null});
-    cards.push({code,pin:secrets[i].pin,serial,amount,expiresAt:ex.getTime()});
-  });
-  await batch.commit();
-  await batchRef.set({amount,count,validityMonths:months,label,createdBy:adminOn.username,createdAt:now,firstSerial:cards[0].serial,lastSerial:cards[cards.length-1].serial,expiresAt:ex.getTime()});
-  await logRtx({type:'generate',status:'success',reason:'',adminId:adminOn.username,amount,count,batchId:batchRef.id});
-  return {batchId:batchRef.id,amount,expiresAt:ex.getTime(),cards};
-}
-async function apiList(d){
-  needAdmin(); const lim=Math.min(Number(d.limit)||500,1000);
-  const q=await db.collection(COL_CARDS).orderBy('createdAt','desc').limit(lim).get();
-  return {cards:q.docs.map(x=>pubCard(x.data())),truncated:q.docs.length>=lim};
-}
-async function apiLog(d){
-  needAdmin(); const q=await db.collection(COL_RTX).orderBy('ts','desc').limit(Math.min(Number(d.limit)||100,300)).get();
-  return {items:q.docs.map(x=>{ const v=x.data(); return {id:x.id,type:v.type,status:v.status,reason:v.reason||'',ts:v.ts,clientId:v.clientId||'',clientName:v.clientName||'',serial:v.serial||'',
-    code:v.type==='redeem'&&v.status==='success'?maskCode(v.code):(v.codeMasked||''),amount:v.amount||0,adminId:v.adminId||''}; })};
-}
-async function apiStatus(d){
-  needAdmin(); const code=digs(d.code), act=d.action;
-  if(code.length!==12||!['activate','deactivate'].includes(act)) throw rf('format');
-  const ref=db.collection(COL_CARDS).doc(code);
-  const card=await db.runTransaction(async tx=>{
-    const s=await tx.get(ref); if(!s.exists) throw rej('invalid'); const c=s.data();
-    if(c.status==='used') throw rej('used');
-    const status=act==='activate'?'active':'disabled';
-    tx.update(ref,{status,statusChangedBy:adminOn.username,statusChangedAt:Date.now()});
-    return pubCard(Object.assign({},c,{status}));
-  }).catch(e=>{ if(e&&e.__rej) throw rf(e.reason); throw e; });
-  await logRtx({type:'status',status:'success',reason:act,adminId:adminOn.username,code:maskCode(code),serial:card.serial});
-  return {card};
-}
-const API={redeemRechargeCard:apiRedeem,getMyRechargeHistory:apiHistory,adminGenerateRechargeCards:apiGenerate,adminListRechargeCards:apiList,adminRechargeLog:apiLog,adminSetRechargeCardStatus:apiStatus};
+const API={redeemRechargeCard:apiRedeem,getMyRechargeHistory:apiHistory};;
 const call=(name,data)=>API[name](data||{});
 const grp=s=>String(s||'').replace(/\D/g,'').slice(0,12).replace(/(\d{4})(?=\d)/g,'$1 ');
 const nf=n=>String(Number(n||0));
@@ -4242,143 +4280,11 @@ renderResultat=function(){
 const _txDetail=txDetail;
 txDetail=function(x){ return x&&x.type==='voucher'?t('detVoucher',{n:x.amount||0,s:x.serial||''}):_txDetail(x); };
 
-/* =====================================================================
-   B) الأدمن
-   ===================================================================== */
-const callAdmin=(name,extra)=>call(name,extra||{});
-const vca={cards:null,log:null,truncated:false,amount:500,gen:null,busy:false,f:{st:'',amt:'',q:''}};
-function vcaMsg(txt,ok){ const m=$('vcaMsg'); if(!txt){ m.hidden=true; return; } m.textContent=txt; m.className='dashmsg '+(ok?'ok':'ko'); m.hidden=false; }
-const stLabel=s=>t('st_'+s), stBadge={active:'ok',used:'bl',disabled:'exp',expired:'tp'};
-
-async function vcaLoad(){
-  if(!adminOn){ vcaMsg(t('vcaNoAuth'),false); return; }
-  vcaMsg('');
-  try{
-    const [a,b]=await Promise.all([callAdmin('adminListRechargeCards',{limit:1000}),callAdmin('adminRechargeLog',{limit:100})]);
-    vca.cards=a.cards||[]; vca.truncated=!!a.truncated; vca.log=b.items||[];
-  }catch(e){ console.error(e); vcaMsg(errMsg(e,true),false); }
-  vcaRender();
-}
-function vcaRender(){
-  if(!$('adminVoucherPage')||$('adminVoucherPage').hidden) return;
-  // اختيار الفئة + مدة الصلاحية (نحافظ على القيم الحالية)
-  $('vcaPicks').innerHTML=DEN.map(a=>'<button type="button" class="vc-pick'+(vca.amount===a?' sel':'')+'" data-a="'+a+'" aria-pressed="'+(vca.amount===a)+'">'+cardHTML({amount:a,mini:true})+'</button>').join('');
-  const vs=$('vcaValid'), cur=vs.value||'12';
-  vs.innerHTML=VALID.map(n=>'<option value="'+n+'">'+esc(t('vcaMonths',{n}))+'</option>').join(''); vs.value=cur;
-  const fs=$('vcaFSt'), fa=$('vcaFAmt');
-  fs.innerHTML=[['',t('vcaAllSt')]].concat(['active','used','disabled','expired'].map(s=>[s,stLabel(s)])).map(o=>'<option value="'+o[0]+'">'+esc(o[1])+'</option>').join(''); fs.value=vca.f.st;
-  fa.innerHTML=[['',t('vcaAllAmt')]].concat(DEN.map(a=>[a,a+' '+t('da')])).map(o=>'<option value="'+o[0]+'">'+esc(o[1])+'</option>').join(''); fa.value=vca.f.amt;
-  // إحصاءات
-  const C=vca.cards||[], n=s=>C.filter(c=>c.state===s).length, val=C.filter(c=>c.state==='used').reduce((s,c)=>s+c.amount,0);
-  $('vcaStats').innerHTML='<span>'+esc(t('vcaStTotal'))+': <b>'+C.length+'</b></span><span>'+esc(t('vcaStActive'))+': <b>'+n('active')+'</b></span>'
-    +'<span>'+esc(t('vcaStUsed'))+': <b>'+n('used')+'</b></span><span>'+esc(t('vcaStOff'))+': <b>'+(n('disabled')+n('expired'))+'</b></span>'
-    +'<span>'+esc(t('vcaStVal'))+': <b>'+nf(val)+' '+esc(t('da'))+'</b></span>';
-  $('vcaTrunc').hidden=!vca.truncated; $('vcaTrunc').textContent=t('vcaTrunc',{n:1000});
-  vcaTable(); vcaLogTable(); vcaOut();
-}
-const vcaFiltered=()=>{
-  const q=vca.f.q.trim().toLowerCase().replace(/\s+/g,'');
-  return (vca.cards||[]).filter(c=>(!vca.f.st||c.state===vca.f.st)&&(!vca.f.amt||String(c.amount)===String(vca.f.amt))
-    &&(!q||[c.serial,c.code,c.usedBy,c.usedByName,c.usedByCard,c.batchLabel].join(' ').toLowerCase().replace(/\s+/g,'').includes(q)));
-};
-function vcaTable(){
-  const rows=vcaFiltered().slice(0,500).map(c=>'<tr>'
-    +'<td class="vca-code">'+esc(c.serial)+'</td><td class="vca-code" dir="ltr">'+esc(grp(c.code))+'</td>'
-    +'<td><span class="vca-amt a'+c.amount+'">'+nf(c.amount)+' '+esc(t('da'))+'</span></td>'
-    +'<td><span class="badge '+(stBadge[c.state]||'bl')+'">'+esc(stLabel(c.state))+'</span></td>'
-    +'<td>'+esc(dd(c.createdAt))+'</td><td>'+esc(dd(c.expiresAt))+'</td>'
-    +'<td>'+(c.usedBy?esc(c.usedByName)+'<br><small dir="ltr">'+esc(c.usedBy)+'</small>':'—')+'</td>'
-    +'<td>'+(c.usedAt?esc(dt(c.usedAt)):'—')+'</td>'
-    +'<td>'+(c.state==='used'?'—':c.status==='active'
-        ?'<button type="button" class="vca-mini off" data-act="deactivate" data-code="'+esc(c.code)+'">'+esc(t('vcaOff'))+'</button>'
-        :'<button type="button" class="vca-mini on" data-act="activate" data-code="'+esc(c.code)+'">'+esc(t('vcaOn'))+'</button>')+'</td></tr>').join('');
-  $('vcaTable').innerHTML='<table class="table-agent" style="min-width:900px"><thead><tr><th>'+esc(t('vcaThSerial'))+'</th><th>'+esc(t('vcaThCode'))+'</th><th>'+esc(t('vcaThAmt'))+'</th><th>'+esc(t('vcaThState'))
-    +'</th><th>'+esc(t('vcaThCreated'))+'</th><th>'+esc(t('vcaThExp'))+'</th><th>'+esc(t('vcaThBy'))+'</th><th>'+esc(t('vcaThUsedAt'))+'</th><th>'+esc(t('vcaThAct'))+'</th></tr></thead><tbody>'
-    +(rows||'<tr><td colspan="9">'+esc(t('vcaNone'))+'</td></tr>')+'</tbody></table>';
-}
-function vcaLogTable(){
-  const L2=vca.log||[];
-  const rows=L2.map(x=>{
-    const ok=x.status==='success';
-    const what=x.type==='generate'?t('vcaLogGen'):x.type==='status'?t('vcaLogStatus')+' ('+t('vcR_'+x.reason)+')':(ok?t('vcSuccess'):t('vcR_'+x.reason));
-    return '<tr><td>'+esc(dt(x.ts))+'</td><td>'+(x.clientName?esc(x.clientName)+'<br><small dir="ltr">'+esc(x.clientId)+'</small>':esc(x.adminId||'—'))+'</td>'
-      +'<td class="vca-code" dir="ltr">'+esc(x.serial||x.code||'—')+'</td><td>'+(x.amount?nf(x.amount)+' '+esc(t('da')):'—')+'</td>'
-      +'<td><span class="badge '+(ok?'ok':'exp')+'">'+esc(what)+'</span></td></tr>';
-  }).join('');
-  $('vcaLogTable').innerHTML='<table class="table-agent" style="min-width:640px"><thead><tr><th>'+esc(t('vcaThWhen'))+'</th><th>'+esc(t('vcaThClient'))+'</th><th>'+esc(t('vcaThCard'))+'</th><th>'+esc(t('vcaThAmt'))+'</th><th>'+esc(t('vcaThRes'))
-    +'</th></tr></thead><tbody>'+(rows||'<tr><td colspan="5">'+esc(t('vcaNone'))+'</td></tr>')+'</tbody></table>';
-}
-function vcaOut(){
-  const box=$('vcaOut'), g=vca.gen;
-  if(!g){ box.hidden=true; box.innerHTML=''; return; }
-  box.innerHTML='<h3 style="margin:0">'+esc(t('vcaGenOk',{n:g.cards.length}))+'</h3><p class="dashmsg ko vca-note">'+esc(t('vcaPinWarn'))+'</p>'
-    +'<div class="vca-actions"><button type="button" id="vcaCsv">'+esc(t('vcaCsv'))+'</button><button type="button" class="alt" id="vcaPrint">'+esc(t('vcaPrint'))+'</button><button type="button" class="alt" id="vcaHide">'+esc(t('vcaHide'))+'</button></div>'
-    +'<div class="vca-grid">'+g.cards.map(c=>cardHTML({amount:c.amount,serial:c.serial,code:c.code,pin:c.pin})).join('')+'</div>';
-  box.hidden=false;
-}
-async function vcaGenerate(){
-  if(vca.busy) return;
-  const count=Math.floor(Number($('vcaCount').value));
-  if(!(count>=1&&count<=100)){ vcaMsg(t('vcaErrCount'),false); return; }
-  vca.busy=true; const b=$('vcaGen'); b.disabled=true; b.innerHTML='<span class="vc-spin"></span> '+esc(t('vcaGenWait')); vcaMsg('');
-  try{
-    vca.gen=await callAdmin('adminGenerateRechargeCards',{amount:vca.amount,count,validityMonths:Number($('vcaValid').value),label:$('vcaLabel').value.trim()});
-    vcaOut(); vcaMsg(t('vcaGenOk',{n:vca.gen.cards.length}),true);
-    $('vcaOut').scrollIntoView({behavior:'smooth',block:'start'});
-    const [a,l]=await Promise.all([callAdmin('adminListRechargeCards',{limit:1000}),callAdmin('adminRechargeLog',{limit:100})]);
-    vca.cards=a.cards||[]; vca.truncated=!!a.truncated; vca.log=l.items||[]; vcaRender();
-  }catch(e){ console.error(e); vcaMsg(errMsg(e,true),false); }
-  finally{ vca.busy=false; b.disabled=false; b.textContent=t('vcaGen'); }
-}
-async function vcaToggle(code,act){
-  try{
-    const r=await callAdmin('adminSetRechargeCardStatus',{code,action:act});
-    const i=(vca.cards||[]).findIndex(c=>c.code===code); if(i>=0) vca.cards[i]=r.card;
-    vcaMsg(t('vcaChanged'),true); vcaRender();
-    callAdmin('adminRechargeLog',{limit:100}).then(l=>{ vca.log=l.items||[]; vcaLogTable(); }).catch(()=>{});
-  }catch(e){ console.error(e); vcaMsg(errMsg(e,true),false); }
-}
-function vcaExportList(){
-  const rows=[['Serial','Card number','Amount DA','Status','Created','Expires','Batch','Redeemed by (ID)','Redeemed by (name)','Transport card','Redeemed at']]
-    .concat(vcaFiltered().map(c=>[c.serial,c.code,c.amount,c.state,c.createdAt?new Date(c.createdAt).toISOString():'',c.expiresAt?new Date(c.expiresAt).toISOString():'',c.batchLabel,c.usedBy,c.usedByName,c.usedByCard,c.usedAt?new Date(c.usedAt).toISOString():'']));
-  download('smart-transport-recharge-cards-'+iso(new Date())+'.csv',csvText(rows));
-}
-function vcaExportGen(){
-  const g=vca.gen; if(!g) return;
-  const rows=[['Serial','Card number','PIN','Amount DA','Expires']].concat(g.cards.map(c=>[c.serial,c.code,c.pin,c.amount,new Date(c.expiresAt).toISOString().slice(0,10)]));
-  download('smart-transport-new-cards-'+iso(new Date())+'.csv',csvText(rows));
-}
-
-/* ---------- ربط عناصر الأدمن ---------- */
-$('btnViewVouchers').addEventListener('click',()=>{ adminView='vouchers'; renderAdmin(); vcaLoad(); });
-$('vcaBack').addEventListener('click',()=>{ adminView=null; renderAdmin(); });
-$('vcaGen').addEventListener('click',vcaGenerate);
-$('vcaRefresh').addEventListener('click',async()=>{ await vcaLoad(); if(vca.cards) toast(t('vcaDone')); });
-$('vcaExport').addEventListener('click',vcaExportList);
-$('vcaFSt').addEventListener('change',e=>{ vca.f.st=e.target.value; vcaTable(); });
-$('vcaFAmt').addEventListener('change',e=>{ vca.f.amt=e.target.value; vcaTable(); });
-$('vcaFQ').addEventListener('input',e=>{ vca.f.q=e.target.value; vcaTable(); });
-$('vcaPicks').addEventListener('click',e=>{ const b=e.target.closest('.vc-pick'); if(!b) return; vca.amount=Number(b.dataset.a); vcaRender(); });
-$('vcaTable').addEventListener('click',e=>{ const b=e.target.closest('[data-act]'); if(b) vcaToggle(b.dataset.code,b.dataset.act); });
-$('vcaOut').addEventListener('click',e=>{
-  const id=e.target.id;
-  if(id==='vcaCsv') vcaExportGen(); else if(id==='vcaPrint') window.print(); else if(id==='vcaHide'){ vca.gen=null; vcaOut(); }
-});
-const _renderAdmin=renderAdmin;
-renderAdmin=function(){
-  _renderAdmin();
-  if(!adminOn){ vca.cards=null; vca.log=null; vca.gen=null; }
-  const on=!!adminOn&&adminView==='vouchers';
-  $('adminVoucherPage').hidden=!on;
-  if(on){ $('adminMenu').hidden=true; $('loginBox').classList.add('wide'); vcaRender(); }
-};
-
 /* ---------- تغيير اللغة ---------- */
 const _applyLang=applyLang;
 applyLang=function(){
   _applyLang();
   if($('vouchers').classList.contains('actif')){ vcHeader(); vcGallery(); vcPreview(); vcResultRender(); if(vc.tab==='B') vcHistRender(); vcSetGo(vc.busy); }
-  vcaRender();
 };
 applyLang();
 renderResultat();
@@ -5161,8 +5067,7 @@ const menus = {
       ['d-agents','agents','sbAgents', clickBtn('btnViewAgents')]]],
     ['sbTransport', [
       ['d-cards','req','sbAdmCards', clickBtn('btnViewCards'), () => (cardReqs && cardReqs.pending ? cardReqs.pending.length : 0)],
-      ['d-terms','bus','sbTerms', clickBtn('btnViewTerms')],
-      ['d-vouchers','ticket','sbAdmVouchers', clickBtn('btnViewVouchers')]]],
+      ['d-terms','bus','sbTerms', clickBtn('btnViewTerms')]]],
     ['sbFin', [['d-tx','tx','sbTx', clickBtn('btnViewTx')]]],
     ['sbSystem', [['out','out','logout', clickBtn('btnAdminOut'), null, 'out']]]
   ]
